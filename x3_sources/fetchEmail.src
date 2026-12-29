@@ -1,0 +1,23 @@
+Funprog GETMAIL(ZCUST,ZINDEX)
+  Value Char ZCUST()
+  Value Integer ZINDEX
+  Local Char ZMAILS(255)
+  ZMAILS = ""
+
+  Local File ATABDIV [ZADI]
+
+  Read [F:ZADI]CODE = 19137;ZCUST
+  If fstat = 0
+	Case ZINDEX
+		When 1 : If [F:ZADI]A1 <> "" : ZMAILS += [F:ZADI]A1   : Endif
+		When 2 : If [F:ZADI]A2 <> "" : ZMAILS += [F:ZADI]A2   : Endif
+		When 3 : If [F:ZADI]A3 <> "" : ZMAILS += [F:ZADI]A3   : Endif
+		When 4 : If [F:ZADI]A4 <> "" : ZMAILS += [F:ZADI]A4   : Endif
+		When 5 : If [F:ZADI]A5 <> "" : ZMAILS += [F:ZADI]A5   : Endif
+	Endcase
+    If right$(ZMAILS, 1) = ";"
+      ZMAILS = left$(ZMAILS, len(ZMAILS) - 1)
+    Endif
+  Endif
+
+End ZMAILS

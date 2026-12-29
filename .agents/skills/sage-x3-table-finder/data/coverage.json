@@ -1,0 +1,31 @@
+{
+ "pages_parsed": 22210,
+ "errors": [],
+ "by_section": {
+  "MCD": 4606,
+  "FCT": 1627,
+  "OBJ": 1752,
+  "FLD": 13547,
+  "MODEL": 252,
+  "L4G": 359,
+  "INSTALLATION": 47,
+  "CONSOLE": 20
+ },
+ "rows": {
+  "tables": 1193,
+  "table_keys": 2123,
+  "table_fields": 30213,
+  "links": 6418,
+  "datatypes": 592,
+  "menus": 1553,
+  "menu_values": 7661,
+  "functions": 1627,
+  "function_tables": 7096,
+  "page_table_refs": 7482,
+  "field_help": 13547,
+  "objects": 4057,
+  "version_diffs": 1201,
+  "misc_tables": 266,
+  "inferred_links": 6967
+ }
+}

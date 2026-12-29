@@ -1,0 +1,3973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sage X3 Copilot</title>
+  <link rel="icon" type="image/svg+xml" href="/static/sage-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-app: #0E1117;
+      --bg-sidebar: #161B22;
+      --bg-surface: #1C2128;
+      --bg-elevated: #22272E;
+      --bg-hover: #2D333B;
+      --border: #30363D;
+      --border-soft: rgba(240, 246, 252, 0.1);
+      --text-primary: #F0F6FC;
+      --text-secondary: #8B949E;
+      --text-muted: #6E7681;
+      --accent: #3B82F6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-hover: #2563EB;
+      --green: #3FB950;
+      --green-soft: rgba(63, 185, 80, 0.15);
+      --amber: #D29922;
+      --red: #F85149;
+      --red-soft: rgba(248, 81, 73, 0.15);
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+      --scrollbar-thumb: #30363D;
+      --scrollbar-thumb-hover: #484F58;
+      --link-color: #93C5FD;
+      --link-accent: #60A5FA;
+      --link-expr: #38BDF8;
+      --table-bg: #0B0E14;
+      --code-block-bg: #090C10;
+      --code-block-fg: #F0F6FC;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-app: #FFFFFF;
+      --bg-sidebar: #F6F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F0F3F6;
+      --bg-hover: #E6EBF1;
+      --border: #D0D7DE;
+      --border-soft: rgba(31, 35, 40, 0.12);
+      --text-primary: #1F2328;
+      --text-secondary: #57606A;
+      --text-muted: #6E7781;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-hover: #1D4ED8;
+      --green: #1A7F37;
+      --green-soft: rgba(26, 127, 55, 0.12);
+      --amber: #9A6700;
+      --red: #CF222E;
+      --red-soft: rgba(207, 34, 46, 0.12);
+      --scrollbar-thumb: #C4CBD2;
+      --scrollbar-thumb-hover: #9CA6B0;
+      --link-color: #1D4ED8;
+      --link-accent: #2563EB;
+      --link-expr: #0369A1;
+      --table-bg: #FFFFFF;
+      --code-block-bg: #F6F8FA;
+      --code-block-fg: #1F2328;
+    }
+
+    :root[data-theme="light"] .hero h1 {
+      background: linear-gradient(90deg, #0F172A, #2563EB);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    :root[data-theme="light"] .composer {
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    :root[data-theme="light"] .nav-item.active,
+    :root[data-theme="light"] .col-pill,
+    :root[data-theme="light"] .trace-box summary,
+    :root[data-theme="light"] .mcp-copy-row span,
+    :root[data-theme="light"] th {
+      color: #1D4ED8;
+    }
+    :root[data-theme="light"] .msg-bubble-ai code {
+      color: #1D4ED8;
+    }
+    :root[data-theme="light"] .msg-bubble-ai pre {
+      background: var(--code-block-bg);
+      color: var(--code-block-fg);
+    }
+    :root[data-theme="light"] .table-wrap {
+      background: var(--table-bg);
+    }
+    :root[data-theme="light"] tr:hover td {
+      background: rgba(37, 99, 235, 0.04);
+    }
+    :root[data-theme="light"] .msg-avatar.ai {
+      color: #1D4ED8;
+    }
+    :root[data-theme="light"] .msg-avatar.ai.thinking {
+      background: #FFFFFF;
+    }
+    :root[data-theme="light"] .thinking-text {
+      background: linear-gradient(90deg, #6E7781 0%, #2563EB 50%, #6E7781 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    :root[data-theme="light"] #exp-spec-fields button,
+    :root[data-theme="light"] #modal-type-body button {
+      color: var(--link-accent) !important;
+    }
+    :root[data-theme="light"] #exp-spec-fields button[title^="Click to insert"] {
+      color: var(--text-primary) !important;
+    }
+    :root[data-theme="light"] #exp-spec-summary td:first-child {
+      color: var(--text-primary) !important;
+    }
+    :root[data-theme="light"] #exp-spec-summary td:nth-child(2),
+    :root[data-theme="light"] #exp-spec-keys td:first-child,
+    :root[data-theme="light"] #modal-menu-body td:first-child {
+      color: var(--link-color) !important;
+    }
+    :root[data-theme="light"] #btn-open-add-modal {
+      color: var(--link-accent) !important;
+    }
+    :root[data-theme="light"] #modal-type-title {
+      color: var(--link-color) !important;
+    }
+    :root[data-theme="light"] .modal-backdrop {
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .mobile-menu-btn, .sidebar-close-btn {
+      display: none;
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 55;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Resizable Splitter Handle */
+    .resizer {
+      width: 5px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      background: transparent;
+      border-left: 1px solid var(--border);
+      transition: background-color 150ms ease;
+      position: relative;
+      z-index: 10;
+    }
+    .resizer:hover, .resizer.dragging {
+      background: rgba(59, 130, 246, 0.35);
+      border-left-color: var(--accent);
+    }
+
+    /* Sidebar (ChatGPT / VS Code style) */
+    .sidebar {
+      width: 260px;
+      min-width: 190px;
+      max-width: 440px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .side-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #00D639;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 214, 57, 0.25);
+    }
+    .new-chat-btn {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .new-chat-btn:hover { background: var(--bg-hover); }
+
+    .side-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 6px 8px 2px 8px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active { background: var(--accent-soft); color: #93C5FD; }
+
+    .conn-list { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+    .conn-pill {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .conn-pill:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .conn-pill.active {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .conn-dot.err { background: var(--red); }
+    .conn-dot.warn { background: var(--amber); }
+
+    .side-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Main Area */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+    .topbar {
+      height: 52px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .ctx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .ctx-badge strong { color: var(--text-primary); font-weight: 600; }
+
+    .icon-btn {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--bg-hover); }
+    .icon-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFF; }
+    .icon-btn.primary:hover { background: var(--accent-hover); }
+
+    .view { display: none; flex: 1; overflow: hidden; }
+    .view.active { display: flex; flex-direction: column; }
+
+    /* Split-screen Auth Gate — matches inner app theme (Dark & Light) */
+    #modal-auth {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      overflow-y: auto;
+      background:
+        radial-gradient(880px 520px at 14% 16%, var(--accent-soft), transparent 62%),
+        radial-gradient(700px 460px at 88% 84%, var(--green-soft), transparent 62%),
+        var(--bg-app);
+      padding: 16px 24px;
+    }
+    #modal-auth.open {
+      display: flex;
+      align-items: safe center;
+      justify-content: center;
+    }
+    #modal-auth::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--border-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity: 0.45;
+      mask-image: radial-gradient(circle at 50% 45%, #000 30%, transparent 82%);
+    }
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 420px);
+      gap: 40px;
+      align-items: center;
+    }
+    .auth-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      color: var(--text-primary);
+    }
+    .auth-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .auth-brand-logo {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .auth-headline {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+    .auth-headline span { color: var(--accent); }
+    .auth-sub {
+      margin: 0;
+      max-width: 470px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .auth-features {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .auth-feat {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .auth-feat-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .auth-diagram {
+      margin-top: 2px;
+      max-width: 480px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .auth-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .auth-live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+    }
+    .auth-live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      animation: authPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes authPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .auth-preview-prompt {
+      align-self: flex-end;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 12px 12px 3px 12px;
+      animation: authFloat 4s ease-in-out infinite;
+    }
+    @keyframes authFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    .auth-pipe {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .auth-pipe-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 1;
+    }
+    .auth-pipe-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+    .auth-pipe-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--green), transparent);
+      animation: authSlide 2s linear infinite;
+    }
+    @keyframes authSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .auth-mini-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .auth-mini-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 28px;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .auth-mini-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .auth-mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      animation: authGrow 3.2s ease-in-out infinite alternate;
+      transform-origin: left;
+    }
+    .auth-mini-row:nth-child(2) .auth-mini-bar > span { animation-delay: 0.4s; }
+    .auth-mini-row:nth-child(3) .auth-mini-bar > span { animation-delay: 0.8s; }
+    @keyframes authGrow {
+      0% { transform: scaleX(0.72); opacity: 0.85; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .auth-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--text-primary);
+    }
+    .auth-card .tab-strip {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .auth-card .tab-seg {
+      color: var(--text-secondary);
+      border-radius: 7px;
+      min-height: 36px;
+      font-weight: 500;
+    }
+    .auth-card .tab-seg.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    .auth-card .lbl {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      margin-bottom: 5px;
+      display: block;
+    }
+    .auth-card .dark-input {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .auth-card .dark-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      outline: none;
+    }
+    .auth-pw-wrap { position: relative; }
+    .auth-pw-wrap .dark-input { padding-right: 40px; }
+    .auth-eye-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+    }
+    .auth-eye-btn:hover { color: var(--text-primary); }
+    .auth-cta {
+      width: 100%;
+      min-height: 42px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .auth-cta:hover { background: var(--accent-hover); }
+    .auth-cta:active { transform: scale(0.99); }
+    .auth-cta:disabled { opacity: 0.6; cursor: wait; }
+    .auth-google-btn {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .auth-google-btn:hover { background: var(--bg-hover); }
+    .auth-switch-line {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .auth-switch-line button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12.5px;
+    }
+    .auth-meta-strip {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .auth-meta-strip .dot { color: var(--green); margin: 0 6px; }
+    @media (max-width: 880px) {
+      .auth-shell { grid-template-columns: 1fr; max-width: 430px; gap: 20px; }
+      .auth-hero .auth-features, .auth-hero .auth-diagram { display: none; }
+      .auth-hero { text-align: center; align-items: center; gap: 10px; }
+      .auth-headline { font-size: 28px; }
+      .auth-sub { font-size: 13.5px; }
+    }
+
+    .um-kpi {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .um-kpi-label { font-size: 11.5px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+    .um-kpi-val { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .um-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .um-card:hover { border-color: var(--scrollbar-thumb-hover); }
+    .um-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex: 0 0 auto;
+    }
+    .um-avatar.owner { background: var(--green-soft); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.35); }
+    .um-avatar.admin { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.35); }
+    .um-avatar.user  { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); }
+    .um-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      text-transform: capitalize;
+    }
+    .um-badge.owner { color: var(--green); background: var(--green-soft); border-color: rgba(63, 185, 80, 0.3); }
+    .um-badge.admin { color: var(--accent); background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.3); }
+    .um-badge.active { color: var(--green); background: var(--green-soft); border-color: rgba(63, 185, 80, 0.3); }
+    .um-badge.inactive { color: var(--red); background: var(--red-soft); border-color: rgba(248, 81, 73, 0.3); }
+    .um-perm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+    }
+    .um-switch-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .um-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .um-switch input { display: none; }
+    .um-slider {
+      width: 32px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .um-slider::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      top: 2px;
+      left: 2px;
+      background: var(--text-muted);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .um-switch input:checked + .um-slider {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .um-switch input:checked + .um-slider::after {
+      transform: translateX(14px);
+      background: #fff;
+    }
+    .um-switch input:disabled + .um-slider {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* ChatGPT / Gemini Chat View */
+    #view-chat { position: relative; }
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px 44px 20px;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+    .scroll-bottom-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 108px;
+      transform: translateX(-50%) translateY(8px);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+      z-index: 20;
+    }
+    .scroll-bottom-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .scroll-bottom-btn:hover { background: var(--bg-subtle); }
+    .chat-col {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 48px 16px 24px 16px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+      background: linear-gradient(90deg, #F0F6FC, #93C5FD);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-secondary); margin: 0 0 24px 0; font-size: 14px; }
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .prompt-chip {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .prompt-chip:hover { background: var(--bg-elevated); border-color: #4B5563; color: var(--text-primary); }
+
+    .msg-row { display: flex; gap: 14px; align-items: flex-start; }
+    .msg-row.user { justify-content: flex-end; }
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .msg-avatar.ai {
+      position: relative;
+      background: var(--accent-soft);
+      color: #93C5FD;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .msg-avatar.ai.thinking {
+      border-color: transparent;
+      background: #0E1117;
+      font-size: 0;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+    }
+    .msg-avatar.ai.thinking::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #93C5FD;
+      animation: x3-pulse 1.1s ease-in-out infinite;
+    }
+    @keyframes x3-pulse {
+      0%, 100% { transform: scale(0.75); opacity: 0.65; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .msg-avatar.ai.thinking::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      padding: 2px;
+      background: conic-gradient(from 0deg, #3B82F6, #A855F7, #EC4899, #38BDF8, #3B82F6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: x3-spin 1.15s linear infinite;
+    }
+    .thinking-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #8B949E 0%, #93C5FD 50%, #8B949E 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: x3-shimmer 1.8s linear infinite;
+      font-weight: 500;
+    }
+    @keyframes x3-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes x3-shimmer {
+      to { background-position: 200% center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .msg-avatar.ai.thinking::before, .thinking-text { animation: none; }
+    }
+    .msg-bubble-user {
+      max-width: 78%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 18px 18px 4px 18px;
+      color: var(--text-primary);
+    }
+    .msg-bubble-ai {
+      flex: 1;
+      min-width: 0;
+      color: var(--text-primary);
+    }
+    .msg-bubble-ai p { margin: 0 0 10px 0; }
+    .msg-bubble-ai p:last-child { margin-bottom: 0; }
+    .msg-bubble-ai code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-elevated);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #93C5FD;
+    }
+    .msg-bubble-ai pre {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #090C10;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .trace-box {
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .trace-box summary { cursor: pointer; color: #93C5FD; font-weight: 500; }
+    .trace-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .trace-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    /* Floating Composer (Gemini / ChatGPT style) */
+    .composer-wrap {
+      padding: 12px 20px 20px 20px;
+      flex-shrink: 0;
+    }
+    .composer {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .composer:focus-within { border-color: var(--accent); }
+    .composer-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      padding: 4px 2px 10px 2px;
+    }
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .composer-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mini-input {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      width: 96px;
+    }
+    .send-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .send-btn:hover { background: var(--accent-hover); }
+
+    /* VS Code Explorer View */
+    .vscode-split {
+      display: flex;
+      height: 100%;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .vscode-split { flex-direction: column; overflow-y: auto; }
+      #resizer-explorer { display: none; }
+      .vscode-pane-left { width: 100% !important; max-width: none !important; }
+    }
+    .vscode-pane-left {
+      width: 320px;
+      min-width: 220px;
+      max-width: 560px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .vscode-pane-right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .tab-strip {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-app);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .tab-seg {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-seg.active { background: var(--bg-elevated); color: var(--text-primary); }
+
+    .dark-input, .dark-select, .dark-textarea {
+      width: 100%;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+    }
+    .dark-textarea { font-family: var(--font-mono); line-height: 1.5; }
+    .dark-input:focus, .dark-select:focus, .dark-textarea:focus { outline: none; border-color: var(--accent); }
+
+    .explorer-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .exp-row {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .exp-row:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .exp-row.active { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.35); color: var(--text-primary); }
+
+    .col-pills { display: flex; flex-wrap: wrap; gap: 6px; max-height: 96px; overflow-y: auto; }
+    .col-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: #93C5FD;
+      cursor: pointer;
+    }
+    .col-pill:hover { background: var(--bg-hover); }
+
+    /* Connections View */
+    .conn-view-wrap { padding: 24px; overflow-y: auto; max-width: 1040px; width: 100%; margin: 0 auto; }
+    .conn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 16px; }
+    .conn-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mcp-copy-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .mcp-copy-row span {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #93C5FD;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      max-height: 380px;
+      background: #0B0E14;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--bg-sidebar);
+      color: #93C5FD;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      place-items: center;
+      z-index: 80;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .full { grid-column: 1 / -1; }
+    label.lbl { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; font-weight: 500; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .err-msg { color: var(--red); font-size: 12px; margin-top: 8px; }
+
+    /* Responsive Tablet & Mobile Overrides — Gemini-grade polish */
+    @media (max-width: 1024px) {
+      .conn-view-wrap { padding: 18px 16px; }
+      .chat-col { max-width: 720px; }
+      .um-card { padding: 16px; }
+      #users-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 860px) {
+      .sidebar, #resizer-sidebar { display: none; }
+      .sidebar.open {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 85vw);
+        max-width: none;
+        z-index: 60;
+        border-right: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .sidebar-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .topbar {
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .topbar-left { min-width: 0; flex: 1; }
+      .ctx-badge {
+        max-width: 100%;
+        overflow: hidden;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      #top-project-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 150px;
+      }
+      .chat-scroll { padding: 16px 14px 56px 14px; }
+      .hero { padding: 28px 10px 18px 10px; }
+      .hero h1 { font-size: 24px; letter-spacing: -0.02em; }
+      .chip-grid { grid-template-columns: 1fr; gap: 10px; }
+      .prompt-chip { border-radius: 14px; }
+      .composer-wrap { padding: 8px 12px max(12px, env(safe-area-inset-bottom)) 12px; }
+      .composer { border-radius: 22px; }
+      .scroll-bottom-btn { bottom: 118px; width: 38px; height: 38px; }
+      .conn-view-wrap { padding: 14px 12px; }
+      .conn-grid { grid-template-columns: 1fr; }
+      .um-perm-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .um-switch-group { width: 100%; justify-content: flex-start; gap: 12px; }
+      .vscode-split {
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      #resizer-explorer, #resizer-4gl { display: none; }
+      .vscode-pane-left {
+        width: 100% !important;
+        max-width: none !important;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 250px;
+        flex-shrink: 0;
+      }
+      .vscode-pane-right {
+        padding: 12px;
+        overflow-y: visible;
+      }
+      #fourgl-editor {
+        min-height: 300px !important;
+      }
+      .modal {
+        width: calc(100vw - 24px) !important;
+        max-width: 480px !important;
+        max-height: 90dvh;
+        overflow-y: auto;
+        border-radius: 18px;
+        padding: 20px 18px;
+      }
+      .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .msg-bubble-ai, .msg-bubble-user { overflow-wrap: anywhere; word-break: break-word; }
+      #modal-auth { padding: 18px 14px; align-items: flex-start; }
+      .auth-card { padding: 22px 18px; border-radius: 16px; }
+    }
+    @media (max-width: 600px) {
+      #theme-label, .hide-mobile-label, #btn-copy-active-mcp { display: none; }
+      #btn-top-add {
+        position: relative !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        border-radius: 999px !important;
+        display: inline-block !important;
+        flex-shrink: 0;
+        line-height: 0;
+      }
+      #btn-top-add .hide-mobile-label { display: none !important; }
+      #btn-top-add svg {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 16px !important;
+        height: 16px !important;
+        display: block !important;
+        margin: 0 !important;
+      }
+      .topbar {
+        height: 54px;
+        padding: 0 10px;
+      }
+      .topbar .icon-btn {
+        min-height: 36px;
+        min-width: 36px;
+        padding: 0 10px;
+        border-radius: 999px;
+      }
+      .ctx-badge {
+        background: transparent;
+        border: none;
+        padding: 0;
+        font-family: var(--font-sans);
+        font-size: 14px;
+      }
+      .ctx-badge span:nth-child(3),
+      #top-folder { display: none; }
+      #top-project-name {
+        max-width: 165px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .chat-scroll { padding: 14px 10px 56px 10px; }
+      .chat-col { gap: 16px; }
+      .hero { padding: 22px 6px 14px 6px; }
+      .hero h1 { font-size: 22px; line-height: 1.25; }
+      .hero p { font-size: 13.5px; margin-bottom: 16px; }
+      .prompt-chip {
+        min-height: 46px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        border-radius: 16px;
+      }
+      .composer {
+        border-radius: 24px;
+        padding: 10px 12px;
+      }
+      .composer-input {
+        font-size: 16px;
+        padding: 4px 4px 8px 4px;
+      }
+      .scroll-bottom-btn { bottom: 126px; }
+      .um-kpi { padding: 12px; }
+      .um-kpi-val { font-size: 19px; }
+      .composer-bar {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .composer-tools {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+      }
+      .composer-tools::-webkit-scrollbar { display: none; }
+      .composer-tools > span { display: none; }
+      #active-folder {
+        font-size: 12px;
+        width: auto;
+        min-width: 72px !important;
+        max-width: 118px;
+        height: 32px;
+        line-height: 32px;
+        padding: 0 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      #btn-model-pill {
+        font-size: 12px !important;
+        height: 34px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 145px;
+      }
+      .send-btn {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+      .dark-input, .dark-select, .dark-textarea {
+        font-size: 16px;
+      }
+      .table-wrap {
+        -webkit-overflow-scrolling: touch;
+        max-height: 300px;
+      }
+      .vscode-pane-left {
+        max-height: 200px;
+        padding: 12px;
+      }
+      .vscode-pane-right {
+        padding: 12px;
+      }
+      .conn-card {
+        padding: 14px;
+      }
+      .form-2 { grid-template-columns: 1fr; }
+      .msg-bubble-user {
+        max-width: 88%;
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+      .msg-bubble-ai { font-size: 14px; }
+      .modal {
+        padding: 16px;
+        border-radius: 14px;
+        max-height: 90dvh;
+        overflow-y: auto;
+      }
+      .modal-backdrop { padding: 12px; }
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 18px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <div class="logo" style="gap:10px;align-items:center;">
+          <img src="/static/sage-icon.svg" alt="Sage" style="width:28px;height:28px;display:block;flex-shrink:0;border-radius:7px;" />
+          <span style="font-weight:600;font-size:15px;color:var(--text-primary);">Sage X3 Copilot</span>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close menu">&times;</button>
+      </div>
+
+      <button type="button" class="new-chat-btn" id="btn-new-chat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        New Chat
+      </button>
+
+      <div class="side-section-label">Workspace</div>
+      <nav class="nav-list">
+        <button type="button" class="nav-item active" data-view="chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          AI Copilot
+        </button>
+        <button type="button" class="nav-item" data-view="explorer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          SQL &amp; Table Explorer
+        </button>
+        <button type="button" class="nav-item" data-view="4gl">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          4GL Studio
+        </button>
+        <button type="button" class="nav-item" data-view="syracuse" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          Web Services (SOAP)
+        </button>
+        <button type="button" class="nav-item" data-view="connections">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          MCP Connections
+        </button>
+        <button type="button" class="nav-item" data-view="users" id="nav-users" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          User Management
+        </button>
+        <button type="button" class="nav-item" data-view="guide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          How It Works
+        </button>
+      </nav>
+
+      <div class="side-section-label" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Syracuse Pools</span>
+        <button type="button" id="btn-open-add-modal" style="background:none;border:none;color:#93C5FD;cursor:pointer;font-size:12px;">+ Add</button>
+      </div>
+      <div class="conn-list" id="side-conn-list" style="flex:0 0 auto;max-height:140px;"></div>
+
+      <div class="side-section-label">Chats</div>
+      <div class="conn-list" id="side-chat-list"></div>
+
+      <div class="side-footer" style="flex-direction:column;align-items:stretch;gap:6px;">
+        <div id="side-auth-box" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <button type="button" id="btn-open-auth" class="icon-btn" style="flex:1;justify-content:center;font-size:12px;min-height:30px;">Sign in / Sign up</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Read-Only · 1,193 Tables</span>
+          <button type="button" id="btn-open-llm" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:12px;">Model</button>
+        </div>
+      </div>
+    </aside>
+    <div class="resizer" id="resizer-sidebar" title="Drag to resize sidebar"></div>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="btn-mobile-menu" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="ctx-badge">
+            <span class="conn-dot" id="top-dot"></span>
+            <strong id="top-project-name">Not connected</strong>
+            <span>/</span>
+            <span id="top-folder">—</span>
+          </span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+          <button type="button" class="icon-btn" id="btn-theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+            <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="theme-label">Light</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-copy-active-mcp" title="Copy MCP Link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="hide-mobile-label">Copy MCP Link</span>
+          </button>
+          <button type="button" class="icon-btn primary" id="btn-top-add" title="Connect Syracuse" style="gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="hide-mobile-label">Connect Syracuse</span></button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CHATGPT / GEMINI CHAT -->
+      <section class="view active" id="view-chat">
+        <button type="button" id="btn-scroll-bottom" class="scroll-bottom-btn" title="Jump to latest message" aria-label="Jump to latest message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-col" id="chat-col">
+            <div class="hero" id="chat-hero">
+              <h1>Where should we start?</h1>
+              <p>Ask any Sage X3 question. Verified against live SQL Server &amp; 1,193 documented tables.</p>
+              <div class="chip-grid">
+                <button type="button" class="prompt-chip">List the first 10 purchase orders (POH)</button>
+                <button type="button" class="prompt-chip">List the first 10 sales orders (SOH)</button>
+                <button type="button" class="prompt-chip">Decode local menu 280 and explain its values</button>
+                <button type="button" class="prompt-chip">How do I join SORDERQ with BPCUSTOMER?</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chat-form">
+            <input class="composer-input" id="chat-input" type="text" placeholder="Ask Sage X3 Copilot anything..." autocomplete="off" required />
+            <div class="composer-bar">
+              <div class="composer-tools">
+                <span style="font-size:12px;color:var(--text-secondary);">Folder:</span>
+                <select class="mini-input" id="active-folder" aria-label="Active Folder" style="width:auto;min-width:115px;cursor:pointer;">
+                  <option value="">—</option>
+                </select>
+                <button type="button" class="icon-btn" id="btn-model-pill" style="min-height:28px;padding:3px 10px;font-size:12px;">
+                  OpenRouter: gpt-4o-mini
+                </button>
+              </div>
+              <button type="submit" class="send-btn" aria-label="Send message">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 2: VS CODE SQL & TABLE EXPLORER -->
+      <section class="view" id="view-explorer">
+        <div class="vscode-split">
+          <div class="vscode-pane-left">
+            <div class="tab-strip">
+              <button type="button" class="tab-seg active" data-exp-mode="finder">Table Finder</button>
+              <button type="button" class="tab-seg" data-exp-mode="live">Live Folder</button>
+            </div>
+            <input class="dark-input" id="exp-search" type="text" placeholder="Search tables (SORDER, stock...)" />
+            <div class="explorer-list" id="exp-results"></div>
+          </div>
+          <div class="resizer" id="resizer-explorer" title="Drag to resize panels"></div>
+          <div class="vscode-pane-right">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:15px;font-weight:600;" id="exp-title">Table Spec &amp; SQL Runner</div>
+                <div style="font-size:12px;color:var(--text-secondary);" id="exp-desc">Click any table on the left to inspect its full Sage X3 specification (keys, fields, menus, links).</div>
+              </div>
+              <div class="tab-strip" style="width:auto;">
+                <button type="button" class="tab-seg active" data-right-tab="spec">Table Spec</button>
+                <button type="button" class="tab-seg" data-right-tab="sql">SQL Runner</button>
+              </div>
+            </div>
+
+            <!-- Sub-view: Official Sage X3 Table Spec -->
+            <div id="exp-pane-spec" style="display:flex;flex-direction:column;gap:14px;">
+              <div id="exp-spec-summary"></div>
+              <div id="exp-spec-keys"></div>
+              <div id="exp-spec-fields-wrap" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Fields (click a Field to insert into SQL, or click a Menu code to decode)</span>
+                  <input class="dark-input" id="exp-field-filter" type="text" placeholder="Filter fields..." style="max-width:220px;padding:5px 10px;font-size:12px;" />
+                </div>
+                <div id="exp-spec-fields" class="table-wrap" style="max-height:460px;"></div>
+              </div>
+            </div>
+
+            <!-- Sub-view: SQL Runner -->
+            <div id="exp-pane-sql" style="display:none;flex-direction:column;gap:12px;">
+              <div class="col-pills" id="exp-col-pills"></div>
+              <textarea class="dark-textarea" id="exp-sql" spellcheck="false" rows="6" placeholder="SELECT TOP 25 POHNUM_0, BPSNUM_0, ORDDAT_0, TTVORDL_0 FROM [DVP].[PORDER] ORDER BY ORDDAT_0 DESC"></textarea>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="icon-btn primary" id="btn-run-sql">Run Query (Ctrl+Enter)</button>
+                <button type="button" class="icon-btn" id="btn-export-csv" disabled>Export CSV</button>
+                <span id="sql-meta" style="font-family:var(--font-mono);font-size:12px;color:var(--text-secondary);"></span>
+              </div>
+              <div id="sql-err" class="err-msg"></div>
+              <div id="sql-output" class="table-wrap" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SAGE X3 4GL STUDIO -->
+      <section class="view" id="view-4gl">
+        <div class="vscode-split">
+          <div class="vscode-pane-left" id="pane-4gl-left">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 2px 4px 2px;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">4GL Scripts (.src)</span>
+              <button type="button" id="btn-4gl-new" title="New 4GL File" style="background:none;border:1px solid transparent;border-radius:6px;color:var(--text-primary);cursor:pointer;padding:3px 7px;display:inline-flex;align-items:center;gap:4px;font-size:12px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                New
+              </button>
+            </div>
+            <div class="tab-strip">
+              <button type="button" class="tab-seg active" data-4gl-mode="local">Local</button>
+              <button type="button" class="tab-seg" data-4gl-mode="live">Live Server</button>
+            </div>
+            <div id="fourgl-inline-new" style="display:none;padding:2px 0;">
+              <input class="dark-input" id="fourgl-new-input" type="text" spellcheck="false" autocomplete="off" placeholder="SPESOH.src (Enter to create)" style="font-family:var(--font-mono);font-size:12px;padding:6px 9px;border-color:var(--accent);" />
+            </div>
+            <div id="panel-4gl-local" class="explorer-list" style="flex:1;">
+              <div id="list-4gl-files" style="display:flex;flex-direction:column;gap:4px;"></div>
+            </div>
+            <div id="panel-4gl-live" style="display:none;flex:1;flex-direction:column;gap:8px;min-height:0;">
+              <div style="display:flex;gap:6px;">
+                <input class="dark-input" id="live-4gl-input" type="text" spellcheck="false" autocomplete="off" placeholder="Script name (e.g. SPESDH)" style="font-family:var(--font-mono);font-size:12px;padding:6px 8px;" />
+                <button type="button" class="icon-btn primary" id="btn-live-4gl-load" style="min-height:30px;padding:4px 10px;font-size:12px;">Load</button>
+              </div>
+              <div class="explorer-list" id="list-live-4gl-files" style="flex:1;"></div>
+            </div>
+          </div>
+          <div class="resizer" id="resizer-4gl" title="Drag to resize panels"></div>
+          <div class="vscode-pane-right">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border-soft);padding-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span id="fourgl-name-label" style="font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--text-primary);">No file selected</span>
+                <span id="fourgl-ro-badge" style="display:none;font-size:10.5px;font-weight:600;letter-spacing:0.04em;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:999px;padding:2px 8px;">READ-ONLY · LIVE</span>
+                <input id="fourgl-name" type="hidden" value="" />
+                <span id="fourgl-status" style="font-size:12px;color:var(--text-muted);"></span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="icon-btn" id="btn-4gl-copy">Copy</button>
+                <button type="button" class="icon-btn primary" id="btn-4gl-save">Save (Ctrl+S)</button>
+                <button type="button" class="icon-btn" id="btn-4gl-ask">Ask Copilot to Review</button>
+                <button type="button" class="icon-btn" id="btn-4gl-delete" style="color:var(--red);">Delete</button>
+              </div>
+            </div>
+            <textarea class="dark-textarea" id="fourgl-editor" spellcheck="false" style="flex:1;min-height:420px;resize:none;font-size:13px;" placeholder="Click 'New' in the left explorer to create a .src file, or select an existing script..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SYRACUSE WEB SERVICES (SOAP) -->
+      <section class="view" id="view-syracuse">
+        <div class="conn-view-wrap" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <h2 style="margin:0;font-size:19px;font-weight:600;">Syracuse Web Services (Classic SOAP)</h2>
+            <p style="margin:4px 0 0 0;color:var(--text-secondary);font-size:13px;">Query, read, and safely save Sage X3 objects through your running Syracuse SOAP pool (e.g., <code>ADC</code>).</p>
+          </div>
+
+          <div class="conn-card" style="gap:12px;">
+            <div class="form-2" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+              <div>
+                <label class="lbl" for="ws-object">Published Web Service</label>
+                <input class="dark-input" id="ws-object" value="SOH" placeholder="SOH, POH, BPC, ITM..." style="font-family:var(--font-mono);" />
+              </div>
+              <div>
+                <label class="lbl" for="ws-size">Max Records</label>
+                <input class="dark-input" id="ws-size" type="number" value="25" min="1" max="200" />
+              </div>
+              <div>
+                <label class="lbl" for="ws-key-name">Key Name (for Read/Filter)</label>
+                <input class="dark-input" id="ws-key-name" placeholder="e.g. SOHNUM" style="font-family:var(--font-mono);" />
+              </div>
+              <div>
+                <label class="lbl" for="ws-key-val">Key Value</label>
+                <input class="dark-input" id="ws-key-val" placeholder="e.g. SON000001" style="font-family:var(--font-mono);" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="icon-btn primary" id="btn-ws-query">Query List</button>
+              <button type="button" class="icon-btn" id="btn-ws-read">Read Record</button>
+              <button type="button" class="icon-btn" id="btn-ws-export" disabled>Export CSV</button>
+              <button type="button" class="icon-btn" onclick="openAddWithType('syracuse')">+ Add Syracuse Pool</button>
+            </div>
+            <div id="ws-msg" style="font-size:12px;color:var(--text-secondary);"></div>
+            <div id="ws-output" class="table-wrap" style="display:none;margin-top:0;"></div>
+          </div>
+
+          <div class="conn-card" style="gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:14px;font-weight:600;">Create / Save Object (Confirmation Required)</h3>
+              <button type="button" class="icon-btn" id="btn-ws-save" style="border-color:var(--amber);color:var(--amber);">Validate &amp; Save via X3</button>
+            </div>
+            <textarea class="dark-textarea" id="ws-xml" rows="5" spellcheck="false" placeholder="<PARAM><GRP ID=&quot;SOH0_1&quot;><FLD NAME=&quot;SALFCY&quot;>...</FLD></GRP></PARAM>"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: MCP CONNECTIONS -->
+      <section class="view" id="view-connections">
+        <div class="conn-view-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h2 style="margin:0;font-size:18px;">MCP Connections</h2>
+              <p style="margin:4px 0 0 0;color:var(--text-secondary);font-size:13px;">Share a project's MCP URL with Antigravity, Cursor, Claude, or Copilot Studio. Passwords stay encrypted here.</p>
+            </div>
+            <button type="button" class="icon-btn primary" id="btn-conn-add">+ Add Connection</button>
+          </div>
+          <div class="conn-grid" id="conn-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: HOW IT WORKS -->
+      <section class="view" id="view-guide">
+        <div class="conn-view-wrap" style="max-width:860px;display:flex;flex-direction:column;gap:20px;line-height:1.6;">
+          <div>
+            <h2 style="margin:0;font-size:20px;font-weight:600;">How It Works</h2>
+            <p style="margin:6px 0 0 0;color:var(--text-secondary);font-size:14px;">Simple guide to set up Sage X3, use the workspace, and share secure MCP access with your team.</p>
+          </div>
+
+          <div class="conn-card" style="gap:10px;">
+            <h3 style="margin:0;font-size:15px;font-weight:600;">Quick Start (3 Steps)</h3>
+            <ol style="margin:0;padding-left:20px;font-size:13.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+              <li><strong style="color:var(--text-primary);">Sign in or create an account:</strong> Each user gets their own separate workspace and chat history. The very first account created becomes the <strong>Owner</strong>.</li>
+              <li><strong style="color:var(--text-primary);">Connect your Sage X3:</strong> Complete the one-time Syracuse setup below, then add your connection under <strong>MCP Connections → + Add Connection</strong>.</li>
+              <li><strong style="color:var(--text-primary);">Ask in AI Copilot:</strong> Ask in plain English — like <em>"total PO count"</em>, <em>"PO count by supplier ≥ 3"</em>, or <em>"read script SPESDH"</em>.</li>
+            </ol>
+          </div>
+
+          <div class="conn-card" style="gap:12px;">
+            <h3 style="margin:0;font-size:15px;font-weight:600;">One-Time Sage X3 Setup (Syracuse)</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Do this inside the <strong style="color:var(--text-primary);">exact folder</strong> you want to connect (check your folder name in the top-right bar of Sage X3).</p>
+            <ol style="margin:0;padding-left:20px;font-size:13.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:10px;">
+              <li><strong style="color:var(--text-primary);"><code>ZCOPILOT_SQL</code> (Full read-only SQL — JOIN, GROUP BY, HAVING, WHERE, custom tables):</strong><br>
+                Paste <code>ZCOPILOT_SQL.src</code> (available in <strong>4GL Studio</strong>) → Save &amp; Compile → create Subprogram (<code>GESASU</code>) with <strong>Web services</strong> ✅ checked and 5 parameters: <code>I_SQL</code> (Clbfile, Value), <code>I_MAXROWS</code> (Integer, Value), <code>O_STATUS</code> (Integer, Variable), <code>O_MSG</code> (Char 250, Variable), <code>O_JSON</code> (Clbfile, Variable) → publish in <code>GESAWE</code> as <strong><code>ZCOPILOT_S</code></strong>.</li>
+              <li><strong style="color:var(--text-primary);"><code>ZCOPILOT_4GL</code> (Live read-only 4GL script reader from <code>TRT</code>):</strong><br>
+                Paste <code>ZCOPILOT_4GL.src</code> (available in <strong>4GL Studio</strong>) → Save &amp; Compile → create Subprogram (<code>GESASU</code>) with <strong>Web services</strong> ✅ checked and 5 parameters: <code>I_ACTION</code> (Char 20, Value), <code>I_NAME</code> (Char 40, Value), <code>O_STATUS</code> (Integer, Variable), <code>O_MSG</code> (Char 250, Variable), <code>O_CONTENT</code> (Clbfile, Variable) → publish in <code>GESAWE</code> as <strong><code>ZCOPILOT_4</code></strong>.</li>
+              <li><strong style="color:var(--text-primary);">Create &amp; start a Classic SOAP pool:</strong> Go to <em>Administration → Web services → Classic SOAP pools</em> → <strong>+ Create</strong>. Set <strong>Alias</strong> = <code>COPILOT</code>, check <strong>Auto start</strong> ✅, pick your exact folder <strong>Endpoint</strong>, <strong>Locale</strong> = <code>English (United States)</code>, <strong>User</strong> = <code>admin</code>, <strong>Maximum size</strong> = <code>5</code>, <strong>Initialization size</strong> = <code>2</code>. Click <strong>Save</strong>, then <strong>⋮ → Start</strong>.</li>
+            </ol>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+              <div class="tab-strip" style="width:auto;flex:0 0 auto;">
+                <button type="button" class="tab-seg active" data-guide-script="ZCOPILOT_SQL.src" style="padding:5px 11px;font-family:var(--font-mono);font-size:11.5px;">ZCOPILOT_SQL.src</button>
+                <button type="button" class="tab-seg" data-guide-script="ZCOPILOT_4GL.src" style="padding:5px 11px;font-family:var(--font-mono);font-size:11.5px;">ZCOPILOT_4GL.src</button>
+                <button type="button" class="tab-seg" data-guide-script="ZCOPILOT_QRY.src" style="padding:5px 11px;font-family:var(--font-mono);font-size:11.5px;">ZCOPILOT_QRY.src</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="icon-btn primary" id="btn-guide-copy-4gl">Copy Code</button>
+                <button type="button" class="icon-btn" id="btn-guide-dl-4gl">Download .src</button>
+              </div>
+            </div>
+            <pre id="guide-4gl-code" style="margin:0;background:var(--code-block-bg);color:var(--code-block-fg);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:var(--font-mono);font-size:11.5px;max-height:320px;overflow:auto;">Loading ZCOPILOT_SQL.src...</pre>
+          </div>
+
+          <div class="conn-card" style="gap:8px;">
+            <h3 style="margin:0;font-size:15px;font-weight:600;">What Each Section Does</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--text-secondary);">
+              <div><strong style="color:var(--text-primary);">AI Copilot:</strong> Ask business questions across standard &amp; custom tables, run aggregations, and export results as CSV.</div>
+              <div><strong style="color:var(--text-primary);">SQL &amp; Table Explorer:</strong> Browse all live tables (standard &amp; custom <code>Z*</code>/<code>Y*</code>/<code>X*</code>), inspect real Sage X3 fields, and run read-only SQL queries.</div>
+              <div><strong style="color:var(--text-primary);">4GL Studio:</strong> Save local <code>.src</code> scripts under <em>Local</em>, or view live server scripts safely (read-only) under <em>Live Server</em>.</div>
+              <div><strong style="color:var(--text-primary);">MCP Connections:</strong> Add, edit, test, or delete your Sage X3 connections and copy your MCP URL.</div>
+              <div><strong style="color:var(--text-primary);">User Management (Owner / Admin):</strong> Manage user roles, grant per-connection permissions, and create revocable personal API keys with expiration.</div>
+            </div>
+          </div>
+
+          <div class="conn-card" style="gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:15px;font-weight:600;">Share With Claude Code, Cursor, or Antigravity (MCP)</h3>
+              <button type="button" class="icon-btn primary" id="btn-guide-copy-json">Copy JSON</button>
+            </div>
+            <ul style="margin:0;padding-left:20px;font-size:13.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:5px;">
+              <li><strong style="color:var(--text-primary);">MCP Connections → Copy:</strong> Copies the URL only (no key inside).</li>
+              <li><strong style="color:var(--text-primary);">User Management → + Generate Token → Copy MCP Config Snippet:</strong> Copies both the URL and a private <code>x3_...</code> API key with your chosen permissions and expiration (<code>7d</code>, <code>30d</code>, <code>90d</code>, or <code>Unlimited</code>).</li>
+              <li>Paste it once into your tool's MCP config (<code>.mcp.json</code> for Claude Code, <code>mcp_config.json</code> for Antigravity, or Cursor MCP Settings). Your Sage X3 password always stays hidden on the server.</li>
+            </ul>
+            <pre id="guide-json-preview" style="margin:0;background:var(--code-block-bg);color:var(--code-block-fg);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:var(--font-mono);font-size:12px;overflow-x:auto;"></pre>
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Never paste a real <code>x3_...</code> token into a public chat. If a token is ever exposed, click <strong>Revoke</strong> in <strong>User Management</strong> to disable it immediately.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: USER MANAGEMENT (OWNER / ADMIN) -->
+      <section class="view" id="view-users">
+        <div class="conn-view-wrap" style="max-width:1080px;display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-0.015em;">User Management</h2>
+              <p style="margin:4px 0 0 0;color:var(--text-secondary);font-size:13.5px;">Manage team accounts, roles, and per-connection Sage X3 MCP permissions.</p>
+            </div>
+            <button type="button" class="icon-btn" id="btn-users-refresh" style="gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+
+          <div id="users-kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;"></div>
+
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="position:relative;flex:1;min-width:220px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="dark-input" id="users-search" placeholder="Search by name or email..." style="padding-left:34px;" />
+            </div>
+            <div class="tab-strip" style="width:auto;flex:0 0 auto;">
+              <button type="button" class="tab-seg active" data-user-role-filter="all" style="padding:5px 12px;">All</button>
+              <button type="button" class="tab-seg" data-user-role-filter="owner" style="padding:5px 12px;">Owner</button>
+              <button type="button" class="tab-seg" data-user-role-filter="admin" style="padding:5px 12px;">Admin</button>
+              <button type="button" class="tab-seg" data-user-role-filter="user" style="padding:5px 12px;">User</button>
+            </div>
+          </div>
+
+          <div id="users-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FULL-PAGE SPLIT-SCREEN AUTH GATE -->
+  <div id="modal-auth">
+    <div class="auth-shell">
+      <!-- Left Showcase -->
+      <div class="auth-hero">
+        <div class="auth-brand-row">
+          <img src="/static/sage-icon.svg" alt="Sage" class="auth-brand-logo" />
+          <span style="font-size:18px;font-weight:700;letter-spacing:-0.01em;color:var(--text-primary);">Sage X3 Copilot</span>
+        </div>
+        <h1 class="auth-headline">Ask Sage X3 anything,<br><span>instantly.</span></h1>
+        <p class="auth-sub">Query live ERP data over Syracuse HTTPS, inspect standard &amp; custom tables, read 4GL scripts, and manage team MCP access in one secure workspace.</p>
+        <div class="auth-features">
+          <div class="auth-feat">
+            <span class="auth-feat-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span>Live multi-table SQL &amp; Syracuse HTTPS queries</span>
+          </div>
+          <div class="auth-feat">
+            <span class="auth-feat-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <span>Strictly read-only — zero risk to live ERP data</span>
+          </div>
+          <div class="auth-feat">
+            <span class="auth-feat-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span>Role-based team access &amp; encrypted credentials</span>
+          </div>
+        </div>
+        <div class="auth-diagram" aria-hidden="true">
+          <div class="auth-preview-head">
+            <span class="auth-live-dot">Sage X3 · ERP Flow</span>
+            <span>All Modules Connected</span>
+          </div>
+          <svg viewBox="0 0 460 144" width="100%" height="144" fill="none">
+            <!-- Procure-to-Pay connectors -->
+            <line x1="98" y1="36" x2="128" y2="36" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.6"/>
+            <line x1="216" y1="36" x2="246" y2="36" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.6"/>
+            <line x1="334" y1="36" x2="364" y2="36" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.6"/>
+            <!-- Order-to-Cash connectors -->
+            <line x1="98" y1="108" x2="128" y2="108" stroke="var(--green)" stroke-opacity="0.45" stroke-width="1.6"/>
+            <line x1="216" y1="108" x2="246" y2="108" stroke="var(--green)" stroke-opacity="0.45" stroke-width="1.6"/>
+            <line x1="334" y1="108" x2="364" y2="108" stroke="var(--green)" stroke-opacity="0.45" stroke-width="1.6"/>
+            <!-- Moving signal dots -->
+            <circle r="3.2" fill="var(--accent)">
+              <animateMotion dur="3.4s" repeatCount="indefinite" path="M98,36 L364,36"/>
+            </circle>
+            <circle r="3.2" fill="var(--green)">
+              <animateMotion dur="3.4s" begin="1.1s" repeatCount="indefinite" path="M98,108 L364,108"/>
+            </circle>
+            <!-- Vertical link Stock <-> Sales -->
+            <path d="M290 58 L290 86" stroke="var(--border)" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+            <!-- Row 1 label -->
+            <text x="10" y="12" fill="var(--text-muted)" font-size="9.5" font-weight="600" letter-spacing="0.06em" font-family="Inter, sans-serif">PROCURE TO PAY</text>
+            <!-- Row 1 nodes -->
+            <rect x="10" y="18" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="54" y="34" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Purchasing</text>
+            <text x="54" y="48" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="Fira Code, monospace">POH</text>
+
+            <rect x="128" y="18" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="172" y="34" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Receipts</text>
+            <text x="172" y="48" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="Fira Code, monospace">PTH</text>
+
+            <rect x="246" y="18" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="290" y="34" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Inventory</text>
+            <text x="290" y="48" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="Fira Code, monospace">STOCK</text>
+
+            <rect x="364" y="18" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="408" y="34" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Payables</text>
+            <text x="408" y="48" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="Fira Code, monospace">PIH</text>
+
+            <!-- Row 2 label -->
+            <text x="10" y="84" fill="var(--text-muted)" font-size="9.5" font-weight="600" letter-spacing="0.06em" font-family="Inter, sans-serif">ORDER TO CASH &amp; FINANCE</text>
+            <!-- Row 2 nodes -->
+            <rect x="10" y="90" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="54" y="106" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Sales</text>
+            <text x="54" y="120" text-anchor="middle" fill="var(--green)" font-size="9.5" font-family="Fira Code, monospace">SOH</text>
+
+            <rect x="128" y="90" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="172" y="106" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Deliveries</text>
+            <text x="172" y="120" text-anchor="middle" fill="var(--green)" font-size="9.5" font-family="Fira Code, monospace">SDH</text>
+
+            <rect x="246" y="90" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="290" y="106" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">Billing</text>
+            <text x="290" y="120" text-anchor="middle" fill="var(--green)" font-size="9.5" font-family="Fira Code, monospace">SIH</text>
+
+            <rect x="364" y="90" width="88" height="38" rx="8" fill="var(--bg-elevated)" stroke="var(--border)"/>
+            <text x="408" y="106" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600" font-family="Inter, sans-serif">General Ledger</text>
+            <text x="408" y="120" text-anchor="middle" fill="var(--green)" font-size="9.5" font-family="Fira Code, monospace">GACC</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Auth Card -->
+      <div class="auth-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <h2 id="auth-modal-title" style="margin:0;font-size:21px;font-weight:700;color:var(--text-primary);letter-spacing:-0.015em;">Welcome back</h2>
+            <p id="auth-modal-sub" style="margin:4px 0 0 0;font-size:13px;color:var(--text-secondary);">Sign in to your Sage X3 Copilot workspace</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-auth" style="display:none;">Close</button>
+        </div>
+
+        <div class="tab-strip">
+          <button type="button" class="tab-seg active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="tab-seg" data-auth-tab="signup">Create Account</button>
+        </div>
+
+        <form id="form-auth" style="display:flex;flex-direction:column;gap:12px;">
+          <div id="auth-name-wrap" style="display:none;">
+            <label class="lbl" for="auth-name">Full Name</label>
+            <input class="dark-input" id="auth-name" placeholder="Ankush Pandit" />
+          </div>
+          <div>
+            <label class="lbl" for="auth-email">Email Address</label>
+            <input class="dark-input" id="auth-email" type="email" required placeholder="you@company.com" />
+          </div>
+          <div>
+            <label class="lbl" for="auth-password">Password</label>
+            <div class="auth-pw-wrap">
+              <input class="dark-input" id="auth-password" type="password" required minlength="6" placeholder="••••••••" />
+              <button type="button" class="auth-eye-btn" id="btn-toggle-auth-pw" title="Show/hide password" aria-label="Show or hide password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="auth-first-note" style="display:none;font-size:12px;color:var(--green);background:var(--green-soft);border:1px solid var(--border);border-radius:10px;padding:9px 11px;">
+            Each account gets its own isolated workspace with full admin access &amp; personal API keys.
+          </div>
+          <div id="auth-err" class="err-msg"></div>
+          <button type="submit" class="auth-cta" id="btn-auth-submit">Sign In →</button>
+        </form>
+
+        <div id="auth-or-sep" style="width:100%;display:none;align-items:center;gap:10px;color:var(--text-muted);font-size:11.5px;">
+          <span style="flex:1;height:1px;background:var(--border);"></span><span>OR</span><span style="flex:1;height:1px;background:var(--border);"></span>
+        </div>
+
+        <div id="google-signin-wrap" style="display:none;flex-direction:column;gap:8px;align-items:center;">
+          <div id="google-btn-slot"></div>
+          <button type="button" id="btn-google-fallback" class="auth-google-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+        </div>
+
+        <div class="auth-switch-line" id="auth-switch-line">
+          No account yet? <button type="button" id="btn-auth-switch">Create one</button>
+        </div>
+        <div class="auth-meta-strip">
+          <span class="dot">●</span>Read-only safe · Encrypted storage · Instant setup
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE API KEY (PERMISSIONS + EXPIRATION) -->
+  <div class="modal-backdrop" id="modal-create-key">
+    <div class="modal" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:16px;">Generate Personal API Key</h3>
+        <button type="button" class="icon-btn" id="btn-close-create-key">Close</button>
+      </div>
+      <form id="form-create-key" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="ck-user-id" value="" />
+        <div>
+          <label class="lbl" for="ck-label">Token Label</label>
+          <input class="dark-input" id="ck-label" required placeholder="e.g. Cursor Laptop, Client Integration" value="MCP Token" />
+        </div>
+        <div>
+          <label class="lbl" for="ck-expiry">Expiration</label>
+          <select class="dark-input" id="ck-expiry">
+            <option value="0">Unlimited (Never expires)</option>
+            <option value="7">7 days</option>
+            <option value="30" selected>30 days</option>
+            <option value="90">90 days</option>
+            <option value="365">1 year</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Permissions for this API Key</label>
+          <div class="um-perm-row" style="padding:10px 12px;">
+            <div class="um-switch-group">
+              <label class="um-switch"><input type="checkbox" id="ck-chat" checked /><span class="um-slider"></span><span>Chat</span></label>
+              <label class="um-switch"><input type="checkbox" id="ck-sql" checked /><span class="um-slider"></span><span>SQL</span></label>
+              <label class="um-switch"><input type="checkbox" id="ck-4gl" checked /><span class="um-slider"></span><span>4GL</span></label>
+              <label class="um-switch"><input type="checkbox" id="ck-mcp" checked /><span class="um-slider"></span><span>MCP</span></label>
+            </div>
+          </div>
+        </div>
+        <div id="ck-err" class="err-msg"></div>
+        <button type="submit" class="icon-btn primary" style="width:100%;justify-content:center;min-height:38px;">Generate API Key</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW API KEY ONE-TIME DISPLAY -->
+  <div class="modal-backdrop" id="modal-apikey">
+    <div class="modal" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:16px;">Personal MCP Token Created</h3>
+        <button type="button" class="icon-btn" id="btn-close-apikey">Close</button>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--amber);">Copy this token now — for security, it will <strong>not</strong> be shown again.</p>
+      <div class="mcp-copy-row">
+        <span id="apikey-raw-val" style="word-break:break-all;"></span>
+        <button type="button" class="icon-btn primary" id="btn-copy-apikey" style="min-height:26px;padding:3px 10px;">Copy</button>
+      </div>
+      <pre id="apikey-json-val" style="margin:0;background:var(--code-block-bg);color:var(--code-block-fg);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:var(--font-mono);font-size:11.5px;overflow-x:auto;"></pre>
+      <button type="button" class="icon-btn" id="btn-copy-apikey-json" style="width:100%;justify-content:center;">Copy MCP Config Snippet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CONNECTION -->
+  <div class="modal-backdrop" id="modal-add">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="modal-add-title" style="margin:0;font-size:16px;">Connect Sage X3 (Syracuse)</h3>
+        <button type="button" class="icon-btn" id="btn-close-add">Close</button>
+      </div>
+      <form id="form-add-conn" class="form-2">
+        <div class="full">
+          <label class="lbl" for="m-name">Project Name</label>
+          <input class="dark-input" id="m-name" required placeholder="e.g. Client D Production" />
+        </div>
+        <div class="full">
+          <div class="tab-strip">
+            <button type="button" class="tab-seg active" data-conn-type="syracuse">Syracuse SOAP</button>
+            <button type="button" class="tab-seg" data-conn-type="sql">SQL Server Direct</button>
+          </div>
+        </div>
+
+        <!-- Syracuse SOAP fields -->
+        <div id="m-syracuse-fields" class="full form-2" style="margin-top:0;">
+          <div class="full">
+            <label class="lbl" for="m-syr-url">Syracuse Base URL</label>
+            <input class="dark-input" id="m-syr-url" placeholder="https://x3.yourcompany.com" />
+          </div>
+          <div>
+            <label class="lbl" for="m-pool">SOAP Pool Alias</label>
+            <input class="dark-input" id="m-pool" placeholder="e.g. ADC" />
+          </div>
+          <div>
+            <label class="lbl" for="m-syr-folder">Endpoint / Folder</label>
+            <input class="dark-input" id="m-syr-folder" placeholder="e.g. REAGENS" />
+          </div>
+          <div>
+            <label class="lbl" for="m-syr-user">X3 Username</label>
+            <input class="dark-input" id="m-syr-user" placeholder="COPILOT_WS" />
+          </div>
+          <div>
+            <label class="lbl" for="m-syr-pass">X3 Password</label>
+            <input class="dark-input" id="m-syr-pass" type="password" placeholder="••••••••" />
+          </div>
+          <div class="full" style="display:flex;align-items:center;gap:8px;">
+            <input id="m-syr-ssl" type="checkbox" style="width:auto;" />
+            <label for="m-syr-ssl" style="font-size:12px;color:var(--text-secondary);cursor:pointer;">Allow self-signed SSL certificate</label>
+          </div>
+        </div>
+
+        <!-- SQL Server Direct fields -->
+        <div id="m-sql-fields" class="full form-2" style="margin-top:0;display:none;">
+          <div>
+            <label class="lbl" for="m-server">SQL Server IP / Host</label>
+            <input class="dark-input" id="m-server" placeholder="192.168.3.100" />
+          </div>
+          <div>
+            <label class="lbl" for="m-port">Port</label>
+            <input class="dark-input" id="m-port" value="1433" />
+          </div>
+          <div>
+            <label class="lbl" for="m-db">Database Name</label>
+            <input class="dark-input" id="m-db" placeholder="x3v12" />
+          </div>
+          <div>
+            <label class="lbl" for="m-folder">Sage X3 Folder</label>
+            <input class="dark-input" id="m-folder" placeholder="DVP" />
+          </div>
+          <div class="full">
+            <div class="tab-strip">
+              <button type="button" class="tab-seg active" data-auth="sql">SQL Login</button>
+              <button type="button" class="tab-seg" data-auth="win">Windows Auth</button>
+            </div>
+          </div>
+          <div id="m-sql-auth" class="full form-2" style="margin-top:0;">
+            <div>
+              <label class="lbl" for="m-user">SQL Username</label>
+              <input class="dark-input" id="m-user" placeholder="readonly_user" />
+            </div>
+            <div>
+              <label class="lbl" for="m-pass">SQL Password</label>
+              <input class="dark-input" id="m-pass" type="password" placeholder="••••••••" />
+            </div>
+          </div>
+        </div>
+        <div class="full">
+          <button type="submit" class="icon-btn primary" id="btn-save-conn" style="width:100%;justify-content:center;">Test &amp; Create MCP Link</button>
+          <div id="m-err" class="err-msg"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AI MODEL SETTINGS -->
+  <div class="modal-backdrop" id="modal-llm">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:16px;">AI Model Settings</h3>
+        <button type="button" class="icon-btn" id="btn-close-llm">Done</button>
+      </div>
+      <div class="form-2">
+        <div class="full">
+          <label class="lbl" for="llm-preset">Provider Preset</label>
+          <select class="dark-select" id="llm-preset">
+            <option value="openrouter" selected>OpenRouter (Hidden Server Key)</option>
+            <option value="ollama">Local Ollama (qwen2.5:7b)</option>
+            <option value="lmstudio">Local LM Studio (localhost:1234)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="gemini">Google Gemini (OpenAI Compat)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="llm-model">Model</label>
+          <input class="dark-input" id="llm-model" value="openai/gpt-4o-mini" />
+        </div>
+        <div>
+          <label class="lbl" for="llm-url">Base URL</label>
+          <input class="dark-input" id="llm-url" value="https://openrouter.ai/api/v1" />
+        </div>
+        <div class="full">
+          <label class="lbl" for="llm-key">API Key (optional — server key used automatically)</label>
+          <input class="dark-input" id="llm-key" type="password" name="llm_api_key_override" autocomplete="new-password" placeholder="Using hidden key from server .env" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOCAL MENU DECODER -->
+  <div class="modal-backdrop" id="modal-menu">
+    <div class="modal" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15px;font-family:var(--font-mono);" id="modal-menu-title">Local Menu</h3>
+        <button type="button" class="icon-btn" onclick="document.getElementById('modal-menu').classList.remove('open')">Close</button>
+      </div>
+      <div id="modal-menu-body" class="table-wrap" style="max-height:320px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: DATA TYPE INFO -->
+  <div class="modal-backdrop" id="modal-type">
+    <div class="modal" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;">
+        <h3 style="margin:0;font-size:15px;font-family:var(--font-mono);color:#93C5FD;" id="modal-type-title">Type code</h3>
+        <button type="button" class="icon-btn" onclick="document.getElementById('modal-type').classList.remove('open')">Close</button>
+      </div>
+      <div id="modal-type-body" class="table-wrap" style="margin-top:0;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      projects: [],
+      activeId: null,
+      history: [],
+      expMode: "finder",
+      authMode: "sql",
+      llmProvider: "ollama",
+      lastSqlResult: null,
+    };
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function renderMd(md) {
+      const lines = esc(md).split("\n");
+      let out = "", pre = false, tableRows = [];
+      const inline = (s) => s
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        const head = tableRows[0];
+        const body = tableRows.slice(1).filter(r => !r.every(c => /^:?-{2,}:?$/.test(c.trim())));
+        out += '<div class="table-wrap"><table><thead><tr>' +
+          head.map(c => `<th>${inline(c.trim())}</th>`).join("") +
+          '</tr></thead><tbody>' +
+          body.map(r => '<tr>' + r.map(c => `<td>${inline(c.trim())}</td>`).join("") + '</tr>').join("") +
+          '</tbody></table></div>';
+        tableRows = [];
+      };
+      for (const l of lines) {
+        if (l.startsWith("```")) { flushTable(); out += pre ? "</pre>" : "<pre>"; pre = !pre; continue; }
+        if (pre) { out += l + "\n"; continue; }
+        const t = l.trim();
+        if (t.startsWith("|") && t.endsWith("|") && t.length > 2) {
+          tableRows.push(t.slice(1, -1).split("|"));
+          continue;
+        }
+        flushTable();
+        if (/^#{1,4}\s+/.test(t)) {
+          out += `<p style="font-weight:600;color:#93C5FD;margin-top:10px;">${inline(t.replace(/^#{1,4}\s+/, ""))}</p>`;
+        } else if (/^[-*]\s+/.test(t)) {
+          out += `<p style="padding-left:14px;">• ${inline(t.replace(/^[-*]\s+/, ""))}</p>`;
+        } else {
+          out += t ? `<p>${inline(l)}</p>` : "<br/>";
+        }
+      }
+      flushTable();
+      return pre ? out + "</pre>" : out;
+    }
+
+    function buildTable(cols, rows) {
+      if (!cols || !cols.length) return "";
+      const th = cols.map(c => `<th>${esc(c)}</th>`).join("");
+      const tb = rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c] ?? "")}</td>`).join("")}</tr>`).join("");
+      return `<div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
+    }
+
+    function hasMarkdownTable(md) {
+      if (!md) return false;
+      return /\|\s*:?-{2,}:?\s*\|/.test(String(md));
+    }
+
+    function buildChatTableWidget(mdText, tableData, cid) {
+      if (!tableData || !tableData.rows || !tableData.rows.length) return "";
+      const count = tableData.rows.length;
+      const label = count === 1 ? "1 row" : `${count} rows`;
+      // If the AI already rendered a clean Markdown table with human labels, show only a compact export bar (no duplicate table!)
+      if (hasMarkdownTable(mdText)) {
+        return `<div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;">` +
+          `<span style="font-size:11.5px;color:var(--text-secondary);background:var(--bg-subtle);border:1px solid var(--border);border-radius:999px;padding:3px 10px;">${label}</span>` +
+          `<button type="button" id="${cid}" class="icon-btn" style="min-height:28px;padding:4px 10px;font-size:12px;">Export CSV</button>` +
+          `</div>`;
+      }
+      // Single-value counts don't need a redundant table box either
+      if (count === 1 && (tableData.columns || []).length === 1) {
+        return "";
+      }
+      // Otherwise render one clean table card with header bar + row count + Export CSV
+      return `<div style="margin-top:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg-card);">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg-subtle);gap:8px;">` +
+          `<span style="font-size:12px;font-weight:600;color:var(--text-primary);">${label}</span>` +
+          `<button type="button" id="${cid}" class="icon-btn" style="min-height:26px;padding:3px 10px;font-size:11.5px;">Export CSV</button>` +
+        `</div>` +
+        `<div style="max-height:360px;overflow:auto;">${buildTable(tableData.columns, tableData.rows)}</div>` +
+        `</div>`;
+    }
+
+    function exportCsv(cols, rows, name) {
+      const lines = [cols.join(",")];
+      for (const r of rows) lines.push(cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+      a.download = name || "sage_x3_export.csv";
+      a.click();
+    }
+
+    // Mobile sidebar drawer
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.remove("open");
+    }
+    document.getElementById("btn-mobile-menu").onclick = () => {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("sidebar-backdrop").classList.add("open");
+    };
+    document.getElementById("btn-sidebar-close").onclick = closeMobileSidebar;
+    document.getElementById("sidebar-backdrop").onclick = closeMobileSidebar;
+
+    function switchView(v) {
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      document.querySelectorAll(".view").forEach(p => p.classList.toggle("active", p.id === "view-" + v));
+      closeMobileSidebar();
+      if (v === "explorer" && !document.getElementById("exp-results").children.length) runSearch();
+      if (v === "4gl") load4glFiles();
+      if (v === "guide") updateGuideJson();
+    }
+
+    function updateGuideJson() {
+      const p = state.projects.find(x => x.id === state.activeId) || state.projects[0];
+      const url = p ? p.mcp_url : "https://<your-host>/mcp/<project-id>";
+      const jsonText = JSON.stringify({ mcpServers: { "sage-x3": { url } } }, null, 2);
+      const pre = document.getElementById("guide-json-preview");
+      if (pre) pre.textContent = jsonText;
+    }
+    const guideCopyBtn = document.getElementById("btn-guide-copy-json");
+    if (guideCopyBtn) {
+      guideCopyBtn.onclick = () => {
+        const pre = document.getElementById("guide-json-preview");
+        if (pre) window.copyTxt(pre.textContent, "mcp_config.json copied!");
+      };
+    }
+    document.querySelectorAll(".nav-item").forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+    async function loadFoldersForProject(id, preferred) {
+      const sel = document.getElementById("active-folder");
+      sel.innerHTML = `<option value="${esc(preferred)}">${esc(preferred)}</option>`;
+      sel.value = preferred;
+      document.getElementById("top-folder").textContent = preferred;
+      try {
+        const res = await fetch(`/api/projects/${id}/folders`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const folders = (data.folders || []).filter(f => f.table_count >= 10);
+        if (folders.length) {
+          sel.innerHTML = folders.map(f =>
+            `<option value="${esc(f.folder)}" title="${f.table_count} tables">${esc(f.folder)}</option>`
+          ).join("");
+          if (folders.some(f => f.folder === preferred)) sel.value = preferred;
+          else sel.value = folders[0].folder;
+          document.getElementById("top-folder").textContent = sel.value;
+        }
+      } catch (_) {}
+    }
+
+    function setActiveProject(id, folderOverride) {
+      state.activeId = id;
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("top-project-name").textContent = p.name;
+      const f = folderOverride || p.folder;
+      loadFoldersForProject(id, f);
+      renderSidebarConns();
+    }
+
+    document.getElementById("active-folder").addEventListener("change", e => {
+      document.getElementById("top-folder").textContent = e.target.value || "SEED";
+      if (document.getElementById("view-explorer").classList.contains("active")) runSearch();
+    });
+
+    async function loadProjects() {
+      const res = await fetch("/api/projects");
+      const data = await res.json();
+      state.projects = data.projects || [];
+      if (!state.projects.length) {
+        state.activeId = null;
+        document.getElementById("top-project-name").textContent = "Not connected";
+        document.getElementById("top-folder").textContent = "—";
+        document.getElementById("top-dot").className = "conn-dot warn";
+        const sel = document.getElementById("active-folder");
+        sel.innerHTML = `<option value="">—</option>`;
+        sel.value = "";
+        renderSidebarConns();
+      } else if (!state.activeId || !state.projects.some(p => p.id === state.activeId)) {
+        document.getElementById("top-dot").className = "conn-dot";
+        setActiveProject(state.projects[0].id);
+      } else {
+        document.getElementById("top-dot").className = "conn-dot";
+        renderSidebarConns();
+      }
+      renderConnGrid();
+    }
+
+    function renderSidebarConns() {
+      document.getElementById("side-conn-list").innerHTML = state.projects.map(p => {
+        const dot = p.last_status === "connected" ? "" : (p.last_status === "error" ? "err" : "warn");
+        return `
+          <button type="button" class="conn-pill ${p.id === state.activeId ? "active" : ""}" onclick="setActiveProject('${esc(p.id)}')">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;">${esc(p.name)}</span>
+            <span class="conn-dot ${dot}"></span>
+          </button>`;
+      }).join("");
+    }
+
+    function renderConnGrid() {
+      const grid = document.getElementById("conn-grid");
+      if (!state.projects.length) {
+        grid.innerHTML = `<div class="conn-card" style="grid-column:1 / -1;text-align:center;color:var(--text-secondary);padding:28px;">No connections saved. Click <strong>+ Add Connection</strong> to connect a Sage X3 database.</div>`;
+        return;
+      }
+      grid.innerHTML = state.projects.map(p => {
+        const isSyr = p.conn_type === "syracuse";
+        const metaLine = isSyr
+          ? `SYRACUSE · ${esc(p.syracuse_url || p.server)} · Pool: ${esc(p.pool_alias || p.database)} · ${esc(p.folder)}`
+          : `SQL · ${esc(p.server)}:${esc(p.port)} · ${esc(p.database)} · ${esc(p.folder)}`;
+        return `
+        <div class="conn-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <div style="font-weight:600;font-size:14px;">${esc(p.name)}</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);word-break:break-all;">${metaLine}</div>
+            </div>
+            <span class="conn-dot ${p.last_status === "connected" ? "" : "warn"}" title="${esc(p.last_status)}"></span>
+          </div>
+          <div class="mcp-copy-row">
+            <span>${esc(p.mcp_url)}</span>
+            <button type="button" class="icon-btn" style="min-height:26px;padding:3px 8px;" onclick="copyTxt('${esc(p.mcp_url)}','MCP URL copied!')">Copy</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="icon-btn" onclick="copyJson('${esc(p.mcp_url)}')">Copy JSON</button>
+            <button type="button" class="icon-btn" onclick="testConn('${esc(p.id)}')">Test</button>
+            <button type="button" class="icon-btn" onclick="openEditConn('${esc(p.id)}')">Edit</button>
+            <button type="button" class="icon-btn" style="color:var(--red);" onclick="delConn('${esc(p.id)}')">Delete</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    window.copyTxt = (t, m) => { navigator.clipboard.writeText(t); toast(m || "Copied!"); };
+    window.copyJson = (u) => { navigator.clipboard.writeText(JSON.stringify({ mcpServers: { "sage-x3": { url: u } } }, null, 2)); toast("mcp_config.json copied!"); };
+    window.testConn = async (id) => {
+      toast("Testing...");
+      const r = await fetch(`/api/projects/${id}/test`, { method: "POST" });
+      const d = await r.json();
+      toast(r.ok ? `Connected (${d.table_count} tables)` : "Error: " + d.detail);
+      loadProjects();
+    };
+    window.delConn = async (id) => {
+      if (!confirm("Delete this connection?")) return;
+      await fetch(`/api/projects/${id}`, { method: "DELETE" });
+      if (state.activeId === id) state.activeId = null;
+      toast("Deleted");
+      loadProjects();
+    };
+
+    document.getElementById("btn-copy-active-mcp").onclick = () => {
+      const p = state.projects.find(x => x.id === state.activeId);
+      if (p) window.copyTxt(p.mcp_url, "Active MCP link copied!");
+    };
+
+    // Modals & Connection Type toggle
+    state.connType = "syracuse";
+    state.editingProjectId = null;
+    function setConnType(t) {
+      state.connType = t === "sql" ? "sql" : "syracuse";
+      document.querySelectorAll("[data-conn-type]").forEach(x => x.classList.toggle("active", x.dataset.connType === state.connType));
+      document.getElementById("m-syracuse-fields").style.display = state.connType === "syracuse" ? "grid" : "none";
+      document.getElementById("m-sql-fields").style.display = state.connType === "sql" ? "grid" : "none";
+    }
+    window.openAddWithType = (t) => {
+      state.editingProjectId = null;
+      document.getElementById("form-add-conn").reset();
+      document.getElementById("m-port").value = "1433";
+      document.getElementById("m-err").textContent = "";
+      document.getElementById("modal-add-title").textContent = "Connect Sage X3 (Syracuse)";
+      document.getElementById("btn-save-conn").textContent = "Test & Create MCP Link";
+      document.getElementById("m-syr-pass").placeholder = "••••••••";
+      document.getElementById("m-pass").placeholder = "••••••••";
+      setConnType(t || "syracuse");
+      document.getElementById("modal-add").classList.add("open");
+    };
+    window.openEditConn = (id) => {
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      state.editingProjectId = id;
+      document.getElementById("m-err").textContent = "";
+      document.getElementById("modal-add-title").textContent = `Edit Connection — ${p.name}`;
+      document.getElementById("btn-save-conn").textContent = "Test & Save Changes";
+      document.getElementById("m-name").value = p.name || "";
+      const ctype = p.conn_type === "syracuse" ? "syracuse" : "sql";
+      setConnType(ctype);
+      if (ctype === "syracuse") {
+        document.getElementById("m-syr-url").value = p.syracuse_url || p.server || "";
+        document.getElementById("m-pool").value = p.pool_alias || p.database || "";
+        document.getElementById("m-syr-folder").value = p.folder || "";
+        document.getElementById("m-syr-user").value = p.username || "";
+        document.getElementById("m-syr-pass").value = "";
+        document.getElementById("m-syr-pass").placeholder = "Leave blank to keep existing password";
+        document.getElementById("m-syr-ssl").checked = !Boolean(p.verify_ssl);
+      } else {
+        document.getElementById("m-server").value = p.server || "";
+        document.getElementById("m-port").value = p.port || "1433";
+        document.getElementById("m-db").value = p.database || "";
+        document.getElementById("m-folder").value = p.folder || "";
+        document.getElementById("m-user").value = p.username || "";
+        document.getElementById("m-pass").value = "";
+        document.getElementById("m-pass").placeholder = "Leave blank to keep existing password";
+      }
+      document.getElementById("modal-add").classList.add("open");
+    };
+    document.querySelectorAll("[data-conn-type]").forEach(b => b.onclick = () => setConnType(b.dataset.connType));
+
+    const openAdd = () => window.openAddWithType("syracuse");
+    const closeAdd = () => { state.editingProjectId = null; document.getElementById("modal-add").classList.remove("open"); };
+    document.getElementById("btn-open-add-modal").onclick = openAdd;
+    document.getElementById("btn-top-add").onclick = openAdd;
+    document.getElementById("btn-conn-add").onclick = openAdd;
+    document.getElementById("btn-close-add").onclick = closeAdd;
+
+    document.querySelectorAll("[data-auth]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-auth]").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.authMode = b.dataset.auth;
+      document.getElementById("m-sql-auth").style.display = state.authMode === "sql" ? "grid" : "none";
+    });
+
+    document.getElementById("form-add-conn").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-save-conn");
+      const err = document.getElementById("m-err");
+      const isEdit = Boolean(state.editingProjectId);
+      const editId = state.editingProjectId;
+      err.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Testing...";
+      const payload = state.connType === "syracuse"
+        ? {
+            name: document.getElementById("m-name").value,
+            conn_type: "syracuse",
+            syracuse_url: document.getElementById("m-syr-url").value,
+            pool_alias: document.getElementById("m-pool").value,
+            folder: document.getElementById("m-syr-folder").value || "SEED",
+            username: document.getElementById("m-syr-user").value,
+            password: document.getElementById("m-syr-pass").value,
+            verify_ssl: !document.getElementById("m-syr-ssl").checked,
+          }
+        : {
+            name: document.getElementById("m-name").value,
+            conn_type: "sql",
+            server: document.getElementById("m-server").value,
+            port: document.getElementById("m-port").value,
+            database: document.getElementById("m-db").value,
+            folder: document.getElementById("m-folder").value,
+            username: state.authMode === "sql" ? document.getElementById("m-user").value : "",
+            password: state.authMode === "sql" ? document.getElementById("m-pass").value : "",
+          };
+      try {
+        const res = await fetch(isEdit ? `/api/projects/${encodeURIComponent(editId)}` : "/api/projects", {
+          method: isEdit ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) { err.textContent = data.detail || "Failed"; return; }
+        closeAdd();
+        e.target.reset();
+        document.getElementById("m-port").value = "1433";
+        await loadProjects();
+        setActiveProject(data.project.id);
+        toast(isEdit ? "Connection updated!" : "Connected & MCP link created!");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = state.editingProjectId ? "Test & Save Changes" : "Test & Create MCP Link";
+      }
+    };
+
+    // Syracuse Web Services (SOAP) runner
+    state.lastWsResult = null;
+    function renderWsResult(data, label) {
+      const msg = document.getElementById("ws-msg");
+      const out = document.getElementById("ws-output");
+      const records = data.records || [];
+      const msgs = (data.messages || []).join(" · ");
+      msg.textContent = `${label}: status=${data.status} · ${records.length} record(s)${msgs ? " · " + msgs : ""}`;
+      if (!records.length) {
+        out.style.display = "none";
+        document.getElementById("btn-ws-export").disabled = true;
+        return;
+      }
+      const cols = Array.from(new Set(records.flatMap(r => Object.keys(r))));
+      state.lastWsResult = { cols, rows: records };
+      document.getElementById("btn-ws-export").disabled = false;
+      out.innerHTML = buildTable(cols, records).replace('<div class="table-wrap">', "").replace(/<\/div>$/, "");
+      out.style.display = "block";
+    }
+    document.getElementById("btn-ws-query").onclick = async () => {
+      if (!state.activeId) { toast("Connect a Syracuse pool first"); return; }
+      const kn = document.getElementById("ws-key-name").value.trim();
+      const kv = document.getElementById("ws-key-val").value.trim();
+      const res = await fetch(`/api/projects/${state.activeId}/syracuse/query`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          public_name: document.getElementById("ws-object").value.trim(),
+          list_size: Number(document.getElementById("ws-size").value || 25),
+          object_keys: kn ? [{ key: kn, value: kv }] : [],
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("ws-msg").textContent = "Error: " + (data.detail || "Failed"); return; }
+      renderWsResult(data, "Query");
+    };
+    document.getElementById("btn-ws-read").onclick = async () => {
+      if (!state.activeId) { toast("Connect a Syracuse pool first"); return; }
+      const kn = document.getElementById("ws-key-name").value.trim();
+      const kv = document.getElementById("ws-key-val").value.trim();
+      if (!kn || !kv) { toast("Enter Key Name and Key Value"); return; }
+      const res = await fetch(`/api/projects/${state.activeId}/syracuse/read`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          public_name: document.getElementById("ws-object").value.trim(),
+          object_keys: [{ key: kn, value: kv }],
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("ws-msg").textContent = "Error: " + (data.detail || "Failed"); return; }
+      renderWsResult(data, "Read");
+    };
+    document.getElementById("btn-ws-save").onclick = async () => {
+      if (!state.activeId) { toast("Connect a Syracuse pool first"); return; }
+      const obj = document.getElementById("ws-object").value.trim();
+      const xml = document.getElementById("ws-xml").value.trim();
+      if (!obj || !xml) { toast("Enter Web Service name and XML payload"); return; }
+      if (!confirm(`Confirm writing to Sage X3 object '${obj}' via Syracuse SOAP?`)) return;
+      const res = await fetch(`/api/projects/${state.activeId}/syracuse/save`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ public_name: obj, object_xml: xml }),
+      });
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("ws-msg").textContent = "Error: " + (data.detail || "Save failed"); return; }
+      renderWsResult(data, "Saved");
+      toast(`Saved to ${obj}`);
+    };
+    document.getElementById("btn-ws-export").onclick = () => {
+      if (state.lastWsResult) exportCsv(state.lastWsResult.cols, state.lastWsResult.rows, "syracuse_export.csv");
+    };
+
+    // Model modal
+    const openLlm = () => document.getElementById("modal-llm").classList.add("open");
+    const closeLlm = () => {
+      document.getElementById("modal-llm").classList.remove("open");
+      document.getElementById("btn-model-pill").textContent = `${state.llmProvider === "ollama" ? "Ollama" : "API"}: ${document.getElementById("llm-model").value}`;
+    };
+    document.getElementById("btn-open-llm").onclick = openLlm;
+    document.getElementById("btn-model-pill").onclick = openLlm;
+    document.getElementById("btn-close-llm").onclick = closeLlm;
+
+    const presets = {
+      openrouter: { provider: "openai_compat", url: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
+      ollama: { provider: "ollama", url: "http://localhost:11434", model: "qwen2.5:7b" },
+      lmstudio: { provider: "openai_compat", url: "http://localhost:1234/v1", model: "local-model" },
+      openai: { provider: "openai_compat", url: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+      gemini: { provider: "openai_compat", url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-3.5-flash-lite" },
+    };
+    document.getElementById("llm-preset").onchange = e => {
+      const p = presets[e.target.value];
+      if (!p) return;
+      state.llmProvider = p.provider;
+      document.getElementById("llm-url").value = p.url;
+      document.getElementById("llm-model").value = p.model;
+    };
+
+    // Chat History (Persistent old & new chats)
+    state.activeChatId = null;
+
+    async function loadChats() {
+      try {
+        const res = await fetch("/api/chats");
+        if (!res.ok) return;
+        const data = await res.json();
+        const chats = data.chats || [];
+        const wrap = document.getElementById("side-chat-list");
+        if (!chats.length) {
+          wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:4px 10px;">No saved chats yet</div>`;
+          return;
+        }
+        wrap.innerHTML = chats.map(c => `
+          <div class="conn-pill ${c.id === state.activeChatId ? "active" : ""}" style="padding:6px 8px;">
+            <button type="button" onclick="openChat('${esc(c.id)}')" style="flex:1;min-width:0;background:none;border:none;color:inherit;text-align:left;cursor:pointer;padding:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(c.title)} (${esc(c.folder)})">${esc(c.title)}</button>
+            <button type="button" onclick="deleteChat('${esc(c.id)}', event)" title="Delete chat" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:0 4px;line-height:1;">&times;</button>
+          </div>
+        `).join("");
+      } catch (_) {}
+    }
+
+    window.openChat = async (chatId) => {
+      try {
+        const res = await fetch(`/api/chats/${encodeURIComponent(chatId)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const chat = data.chat;
+        state.activeChatId = chat.id;
+        state.history = (chat.messages || []).map(m => ({ role: m.role, content: m.content }));
+        switchView("chat");
+        const col = document.getElementById("chat-col");
+        col.innerHTML = "";
+        for (const m of (chat.messages || [])) {
+          if (m.role === "user") {
+            col.insertAdjacentHTML("beforeend", `<div class="msg-row user"><div class="msg-bubble-user">${esc(m.content)}</div></div>`);
+          } else {
+            let trace = "";
+            if (m.tools && m.tools.length) {
+              trace = `<details class="trace-box"><summary>Verified with ${m.tools.length} live tool call(s)</summary><div class="trace-pills">${m.tools.map(t => `<span class="trace-pill">${esc(t.tool)}</span>`).join("")}</div></details>`;
+            }
+            let tbl = "";
+            if (m.table_data && m.table_data.rows && m.table_data.rows.length) {
+              const cid = "csv-" + Math.random().toString(36).slice(2, 8);
+              tbl = buildChatTableWidget(m.content, m.table_data, cid);
+              setTimeout(() => {
+                const b = document.getElementById(cid);
+                if (b) b.onclick = () => exportCsv(m.table_data.columns, m.table_data.rows, "sage_x3_chat.csv");
+              }, 0);
+            }
+            col.insertAdjacentHTML("beforeend", `<div class="msg-row"><div class="msg-bubble-ai">${trace}${renderMd(m.content)}${tbl}</div></div>`);
+          }
+        }
+        document.getElementById("chat-scroll").scrollTop = document.getElementById("chat-scroll").scrollHeight;
+        loadChats();
+      } catch (_) {}
+    };
+
+    window.deleteChat = async (chatId, ev) => {
+      if (ev) ev.stopPropagation();
+      await fetch(`/api/chats/${encodeURIComponent(chatId)}`, { method: "DELETE" });
+      if (state.activeChatId === chatId) {
+        document.getElementById("btn-new-chat").click();
+      }
+      loadChats();
+    };
+
+    // Chat
+    document.getElementById("btn-new-chat").onclick = () => {
+      state.activeChatId = null;
+      state.history = [];
+      switchView("chat");
+      document.getElementById("chat-col").innerHTML = `
+        <div class="hero" id="chat-hero">
+          <h1>Where should we start?</h1>
+          <p>Ask any Sage X3 question. Verified against live SQL Server &amp; 1,193 documented tables.</p>
+          <div class="chip-grid">
+            <button type="button" class="prompt-chip" onclick="sendPrompt(this.textContent)">List the first 10 purchase orders (POH)</button>
+            <button type="button" class="prompt-chip" onclick="sendPrompt(this.textContent)">List the first 10 sales orders (SOH)</button>
+            <button type="button" class="prompt-chip" onclick="sendPrompt(this.textContent)">Decode local menu 280 and explain its values</button>
+            <button type="button" class="prompt-chip" onclick="sendPrompt(this.textContent)">How do I join SORDERQ with BPCUSTOMER?</button>
+          </div>
+        </div>`;
+      loadChats();
+    };
+    window.sendPrompt = (txt) => {
+      document.getElementById("chat-input").value = txt;
+      document.getElementById("chat-form").requestSubmit();
+    };
+    document.querySelectorAll(".prompt-chip").forEach(c => c.onclick = () => window.sendPrompt(c.textContent));
+
+    document.getElementById("chat-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chat-input");
+      const msg = inp.value.trim();
+      if (!msg || !state.activeId) return;
+      const hero = document.getElementById("chat-hero");
+      if (hero) hero.remove();
+
+      const col = document.getElementById("chat-col");
+      const scroll = document.getElementById("chat-scroll");
+      col.insertAdjacentHTML("beforeend", `<div class="msg-row user"><div class="msg-bubble-user">${esc(msg)}</div></div>`);
+      inp.value = "";
+
+      const lid = "ai-" + Date.now();
+      col.insertAdjacentHTML("beforeend", `
+        <div class="msg-row" id="${lid}">
+          <div class="msg-bubble-ai"><p class="thinking-text"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#60A5FA;animation:x3-pulse 1.1s ease-in-out infinite;"></span> Thinking...</p></div>
+        </div>`);
+      scroll.scrollTop = scroll.scrollHeight;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            project_id: state.activeId,
+            folder: document.getElementById("active-folder").value.trim(),
+            chat_id: state.activeChatId,
+            message: msg,
+            history: state.history,
+            provider: state.llmProvider,
+            base_url: document.getElementById("llm-url").value,
+            model: document.getElementById("llm-model").value,
+            api_key: document.getElementById("llm-key").value,
+          }),
+        });
+        const data = await res.json();
+        const rowEl = document.getElementById(lid);
+        const bubble = rowEl.querySelector(".msg-bubble-ai");
+        if (!res.ok) {
+          bubble.innerHTML = `<p style="color:var(--red);">${esc(data.detail || "Chat request failed")}</p>`;
+          return;
+        }
+        if (data.chat_id) {
+          state.activeChatId = data.chat_id;
+          loadChats();
+        }
+        state.history.push({ role: "user", content: msg }, { role: "assistant", content: data.reply });
+        let trace = "";
+        if (data.tools && data.tools.length) {
+          trace = `<details class="trace-box"><summary>Verified with ${data.tools.length} live tool call(s)</summary><div class="trace-pills">${data.tools.map(t => `<span class="trace-pill">${esc(t.tool)}</span>`).join("")}</div></details>`;
+        }
+        let tbl = "";
+        if (data.table_data && data.table_data.rows && data.table_data.rows.length) {
+          const cid = "csv-" + Date.now();
+          tbl = buildChatTableWidget(data.reply, data.table_data, cid);
+          setTimeout(() => {
+            const b = document.getElementById(cid);
+            if (b) b.onclick = () => exportCsv(data.table_data.columns, data.table_data.rows, "sage_x3_chat.csv");
+          }, 0);
+        }
+        bubble.innerHTML = trace + renderMd(data.reply) + tbl;
+        scroll.scrollTop = scroll.scrollHeight;
+      } catch (err) {
+        document.getElementById(lid).querySelector(".msg-bubble-ai").innerHTML = `<p style="color:var(--red);">${esc(err.message)}</p>`;
+      }
+    };
+
+    // Explorer
+    document.querySelectorAll("[data-exp-mode]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-exp-mode]").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.expMode = b.dataset.expMode;
+      runSearch();
+    });
+
+    let tmr = null;
+    async function runSearch() {
+      if (!state.activeId) return;
+      const q = document.getElementById("exp-search").value.trim();
+      const f = document.getElementById("active-folder").value.trim();
+      const res = await fetch(`/api/projects/${state.activeId}/tables?q=${encodeURIComponent(q)}&folder=${encodeURIComponent(f)}&mode=${state.expMode}`);
+      const data = await res.json();
+      document.getElementById("exp-results").innerHTML = (data.tables || []).map(t => {
+        const code = t.name || t.table_code;
+        const abbr = t.abbrev || t.abbreviation || "";
+        return `<button type="button" class="exp-row" onclick="inspectTbl('${esc(code)}', this)">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-primary);">${esc(code)} ${abbr ? `[${esc(abbr)}]` : ""}</div>
+          <div style="font-size:11px;color:var(--text-secondary);">${esc(t.description || "")}</div>
+        </button>`;
+      }).join("") || "<p style='color:var(--text-muted);font-size:12px;'>No tables found.</p>";
+    }
+    document.getElementById("exp-search").oninput = () => { clearTimeout(tmr); tmr = setTimeout(runSearch, 250); };
+
+    // Right pane sub-tabs (Table Spec vs SQL Runner)
+    function setRightTab(tab) {
+      document.querySelectorAll("[data-right-tab]").forEach(b => b.classList.toggle("active", b.dataset.rightTab === tab));
+      document.getElementById("exp-pane-spec").style.display = tab === "spec" ? "flex" : "none";
+      document.getElementById("exp-pane-sql").style.display = tab === "sql" ? "flex" : "none";
+    }
+    document.querySelectorAll("[data-right-tab]").forEach(b => b.onclick = () => setRightTab(b.dataset.rightTab));
+
+    state.currentSpecFields = [];
+    function renderSpecFields(filterText) {
+      const q = (filterText || "").trim().toLowerCase();
+      const rows = (state.currentSpecFields || []).filter(f =>
+        !q || (f.field || "").toLowerCase().includes(q) || (f.title || "").toLowerCase().includes(q) || (f.link_expr || "").toLowerCase().includes(q)
+      );
+      const wrap = document.getElementById("exp-spec-fields");
+      if (!rows.length) {
+        wrap.innerHTML = `<div style="padding:12px;color:var(--text-muted);font-size:12px;">No matching fields.</div>`;
+        return;
+      }
+      wrap.innerHTML = `<table>
+        <thead><tr>
+          <th>Field</th><th>Normal title</th><th>Dim.</th><th>Type</th><th>Length</th><th>Menu</th><th>Link expression</th><th>Cancellation</th><th>Act</th>
+        </tr></thead>
+        <tbody>${rows.map(f => {
+          const menuHtml = f.menu
+            ? `<button type="button" onclick="openLocalMenu(${Number(f.menu)})" style="background:none;border:none;color:#60A5FA;cursor:pointer;font-family:var(--font-mono);text-decoration:underline;padding:0;">${esc(f.menu)}</button>`
+            : "";
+          const typeHtml = f.type
+            ? `<button type="button" onclick="openDatatype('${esc(f.type)}')" style="background:none;border:none;color:#60A5FA;cursor:pointer;font-family:var(--font-mono);text-decoration:underline;padding:0;">${esc(f.type)}</button>`
+            : "";
+          return `<tr>
+            <td><button type="button" onclick="insCol('${esc(f.field)}_0');setRightTab('sql')" title="Click to insert ${esc(f.field)}_0 into SQL" style="background:none;border:none;color:#F0F6FC;font-family:var(--font-mono);font-weight:600;cursor:pointer;padding:0;">${esc(f.field)}</button></td>
+            <td style="white-space:normal;min-width:160px;">${esc(f.title || "")}</td>
+            <td>${esc(f.dim || "")}</td>
+            <td>${typeHtml}</td>
+            <td>${esc(f.length || "")}</td>
+            <td>${menuHtml}</td>
+            <td style="color:#38BDF8;font-family:var(--font-mono);font-size:11px;">${esc(f.link_expr || "")}</td>
+            <td>${esc(f.cancel || "")}</td>
+            <td style="font-family:var(--font-mono);">${esc(f.act || "")}</td>
+          </tr>`;
+        }).join("")}</tbody>
+      </table>`;
+    }
+    document.getElementById("exp-field-filter").oninput = (e) => renderSpecFields(e.target.value);
+
+    window.openDatatype = async (code) => {
+      document.getElementById("modal-type-title").textContent = `Type code ${code}`;
+      document.getElementById("modal-type-body").innerHTML = `<div style="padding:12px;color:var(--text-secondary);">Loading...</div>`;
+      document.getElementById("modal-type").classList.add("open");
+      try {
+        const res = await fetch(`/api/datatype/${encodeURIComponent(code)}`);
+        const data = await res.json();
+        if (!data.found || !data.datatype) {
+          document.getElementById("modal-type-body").innerHTML = `<div style="padding:12px;color:var(--text-muted);">No dictionary definition found for type <code>${esc(code)}</code>.</div>`;
+          return;
+        }
+        const d = data.datatype;
+        document.getElementById("modal-type-title").textContent = d.title ? d.title : `Type code ${d.code}`;
+        const linkedTblHtml = d.linked_table
+          ? `<button type="button" onclick="document.getElementById('modal-type').classList.remove('open');inspectTbl('${esc(d.linked_table)}')" style="background:none;border:none;color:#60A5FA;cursor:pointer;font-family:var(--font-mono);text-decoration:underline;padding:0;">${esc(d.linked_table)}</button>`
+          : "";
+        const menuHtml = d.menu_no
+          ? `<button type="button" onclick="document.getElementById('modal-type').classList.remove('open');openLocalMenu(${Number(d.menu_no)})" style="background:none;border:none;color:#60A5FA;cursor:pointer;font-family:var(--font-mono);text-decoration:underline;padding:0;">${esc(d.menu_no)}</button>`
+          : "";
+        document.getElementById("modal-type-body").innerHTML = `<table>
+          <thead><tr>
+            <th>Linked object</th><th>Linked table</th><th>Internal type</th><th>Adonix format</th><th>Local menu No</th><th>Activity code</th>
+          </tr></thead>
+          <tbody><tr>
+            <td style="font-family:var(--font-mono);">${esc(d.linked_object || "")}</td>
+            <td>${linkedTblHtml}</td>
+            <td>${esc(d.internal_type || "")}</td>
+            <td style="font-family:var(--font-mono);">${esc(d.format || "")}</td>
+            <td>${menuHtml}</td>
+            <td style="font-family:var(--font-mono);"></td>
+          </tr></tbody>
+        </table>`;
+      } catch (err) {
+        document.getElementById("modal-type-body").innerHTML = `<div style="padding:12px;color:var(--red);">${esc(err.message)}</div>`;
+      }
+    };
+
+    window.openLocalMenu = async (menuNo) => {
+      const f = (document.getElementById("active-folder").value.trim() || "SEED").toUpperCase();
+      document.getElementById("modal-menu-title").textContent = `Local Menu ${menuNo} (${f})`;
+      document.getElementById("modal-menu-body").innerHTML = `<div style="padding:12px;color:var(--text-secondary);">Loading...</div>`;
+      document.getElementById("modal-menu").classList.add("open");
+      try {
+        const res = await fetch(`/api/projects/${state.activeId}/menu/${menuNo}?folder=${encodeURIComponent(f)}`);
+        const data = await res.json();
+        const items = data.items || [];
+        document.getElementById("modal-menu-body").innerHTML = items.length
+          ? `<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>${items.map(i => `<tr><td style="font-family:var(--font-mono);color:#93C5FD;">${esc(i.code)}</td><td>${esc(i.label)}</td></tr>`).join("")}</tbody></table>`
+          : `<div style="padding:12px;color:var(--text-muted);">No entries found for menu ${menuNo}.</div>`;
+      } catch (err) {
+        document.getElementById("modal-menu-body").innerHTML = `<div style="padding:12px;color:var(--red);">${esc(err.message)}</div>`;
+      }
+    };
+
+    window.inspectTbl = async (code, el) => {
+      document.querySelectorAll(".exp-row").forEach(r => r.classList.remove("active"));
+      if (el) el.classList.add("active");
+      setRightTab("spec");
+      const f = (document.getElementById("active-folder").value.trim() || "SEED").toUpperCase();
+      const res = await fetch(`/api/projects/${state.activeId}/table/${encodeURIComponent(code)}?folder=${encodeURIComponent(f)}`);
+      const data = await res.json();
+      const info = data.live?.tables?.[code];
+      const finder = data.finder || {};
+      const tMeta = finder.table || {};
+      const exists = Boolean(info?.exists_in_folder);
+      const cols = (info?.sql_columns || []).map(c => c.column);
+
+      document.getElementById("exp-title").textContent = `${code}${tMeta.abbrev ? ` [${tMeta.abbrev}]` : ""} — ${tMeta.description || info?.description || "Table"}`;
+      document.getElementById("exp-desc").innerHTML = exists
+        ? `<span style="color:var(--green);">● Present in [${esc(f)}]</span> · ${cols.length} live SQL column(s)`
+        : `<span style="color:var(--amber);">● Not present in [${esc(f)}]</span> (showing standard Sage X3 Help Dictionary spec)`;
+
+      // 1. Table summary grid
+      document.getElementById("exp-spec-summary").innerHTML = `<div class="table-wrap" style="margin-top:0;"><table>
+        <thead><tr><th>Table</th><th>Abbreviation</th><th>Description</th><th>Module</th><th>Activity code</th></tr></thead>
+        <tbody><tr>
+          <td style="font-family:var(--font-mono);font-weight:600;color:#F0F6FC;">${esc(tMeta.name || code)}</td>
+          <td style="font-family:var(--font-mono);color:#93C5FD;">${esc(tMeta.abbrev || "")}</td>
+          <td>${esc(tMeta.description || info?.description || "")}</td>
+          <td>${esc(tMeta.module || "")}</td>
+          <td style="font-family:var(--font-mono);">${esc(tMeta.activity || "")}</td>
+        </tr></tbody>
+      </table></div>`;
+
+      // 2. Keys grid
+      const keys = finder.keys || [];
+      document.getElementById("exp-spec-keys").innerHTML = keys.length
+        ? `<div class="table-wrap" style="margin-top:0;"><table>
+            <thead><tr><th>Key</th><th>Description</th><th>Duplicates</th><th>Activity code</th></tr></thead>
+            <tbody>${keys.map(k => `<tr>
+              <td style="font-family:var(--font-mono);font-weight:600;color:#93C5FD;">${esc(k.key)}</td>
+              <td style="font-family:var(--font-mono);">${esc(k.segments)}</td>
+              <td>${esc(k.duplicates || "")}</td>
+              <td style="font-family:var(--font-mono);">${esc(k.activity || "")}</td>
+            </tr>`).join("")}</tbody>
+          </table></div>`
+        : "";
+
+      // 3. Fields grid (Help Dictionary, or fallback to live SQL columns for custom Z*/X*/Y* tables)
+      if (finder.fields && finder.fields.length) {
+        state.currentSpecFields = finder.fields;
+      } else {
+        state.currentSpecFields = (info?.sql_columns || []).map(c => ({
+          field: c.column, title: "Live SQL column", dim: "", type: c.data_type, length: "", menu: "", link_expr: "", cancel: "", act: ""
+        }));
+      }
+      document.getElementById("exp-field-filter").value = "";
+      document.getElementById("exp-spec-fields-wrap").style.display = state.currentSpecFields.length ? "block" : "none";
+      renderSpecFields("");
+
+      // Prepare SQL Runner tab
+      if (!exists) {
+        document.getElementById("exp-col-pills").innerHTML = "";
+        document.getElementById("exp-sql").value = "";
+        return;
+      }
+      document.getElementById("exp-col-pills").innerHTML = cols.slice(0, 60).map(c => `<button type="button" class="col-pill" onclick="insCol('${esc(c)}')">${esc(c)}</button>`).join("");
+      document.getElementById("exp-sql").value = `SELECT TOP 25 ${cols.length ? cols.slice(0, 6).join(", ") : "*"}\nFROM [${f}].[${code}]`;
+    };
+    window.insCol = (c) => {
+      const ta = document.getElementById("exp-sql");
+      const p = ta.selectionStart || ta.value.length;
+      ta.value = ta.value.slice(0, p) + c + ta.value.slice(p);
+      ta.focus();
+    };
+
+    async function runSql() {
+      const res = await fetch(`/api/projects/${state.activeId}/sql`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sql: document.getElementById("exp-sql").value, folder: document.getElementById("active-folder").value.trim() }),
+      });
+      const data = await res.json();
+      const err = document.getElementById("sql-err");
+      const out = document.getElementById("sql-output");
+      err.textContent = "";
+      if (!res.ok) { err.textContent = data.detail || "Query error"; out.style.display = "none"; return; }
+      state.lastSqlResult = data;
+      document.getElementById("sql-meta").textContent = `${data.row_count} row(s)${data.has_more ? " (truncated)" : ""}`;
+      document.getElementById("btn-export-csv").disabled = !(data.rows && data.rows.length);
+      out.innerHTML = buildTable(data.columns, data.rows).replace('<div class="table-wrap">', "").replace(/<\/div>$/, "");
+      out.style.display = "block";
+    }
+    document.getElementById("btn-run-sql").onclick = runSql;
+    document.getElementById("exp-sql").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runSql(); } });
+    document.getElementById("btn-export-csv").onclick = () => { if (state.lastSqlResult) exportCsv(state.lastSqlResult.columns, state.lastSqlResult.rows, "sage_x3_sql.csv"); };
+
+    function makeResizable(handleId, targetEl, minW, maxW) {
+      const handle = document.getElementById(handleId);
+      if (!handle || !targetEl) return;
+      let startX = 0, startW = 0;
+      const onMove = (e) => {
+        const next = Math.min(maxW, Math.max(minW, startW + (e.clientX - startX)));
+        targetEl.style.width = next + "px";
+      };
+      const onUp = () => {
+        handle.classList.remove("dragging");
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+      handle.addEventListener("mousedown", (e) => {
+        startX = e.clientX;
+        startW = targetEl.getBoundingClientRect().width;
+        handle.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+        document.body.style.userSelect = "none";
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+    }
+    makeResizable("resizer-sidebar", document.getElementById("sidebar"), 190, 440);
+    makeResizable("resizer-explorer", document.querySelector(".vscode-pane-left"), 220, 560);
+    makeResizable("resizer-4gl", document.getElementById("pane-4gl-left"), 200, 480);
+
+    // Sage X3 4GL Studio
+    state.active4gl = "";
+    const FOURGL_TEMPLATE = `# Sage X3 4GL Specific Script\n$ACTION\n  Case ACTION\n    When "VERIF_CRE" : Gosub VERIF_CRE\n  Endcase\nReturn\n\n$VERIF_CRE\n  # Add your validation logic here\nReturn\n`;
+
+    async function load4glFiles() {
+      try {
+        const res = await fetch("/api/4gl");
+        if (!res.ok) return;
+        const data = await res.json();
+        const files = data.files || [];
+        document.getElementById("list-4gl-files").innerHTML = files.length
+          ? files.map(f => `<button type="button" class="exp-row ${f.filename === state.active4gl ? "active" : ""}" onclick="open4glFile('${esc(f.filename)}')">
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-primary);">${esc(f.filename)}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${f.size} bytes</div>
+            </button>`).join("")
+          : `<div style="font-size:12px;color:var(--text-muted);padding:6px;">No 4GL scripts yet. Click "+ New 4GL Script" or ask Copilot to write &amp; save one.</div>`;
+      } catch (_) {}
+    }
+
+    function setFourglReadOnly(isRo, label) {
+      const ed = document.getElementById("fourgl-editor");
+      const badge = document.getElementById("fourgl-ro-badge");
+      const btnSave = document.getElementById("btn-4gl-save");
+      const btnDel = document.getElementById("btn-4gl-delete");
+      ed.readOnly = Boolean(isRo);
+      badge.style.display = isRo ? "inline-flex" : "none";
+      if (isRo && label) badge.textContent = label;
+      btnSave.textContent = isRo ? "Save Local Copy" : "Save (Ctrl+S)";
+      btnDel.style.display = isRo ? "none" : "inline-flex";
+      state.isLive4glRo = Boolean(isRo);
+    }
+
+    function getLive4glHistory() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem("sage_x3_live_4gl_session") || "[]");
+        if (Array.isArray(saved)) return saved;
+      } catch (_) {}
+      return [];
+    }
+
+    function saveLive4glHistory(name) {
+      const clean = name.toUpperCase().replace(/\.SRC$/i, "");
+      const existing = getLive4glHistory();
+      const list = existing.includes(clean) ? existing : [...existing, clean];
+      sessionStorage.setItem("sage_x3_live_4gl_session", JSON.stringify(list));
+      renderLive4glList(clean);
+    }
+
+    window.removeLive4glItem = (name, ev) => {
+      if (ev) ev.stopPropagation();
+      const list = getLive4glHistory().filter(x => x !== name);
+      sessionStorage.setItem("sage_x3_live_4gl_session", JSON.stringify(list));
+      const cur = (document.getElementById("fourgl-name").value || "").replace(/\.src$/i, "").toUpperCase();
+      if (state.isLive4glRo && cur === name) {
+        state.active4gl = "";
+        document.getElementById("fourgl-name").value = "";
+        document.getElementById("fourgl-name-label").textContent = "No file selected";
+        document.getElementById("fourgl-editor").value = "";
+        document.getElementById("fourgl-status").textContent = "";
+        setFourglReadOnly(false);
+      }
+      renderLive4glList(state.isLive4glRo ? cur : "");
+    };
+
+    function renderLive4glList(activeName) {
+      const box = document.getElementById("list-live-4gl-files");
+      if (!box) return;
+      const items = getLive4glHistory();
+      if (!items.length) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px 6px;line-height:1.5;">Type a script name above (e.g. <code>SPESDH</code>) and press <strong>Enter</strong> or click <strong>Load</strong>. Opened scripts stay here for this session.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(n => `
+        <div class="exp-row ${activeName === n ? "active" : ""}" style="display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;" onclick="openLive4gl('${esc(n)}')">
+          <div style="min-width:0;">
+            <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(n)}.src</div>
+            <div style="font-size:10.5px;color:var(--text-muted);">Live · Read-only</div>
+          </div>
+          <button type="button" title="Close" onclick="removeLive4glItem('${esc(n)}', event)" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;line-height:1;padding:2px 5px;border-radius:4px;">×</button>
+        </div>`).join("");
+    }
+
+    window.openLive4gl = async (scriptName) => {
+      const clean = (scriptName || "").trim().toUpperCase().replace(/\.SRC$/i, "");
+      if (!clean) { toast("Enter a script name (e.g. SPESDH)"); return; }
+      if (!state.activeId) { toast("Connect a Syracuse server first"); return; }
+      const p = state.projects.find(x => x.id === state.activeId);
+      if (!p || p.conn_type !== "syracuse") { toast("Switch to a Syracuse connection to read live scripts"); return; }
+
+      // Ensure Live Server tab is visibly selected
+      document.querySelectorAll("[data-4gl-mode]").forEach(x => x.classList.toggle("active", x.dataset["4glMode"] === "live"));
+      document.getElementById("panel-4gl-local").style.display = "none";
+      document.getElementById("panel-4gl-live").style.display = "flex";
+      document.getElementById("btn-4gl-new").style.visibility = "hidden";
+
+      const btn = document.getElementById("btn-live-4gl-load");
+      const statusEl = document.getElementById("fourgl-status");
+      const inp = document.getElementById("live-4gl-input");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading..."; }
+      statusEl.textContent = `Loading ${clean}.src from ${p.folder}...`;
+
+      try {
+        const res = await fetch(`/api/projects/${encodeURIComponent(state.activeId)}/syracuse/4gl/read`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ script_name: clean }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          const msg = data.o_msg || (data.messages || []).join(" · ") || data.detail || `Script not found: ${clean}`;
+          statusEl.textContent = msg;
+          toast(msg);
+          return;
+        }
+        state.active4gl = `${data.script_name}.src`;
+        document.getElementById("fourgl-name").value = `${data.script_name}.src`;
+        document.getElementById("fourgl-name-label").textContent = `${data.script_name}.src`;
+        document.getElementById("fourgl-editor").value = data.content || "";
+        statusEl.textContent = data.o_msg || "Loaded (read-only)";
+        setFourglReadOnly(true, `READ-ONLY · ${p.folder}/TRT`);
+        saveLive4glHistory(data.script_name);
+        if (inp) inp.value = "";
+        load4glFiles();
+      } catch (err) {
+        statusEl.textContent = err.message || "Failed to load script";
+        toast("Failed to load script");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Load"; }
+      }
+    };
+
+    const live4glInput = document.getElementById("live-4gl-input");
+    const btnLiveLoad = document.getElementById("btn-live-4gl-load");
+    if (btnLiveLoad && live4glInput) {
+      btnLiveLoad.onclick = () => window.openLive4gl(live4glInput.value);
+      live4glInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); window.openLive4gl(live4glInput.value); }
+      });
+    }
+    const btn4glCopy = document.getElementById("btn-4gl-copy");
+    if (btn4glCopy) {
+      btn4glCopy.onclick = () => {
+        navigator.clipboard.writeText(document.getElementById("fourgl-editor").value || "");
+        toast("Script copied!");
+      };
+    }
+
+    document.querySelectorAll("[data-4gl-mode]").forEach(b => b.onclick = () => {
+      const m = b.dataset["4glMode"];
+      document.querySelectorAll("[data-4gl-mode]").forEach(x => x.classList.toggle("active", x === b));
+      document.getElementById("panel-4gl-local").style.display = m === "local" ? "flex" : "none";
+      document.getElementById("panel-4gl-live").style.display = m === "live" ? "flex" : "none";
+      document.getElementById("btn-4gl-new").style.visibility = m === "local" ? "visible" : "hidden";
+      if (m === "live") renderLive4glList(state.isLive4glRo ? state.active4gl.replace(/\.src$/i, "") : "");
+    });
+
+    window.open4glFile = async (filename) => {
+      const res = await fetch(`/api/4gl/${encodeURIComponent(filename)}`);
+      if (!res.ok) { toast("Failed to load file"); return; }
+      const data = await res.json();
+      state.active4gl = data.filename;
+      document.getElementById("fourgl-name").value = data.filename;
+      document.getElementById("fourgl-name-label").textContent = data.filename;
+      document.getElementById("fourgl-editor").value = data.content || "";
+      document.getElementById("fourgl-status").textContent = "Loaded";
+      setFourglReadOnly(false);
+      renderLive4glList("");
+      load4glFiles();
+    };
+
+    async function save4glFile(overrideName, overrideContent) {
+      const name = (overrideName ?? document.getElementById("fourgl-name").value).trim();
+      const content = overrideContent ?? document.getElementById("fourgl-editor").value;
+      if (!name) { toast("Click 'New' in the left explorer to create a script"); return false; }
+      const res = await fetch("/api/4gl", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: name, content }),
+      });
+      const data = await res.json();
+      if (!res.ok) { toast("Error: " + (data.detail || "Save failed")); return false; }
+      state.active4gl = data.filename;
+      document.getElementById("fourgl-name").value = data.filename;
+      document.getElementById("fourgl-name-label").textContent = data.filename;
+      document.getElementById("fourgl-status").textContent = `Saved (${data.size} bytes)`;
+      setFourglReadOnly(false);
+      toast(`Saved ${data.filename}`);
+      await load4glFiles();
+      return true;
+    }
+
+    const inlineNewWrap = document.getElementById("fourgl-inline-new");
+    const inlineNewInp = document.getElementById("fourgl-new-input");
+    document.getElementById("btn-4gl-new").onclick = () => {
+      inlineNewWrap.style.display = "block";
+      inlineNewInp.value = "";
+      inlineNewInp.focus();
+    };
+    inlineNewInp.addEventListener("keydown", async (e) => {
+      if (e.key === "Escape") {
+        inlineNewWrap.style.display = "none";
+        inlineNewInp.value = "";
+        return;
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const raw = inlineNewInp.value.trim();
+        if (!raw) return;
+        inlineNewWrap.style.display = "none";
+        inlineNewInp.value = "";
+        document.getElementById("fourgl-editor").value = FOURGL_TEMPLATE;
+        const ok = await save4glFile(raw, FOURGL_TEMPLATE);
+        if (ok) document.getElementById("fourgl-editor").focus();
+      }
+    });
+    inlineNewInp.addEventListener("blur", () => {
+      if (!inlineNewInp.value.trim()) inlineNewWrap.style.display = "none";
+    });
+    document.getElementById("btn-4gl-save").onclick = () => save4glFile();
+    document.getElementById("fourgl-editor").addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        save4glFile();
+      }
+    });
+    document.getElementById("btn-4gl-delete").onclick = async () => {
+      const name = document.getElementById("fourgl-name").value.trim();
+      if (!name || !confirm(`Delete ${name}?`)) return;
+      const res = await fetch(`/api/4gl/${encodeURIComponent(name)}`, { method: "DELETE" });
+      if (res.ok) {
+        state.active4gl = "";
+        document.getElementById("fourgl-name").value = "";
+        document.getElementById("fourgl-name-label").textContent = "No file selected";
+        document.getElementById("fourgl-editor").value = "";
+        document.getElementById("fourgl-status").textContent = "";
+        toast(`Deleted ${name}`);
+        load4glFiles();
+      }
+    };
+    document.getElementById("btn-4gl-ask").onclick = () => {
+      const name = document.getElementById("fourgl-name").value.trim();
+      if (!name) { toast("Save or open a 4GL script first"); return; }
+      switchView("chat");
+      window.sendPrompt(`Read and review my saved 4GL script ${name} — explain what it does and suggest improvements.`);
+    };
+
+    async function initLlmConfig() {
+      try {
+        const res = await fetch("/api/llm-config");
+        if (!res.ok) return;
+        const cfg = await res.json();
+        state.llmProvider = cfg.provider || "openai_compat";
+        document.getElementById("llm-url").value = cfg.base_url || "https://openrouter.ai/api/v1";
+        document.getElementById("llm-model").value = cfg.model || "openai/gpt-4o-mini";
+        if (cfg.has_openrouter_key && (cfg.base_url || "").includes("openrouter.ai")) {
+          document.getElementById("llm-preset").value = "openrouter";
+          document.getElementById("btn-model-pill").textContent = `OpenRouter: ${cfg.model.split("/").pop()}`;
+        } else {
+          document.getElementById("btn-model-pill").textContent = `${state.llmProvider === "ollama" ? "Ollama" : "API"}: ${cfg.model}`;
+        }
+      } catch (_) {}
+    }
+
+    // Theme Toggle (Dark / Light mode persisted in localStorage)
+    function applyTheme(theme) {
+      const t = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("sage_x3_theme", t);
+      const isLight = t === "light";
+      document.getElementById("icon-sun").style.display = isLight ? "none" : "inline";
+      document.getElementById("icon-moon").style.display = isLight ? "inline" : "none";
+      document.getElementById("theme-label").textContent = isLight ? "Dark" : "Light";
+    }
+    applyTheme(localStorage.getItem("sage_x3_theme") || "dark");
+    document.getElementById("btn-theme-toggle").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    };
+
+    state.activeGuideScript = "ZCOPILOT_SQL.src";
+    async function loadGuide4glCode(filename) {
+      const target = filename || state.activeGuideScript || "ZCOPILOT_SQL.src";
+      state.activeGuideScript = target;
+      const el = document.getElementById("guide-4gl-code");
+      if (!el) return;
+      el.textContent = `Loading ${target}...`;
+      try {
+        const res = await fetch(`/api/4gl/${encodeURIComponent(target)}`);
+        if (!res.ok) { el.textContent = `${target} not found in x3_sources/.`; return; }
+        const data = await res.json();
+        el.textContent = data.content || "";
+      } catch (_) {
+        el.textContent = `Unable to load ${target}.`;
+      }
+    }
+    document.querySelectorAll("[data-guide-script]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-guide-script]").forEach(x => x.classList.toggle("active", x === b));
+      loadGuide4glCode(b.dataset.guideScript);
+    });
+    const btnCopy4gl = document.getElementById("btn-guide-copy-4gl");
+    if (btnCopy4gl) {
+      btnCopy4gl.onclick = () => {
+        const txt = document.getElementById("guide-4gl-code").textContent || "";
+        navigator.clipboard.writeText(txt);
+        toast(`${state.activeGuideScript} copied!`);
+      };
+    }
+    const btnDl4gl = document.getElementById("btn-guide-dl-4gl");
+    if (btnDl4gl) {
+      btnDl4gl.onclick = () => {
+        const txt = document.getElementById("guide-4gl-code").textContent || "";
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = state.activeGuideScript || "ZCOPILOT_SQL.src";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+    }
+
+    // Gemini-style smart chat scroll + jump-to-bottom button
+    const chatScrollEl = document.getElementById("chat-scroll");
+    const btnScrollBottom = document.getElementById("btn-scroll-bottom");
+    function updateScrollBtn() {
+      if (!chatScrollEl || !btnScrollBottom) return;
+      const dist = chatScrollEl.scrollHeight - chatScrollEl.scrollTop - chatScrollEl.clientHeight;
+      btnScrollBottom.classList.toggle("show", dist > 120);
+    }
+    if (chatScrollEl) {
+      chatScrollEl.addEventListener("scroll", updateScrollBtn, { passive: true });
+      new MutationObserver(() => {
+        const dist = chatScrollEl.scrollHeight - chatScrollEl.scrollTop - chatScrollEl.clientHeight;
+        if (dist < 220) chatScrollEl.scrollTo({ top: chatScrollEl.scrollHeight, behavior: "smooth" });
+        updateScrollBtn();
+      }).observe(document.getElementById("chat-col"), { childList: true, subtree: true });
+    }
+    if (btnScrollBottom && chatScrollEl) {
+      btnScrollBottom.onclick = () => chatScrollEl.scrollTo({ top: chatScrollEl.scrollHeight, behavior: "smooth" });
+    }
+
+    // Auth (Email/Password + Google Sign-In) & User Management
+    state.user = null;
+    state.authTab = "login";
+    state.googleClientId = "";
+    state.hasUsers = false;
+
+    function setAuthTab(tab) {
+      state.authTab = tab === "signup" ? "signup" : "login";
+      const isSignup = state.authTab === "signup";
+      document.querySelectorAll("[data-auth-tab]").forEach(x => x.classList.toggle("active", x.dataset.authTab === state.authTab));
+      document.getElementById("auth-name-wrap").style.display = isSignup ? "block" : "none";
+      document.getElementById("auth-modal-title").textContent = isSignup ? "Create your account" : "Welcome back";
+      const subEl = document.getElementById("auth-modal-sub");
+      if (subEl) subEl.textContent = isSignup ? "Get started with your Sage X3 Copilot workspace" : "Sign in to your Sage X3 Copilot workspace";
+      document.getElementById("btn-auth-submit").textContent = isSignup ? "Create Account →" : "Sign In →";
+      document.getElementById("auth-first-note").style.display = (isSignup && !state.hasUsers) ? "block" : "none";
+      const sw = document.getElementById("auth-switch-line");
+      if (sw) {
+        sw.innerHTML = isSignup
+          ? `Already have an account? <button type="button" id="btn-auth-switch">Sign in</button>`
+          : `No account yet? <button type="button" id="btn-auth-switch">Create one</button>`;
+        document.getElementById("btn-auth-switch").onclick = () => setAuthTab(isSignup ? "login" : "signup");
+      }
+      document.getElementById("auth-err").textContent = "";
+    }
+    document.querySelectorAll("[data-auth-tab]").forEach(b => b.onclick = () => setAuthTab(b.dataset.authTab));
+    const btnPwEye = document.getElementById("btn-toggle-auth-pw");
+    if (btnPwEye) {
+      btnPwEye.onclick = () => {
+        const inp = document.getElementById("auth-password");
+        inp.type = inp.type === "password" ? "text" : "password";
+      };
+    }
+
+    function openAuthModal(tab) {
+      setAuthTab(tab || (state.hasUsers ? "login" : "signup"));
+      document.getElementById("modal-auth").classList.add("open");
+    }
+    const closeAuthModal = () => document.getElementById("modal-auth").classList.remove("open");
+    document.getElementById("btn-close-auth").onclick = closeAuthModal;
+
+    function renderAuthFooter() {
+      const box = document.getElementById("side-auth-box");
+      const navUsers = document.getElementById("nav-users");
+      if (!state.user) {
+        navUsers.style.display = "none";
+        box.innerHTML = `<button type="button" id="btn-open-auth" class="icon-btn" style="flex:1;justify-content:center;font-size:12px;min-height:30px;">Sign in / Sign up</button>`;
+        document.getElementById("btn-open-auth").onclick = () => openAuthModal();
+        return;
+      }
+      navUsers.style.display = "flex";
+      box.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12px;font-weight:600;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(state.user.name)}</div>
+          <div style="font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">${esc(state.user.role)}</div>
+        </div>
+        <button type="button" id="btn-logout" class="icon-btn" style="min-height:26px;padding:3px 8px;font-size:11px;">Log out</button>`;
+      document.getElementById("btn-logout").onclick = async () => {
+        await fetch("/api/auth/logout", { method: "POST" });
+        state.user = null;
+        renderAuthFooter();
+        switchView("chat");
+        openAuthModal("login");
+        toast("Signed out");
+      };
+    }
+
+    function initGoogleIdentity(clientId) {
+      const fallback = document.getElementById("btn-google-fallback");
+      if (!clientId) {
+        fallback.onclick = () => {
+          document.getElementById("auth-err").textContent = "Google Sign-In is ready — add GOOGLE_CLIENT_ID to .env and restart to enable it.";
+        };
+        return;
+      }
+      fallback.style.display = "none";
+      const s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true;
+      s.defer = true;
+      s.onload = () => {
+        if (!window.google?.accounts?.id) return;
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: async (resp) => {
+            const res = await fetch("/api/auth/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ credential: resp.credential }),
+            });
+            const data = await res.json();
+            if (!res.ok) { document.getElementById("auth-err").textContent = data.detail || "Google sign-in failed"; return; }
+            state.user = data.user;
+            state.hasUsers = true;
+            closeAuthModal();
+            renderAuthFooter();
+            loadProjects();
+            loadChats();
+            toast(`Signed in as ${data.user.name}`);
+          },
+        });
+        window.google.accounts.id.renderButton(document.getElementById("google-btn-slot"), {
+          theme: "outline",
+          size: "large",
+          width: 340,
+          text: "continue_with",
+        });
+      };
+      document.head.appendChild(s);
+    }
+
+    document.getElementById("form-auth").onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("auth-err");
+      const btn = document.getElementById("btn-auth-submit");
+      err.textContent = "";
+      btn.disabled = true;
+      const isSignup = state.authTab === "signup";
+      const payload = isSignup
+        ? {
+            name: document.getElementById("auth-name").value.trim(),
+            email: document.getElementById("auth-email").value.trim(),
+            password: document.getElementById("auth-password").value,
+          }
+        : {
+            email: document.getElementById("auth-email").value.trim(),
+            password: document.getElementById("auth-password").value,
+          };
+      try {
+        const res = await fetch(isSignup ? "/api/auth/signup" : "/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) { err.textContent = data.detail || "Authentication failed"; return; }
+        state.user = data.user;
+        state.hasUsers = true;
+        e.target.reset();
+        closeAuthModal();
+        renderAuthFooter();
+        loadProjects();
+        loadChats();
+        toast(isSignup ? `Welcome, ${data.user.name}! (${data.user.role})` : `Welcome back, ${data.user.name}!`);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    state.adminUsers = [];
+    state.adminProjects = [];
+    state.userRoleFilter = "all";
+
+    function userInitials(name, email) {
+      const src = (name || email || "U").trim();
+      const parts = src.split(/\s+/).filter(Boolean);
+      return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase();
+    }
+
+    function renderAdminUsers() {
+      const kpi = document.getElementById("users-kpi-grid");
+      const box = document.getElementById("users-list");
+      if (!box) return;
+      const users = state.adminUsers || [];
+      const projects = state.adminProjects || [];
+      const activeCount = users.filter(u => u.is_active).length;
+      const adminCount = users.filter(u => u.role === "owner" || u.role === "admin").length;
+      if (kpi) {
+        kpi.innerHTML = `
+          <div class="um-kpi"><span class="um-kpi-label">Total Users</span><span class="um-kpi-val">${users.length}</span></div>
+          <div class="um-kpi"><span class="um-kpi-label">Active</span><span class="um-kpi-val" style="color:var(--green);">${activeCount}</span></div>
+          <div class="um-kpi"><span class="um-kpi-label">Owners &amp; Admins</span><span class="um-kpi-val" style="color:var(--accent);">${adminCount}</span></div>
+          <div class="um-kpi"><span class="um-kpi-label">MCP Connections</span><span class="um-kpi-val">${projects.length}</span></div>`;
+      }
+      const q = (document.getElementById("users-search")?.value || "").trim().toLowerCase();
+      const rf = state.userRoleFilter || "all";
+      const filtered = users.filter(u => {
+        if (rf !== "all" && u.role !== rf) return false;
+        if (q && !`${u.name} ${u.email}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        box.innerHTML = `<div class="um-card" style="text-align:center;color:var(--text-secondary);padding:28px;">No users match your filter.</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map(u => {
+        const pMap = {};
+        (u.permissions || []).forEach(p => { pMap[p.project_id] = p; });
+        const isOwner = u.role === "owner";
+        const permRows = projects.map(p => {
+          const pm = pMap[p.id] || { can_chat: isOwner, can_sql: isOwner, can_4gl: isOwner, can_mcp: isOwner };
+          const dis = isOwner ? "disabled" : "";
+          const sw = (key, label, checked) => `
+            <label class="um-switch">
+              <input type="checkbox" ${checked ? "checked" : ""} ${dis} data-perm="${key}" onchange="updateUserPerm('${esc(u.id)}','${esc(p.id)}',this.closest('.um-perm-row'))" />
+              <span class="um-slider"></span>
+              <span>${label}</span>
+            </label>`;
+          return `
+            <div class="um-perm-row">
+              <div style="display:flex;align-items:center;gap:8px;min-width:180px;">
+                <span class="conn-dot"></span>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);">${esc(p.name)}</div>
+                  <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">${esc((p.conn_type || "sql").toUpperCase())} · ${esc(p.folder)}</div>
+                </div>
+              </div>
+              <div class="um-switch-group">
+                ${sw("can_chat", "Chat", pm.can_chat)}
+                ${sw("can_sql", "SQL", pm.can_sql)}
+                ${sw("can_4gl", "4GL", pm.can_4gl)}
+                ${sw("can_mcp", "MCP", pm.can_mcp)}
+              </div>
+            </div>`;
+        }).join("");
+        return `
+        <div class="um-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <div class="um-avatar ${esc(u.role)}">${esc(userInitials(u.name, u.email))}</div>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span style="font-weight:600;font-size:14.5px;color:var(--text-primary);">${esc(u.name)}</span>
+                  <span class="um-badge ${esc(u.role)}">${esc(u.role)}</span>
+                  <span class="um-badge ${u.is_active ? "active" : "inactive"}">${u.is_active ? "● Active" : "● Inactive"}</span>
+                  <span class="um-badge">${u.auth_provider === "google" ? "Google" : "Email"}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${esc(u.email)}</div>
+              </div>
+            </div>
+            ${isOwner ? `<span style="font-size:12px;font-weight:600;color:var(--green);">Full Access · Protected</span>` : `
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select class="dark-input" style="width:auto;padding:5px 10px;font-size:12px;" onchange="updateUserRole('${esc(u.id)}',this.value)">
+                <option value="user" ${u.role === "user" ? "selected" : ""}>User</option>
+                <option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin</option>
+              </select>
+              <button type="button" class="icon-btn" style="min-height:30px;padding:4px 10px;font-size:12px;" onclick="toggleUserActive('${esc(u.id)}',${u.is_active ? "false" : "true"})">${u.is_active ? "Deactivate" : "Activate"}</button>
+              <button type="button" class="icon-btn" style="min-height:30px;padding:4px 10px;font-size:12px;color:var(--red);" onclick="deleteAdminUser('${esc(u.id)}')">Delete</button>
+            </div>`}
+          </div>
+          ${projects.length ? `<div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">MCP Access &amp; Permissions</div>
+            ${permRows}
+          </div>` : `<div style="font-size:12px;color:var(--text-muted);">No MCP connections created yet.</div>`}
+          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border-soft);padding-top:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Personal MCP Tokens / API Keys</span>
+              <button type="button" class="icon-btn" style="min-height:26px;padding:3px 10px;font-size:11.5px;" onclick="createUserApiKey('${esc(u.id)}')">+ Generate Token</button>
+            </div>
+            ${(u.api_keys && u.api_keys.length) ? u.api_keys.map(k => {
+              const pList = [];
+              if (k.can_chat) pList.push("Chat");
+              if (k.can_sql) pList.push("SQL");
+              if (k.can_4gl) pList.push("4GL");
+              if (k.can_mcp) pList.push("MCP");
+              const expTxt = k.expires_at ? `Expires ${esc(k.expires_at.slice(0, 10))}` : "Unlimited";
+              const isExpired = k.expires_at && k.expires_at < new Date().toISOString();
+              return `
+              <div class="um-perm-row" style="padding:8px 12px;">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-primary);">${esc(k.key_prefix)}</span>
+                  <span class="um-badge">${esc(k.label)}</span>
+                  <span class="um-badge ${isExpired ? "inactive" : "active"}">${isExpired ? "Expired" : expTxt}</span>
+                  ${pList.map(lbl => `<span class="um-badge admin">${lbl}</span>`).join("")}
+                  ${k.last_used_at ? `<span style="font-size:11px;color:var(--text-muted);">Used: ${esc(k.last_used_at.slice(0, 10))}</span>` : ""}
+                </div>
+                <button type="button" class="icon-btn" style="min-height:24px;padding:2px 8px;font-size:11px;color:var(--red);" onclick="revokeApiKey('${esc(k.id)}')">Revoke</button>
+              </div>`;
+            }).join("") : `<div style="font-size:12px;color:var(--text-muted);">No active tokens yet.</div>`}
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadAdminUsers() {
+      const box = document.getElementById("users-list");
+      if (!box) return;
+      box.innerHTML = `<div style="color:var(--text-secondary);font-size:13px;">Loading users...</div>`;
+      const res = await fetch("/api/admin/users");
+      const data = await res.json();
+      if (!res.ok) { box.innerHTML = `<div class="err-msg">${esc(data.detail || "Access denied")}</div>`; return; }
+      state.adminUsers = data.users || [];
+      state.adminProjects = data.projects || [];
+      renderAdminUsers();
+    }
+
+    const usersSearchEl = document.getElementById("users-search");
+    if (usersSearchEl) usersSearchEl.addEventListener("input", renderAdminUsers);
+    document.querySelectorAll("[data-user-role-filter]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-user-role-filter]").forEach(x => x.classList.toggle("active", x === b));
+      state.userRoleFilter = b.dataset.userRoleFilter;
+      renderAdminUsers();
+    });
+    window.updateUserPerm = async (uid, pid, tr) => {
+      const body = { project_id: pid };
+      tr.querySelectorAll("[data-perm]").forEach(cb => { body[cb.dataset.perm] = cb.checked; });
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(uid)}/permissions`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      toast(res.ok ? "Permissions updated" : "Failed to update permissions");
+    };
+    window.updateUserRole = async (uid, role) => {
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(uid)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role }),
+      });
+      toast(res.ok ? `Role set to ${role}` : "Failed");
+      loadAdminUsers();
+    };
+    window.toggleUserActive = async (uid, isActive) => {
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(uid)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_active: isActive }),
+      });
+      toast(res.ok ? (isActive ? "User activated" : "User deactivated") : "Failed");
+      loadAdminUsers();
+    };
+    window.deleteAdminUser = async (uid) => {
+      if (!confirm("Delete this user and revoke all their MCP access?")) return;
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(uid)}`, { method: "DELETE" });
+      toast(res.ok ? "User deleted" : "Failed");
+      loadAdminUsers();
+    };
+    document.getElementById("btn-users-refresh").onclick = loadAdminUsers;
+    document.getElementById("nav-users").addEventListener("click", loadAdminUsers);
+
+    // Personal API Keys / MCP Tokens (with per-key permissions & expiration)
+    const modalCreateKey = document.getElementById("modal-create-key");
+    const modalApiKey = document.getElementById("modal-apikey");
+    document.getElementById("btn-close-create-key").onclick = () => modalCreateKey.classList.remove("open");
+    document.getElementById("btn-close-apikey").onclick = () => modalApiKey.classList.remove("open");
+
+    window.createUserApiKey = (uid) => {
+      document.getElementById("ck-user-id").value = uid;
+      document.getElementById("ck-label").value = "MCP Token";
+      document.getElementById("ck-expiry").value = "30";
+      document.getElementById("ck-chat").checked = true;
+      document.getElementById("ck-sql").checked = true;
+      document.getElementById("ck-4gl").checked = true;
+      document.getElementById("ck-mcp").checked = true;
+      document.getElementById("ck-err").textContent = "";
+      modalCreateKey.classList.add("open");
+    };
+
+    document.getElementById("form-create-key").onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("ck-err");
+      err.textContent = "";
+      const uid = document.getElementById("ck-user-id").value;
+      const expVal = parseInt(document.getElementById("ck-expiry").value, 10);
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(uid)}/api-keys`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          label: document.getElementById("ck-label").value.trim() || "MCP Token",
+          expires_days: expVal > 0 ? expVal : null,
+          can_chat: document.getElementById("ck-chat").checked,
+          can_sql: document.getElementById("ck-sql").checked,
+          can_4gl: document.getElementById("ck-4gl").checked,
+          can_mcp: document.getElementById("ck-mcp").checked,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { err.textContent = data.detail || "Failed to generate token"; return; }
+      modalCreateKey.classList.remove("open");
+      const raw = data.api_key.api_key;
+      const activeProj = state.projects.find(p => p.id === state.activeId) || state.projects[0];
+      const mcpUrl = activeProj ? activeProj.mcp_url : `${window.location.origin}/mcp/<project-id>`;
+      const cfgSnippet = JSON.stringify({
+        mcpServers: {
+          "sage-x3": {
+            url: mcpUrl,
+            headers: { "Authorization": `Bearer ${raw}` },
+          },
+        },
+      }, null, 2);
+      document.getElementById("apikey-raw-val").textContent = raw;
+      document.getElementById("apikey-json-val").textContent = cfgSnippet;
+      document.getElementById("btn-copy-apikey").onclick = () => { navigator.clipboard.writeText(raw); toast("Token copied!"); };
+      document.getElementById("btn-copy-apikey-json").onclick = () => { navigator.clipboard.writeText(cfgSnippet); toast("MCP config copied!"); };
+      modalApiKey.classList.add("open");
+      loadAdminUsers();
+    };
+    window.revokeApiKey = async (keyId) => {
+      if (!confirm("Revoke this token? Any client using it will lose MCP access immediately.")) return;
+      const res = await fetch(`/api/admin/api-keys/${encodeURIComponent(keyId)}`, { method: "DELETE" });
+      toast(res.ok ? "Token revoked" : "Failed to revoke token");
+      loadAdminUsers();
+    };
+
+    async function initAuth() {
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        state.user = data.user || null;
+        state.hasUsers = Boolean(data.has_users);
+        state.googleClientId = data.google_client_id || "";
+        renderAuthFooter();
+        initGoogleIdentity(state.googleClientId);
+        if (!state.user) {
+          openAuthModal(state.hasUsers ? "login" : "signup");
+        } else {
+          loadProjects();
+          loadChats();
+        }
+      } catch (_) {
+        openAuthModal("login");
+      }
+    }
+
+    initLlmConfig();
+    initAuth();
+    loadGuide4glCode();
+    renderLive4glList("");
+  </script>
+</body>
+</html>

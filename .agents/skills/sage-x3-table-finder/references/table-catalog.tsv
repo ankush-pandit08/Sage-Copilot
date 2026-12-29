@@ -1,0 +1,1194 @@
+table	abbrev	module	description	primary_key	n_fields
+BANK	BAN	A/P-A/R Accounting	Bank accounts	BAN	59
+BANREC	BEH	A/P-A/R Accounting	Bank Reconciliation Statement	RBKNUM	17
+BANRECD	BED	A/P-A/R Accounting	Bank Statement Lines	RBKNUM+ACCNUM	6
+BILSTA	BES	A/P-A/R Accounting	Statement of bill of exchange	FRMNUM+LIN	41
+BPCINVLIG	SIL	A/P-A/R Accounting	Customer invoice lines	NUM+LIG	52
+BPCINVLIGA	SIA	A/P-A/R Accounting	Analytic BP line	NUM+LIG+ANALIG	11
+BPCINVVAT	SIT	A/P-A/R Accounting	Tax rates	NUM	5
+BPSINVLIG	PIL	A/P-A/R Accounting	Supplier invoice lines	NUM+LIG	46
+BPSINVLIGA	PIA	A/P-A/R Accounting	Analytic BP line	NUM+LIG+ANALIG	11
+CHQBOK	CHB	A/P-A/R Accounting	Checks table	BAN+CHQFIRNUM	8
+CHQNUM	CHN	A/P-A/R Accounting	Table of cheques	BAN+CHQNUM	13
+EDIFRM	EDM	A/P-A/R Accounting	Formulas	MES+BAN+GRP+OCC+ORDNUM+SEG+SEGOCC+LIG	17
+EDIPAR	EDP	A/P-A/R Accounting	Message setup	MES+BAN+GRP+ORDNUM	13
+EDISEG	EDS	A/P-A/R Accounting	Segments	SEG+LIG	9
+EDITRBK	EBK	A/P-A/R Accounting	Banking reconciliation report	BAN+CHK+NUMLIN	12
+EXPARAM	EXM	A/P-A/R Accounting	Parameter definition	AXI+INDPF	7
+EXPENSES	EXS	A/P-A/R Accounting	Cost	CLB+DATEXS+NBREXS	40
+EXPENSESH	EXH	A/P-A/R Accounting	Cost	CLB	6
+FUP	FUP	A/P-A/R Accounting	Reminders conducted	NUMEDT+LAN+TRI+GRPCRI	27
+FUPGRP	FGP	A/P-A/R Accounting	Reminder groups	GRP	19
+FUPTOT	FUT	A/P-A/R Accounting	Reminders - totals	NUMEDT+GRPCRI	6
+FUPTXT	FPT	A/P-A/R Accounting	Reminder texts	LAN+GRP+TYPTXT+LEVFUP	10
+GACCDENCOD	CDA	A/P-A/R Accounting	Payment attribute	COD	29
+GDUDSCR	GDS	A/P-A/R Accounting	Open item screens	COD	16
+GFUPSCR	GFP	A/P-A/R Accounting	Reminders screen	COD	16
+HISTODUD	HDU	A/P-A/R Accounting	Open item archive	NUMHDU	30
+INVDACPAR	IDP	A/P-A/R Accounting	BP invoice entry parameters	CPY+TYP	10
+PAYACCNUM	PAN	A/P-A/R Accounting	Accounting payment entry	TYPNUM+NUM+STA+ACCNUM	11
+PAYACCNUMD	PMD	A/P-A/R Accounting	Accounting payment entry	NUM+ACCSTA+ACCNUM	8
+PAYFRM	FRM	A/P-A/R Accounting	Payment slips	FRMFLG+FRMNUM	16
+PAYLOT	PYL	A/P-A/R Accounting	Entry batch	COD	11
+PAYMENTA	PYA	A/P-A/R Accounting	Analytic payment lines	NUM+LIN+LINANA	7
+PAYMENTD	PYD	A/P-A/R Accounting	Payment lines	NUM+LIN	34
+PAYMENTH	PYH	A/P-A/R Accounting	Payment header	NUM	99
+PAYMTCTMP	PMP	A/P-A/R Accounting	Payment matching temp table	NUM+NUMORD+LEDTYP+FCY+ACC+BPR+OCC1+OCC2	16
+PAYMTCTMP2	PM2	A/P-A/R Accounting	Payment matching temp table	TYP+NUM+LEDTYP+CUR+FCY+ACC+BPR+ACCNUM	13
+PAYPTD	PYP	A/P-A/R Accounting	Payment order lines/receipt	TYP+NUM+LIG	19
+PAYPTH	PAH	A/P-A/R Accounting	Payment order header/receipts	TYP+NUM	34
+PAYPTHDOC	PAO	A/P-A/R Accounting	Payment orders/receipt documents	TYP+NUM+LIG	21
+PAYPTHRIT	PRI	A/P-A/R Accounting	Retentions	TYP+NUM+RITNUM	12
+PAYTMP	PTP	A/P-A/R Accounting	Temporary payments table	TYPREC+NUM+CODACE+LIGCODACE+VCRNUM+LIG+NUMORD	14
+POOL	POO	A/P-A/R Accounting	Bank allocations	POO+LIN	13
+PROROG	PRO	A/P-A/R Accounting	Due date extension	NUM	12
+PROROGPCE	PRP	A/P-A/R Accounting	Due date extension	ACCNUM	18
+RELBANK	RBK	A/P-A/R Accounting	Bank account statement	BAN+RBKNUM+RECTYP+RBKLIN	21
+RELBANKREM	RBR	A/P-A/R Accounting	Bank statement comments	BAN+RBKNUM+RBKLIN+REMNUM	5
+RELMT940	RLT	A/P-A/R Accounting	File FMT940 (header)	FILNUM+TRFNUM+SEQNUM	11
+RELMT940D	RLD	A/P-A/R Accounting	File FMT940 (lines)	FILNUM+TRFNUM+SEQNUM+LIN	26
+RITCUM	RCU	A/P-A/R Accounting	Retentions cumul.	CPY+BPR+YEA+MON+RITCOD	7
+SOI	SOI	A/P-A/R Accounting	Statement creation	SOINUM	29
+TABEXPENS	TES	A/P-A/R Accounting	Expenses tables	CODEXP	27
+TABFILBAN	TFB	A/P-A/R Accounting	Bank file definitions	COD+BAN+RECTYP+ORDNUM+NUM	21
+TABPAYTYP	TPY	A/P-A/R Accounting	Payment types	PAYTYP	85
+TMPCNSBAN	TCB	A/P-A/R Accounting	Bank inquiry	TCBNUM	39
+TMPEXPENSE	EXT	A/P-A/R Accounting	Temporary table Expenses	CPY+CUR+BPRGTETYP+FCY+SEP+DATEXS	39
+TMPFUP0	TF0	A/P-A/R Accounting	Campaign criteria	QURNUM	50
+TMPFUP1	TF1	A/P-A/R Accounting	BPs for reminding	NUMREQ+BPC+CPY+FCY	12
+TMPFUP2	TF2	A/P-A/R Accounting	Open items for reminding	NUMREQ+NUMDUD	15
+TMPFUPCMT	TCF	A/P-A/R Accounting	Open item comments	NUMDUD	3
+TMPIPTACPT	IPT	A/P-A/R Accounting	Temporary entry table	TYP+NUM+LIN+LEDTYP	26
+TMPPAYDUD	TPD	A/P-A/R Accounting	Temporary payment proposal	CPY+PAYTYP+GRPCRI+FLG	20
+TMPPAYDUD2	TP2	A/P-A/R Accounting	Temporary payment proposal	CPY+PAYTYP+GRPCRI+FLG+UIDUSR	13
+TMPPAYTOT	PYT	A/P-A/R Accounting	Temporary payment proposal	TRC+PAYTYP+FCY+CUR+BAN+DUDDAT+SNS	9
+UNPAID	UNP	A/P-A/R Accounting	Doubtful receipt entry	NUM+CUR	30
+BALANA	BLA	Accounting	Analytic balance	LEDTYP+CPY+FCY+FIY+ACC+BPR+CCE1+CCE2+CCE3+CCE4+CCE5+CCE6+CCE7+CCE8+CCE9+CUR	25
+BALANCE	BAL	Accounting	General balance	LEDTYP+CPY+FCY+FIY+ACC+BPR+CUR	15
+BALANCEIAS	BIA	Accounting	IAS balance		0
+BALCONSO	BLC	Accounting	Consolidation trial balance	LEDTYP+GRUGPY+CPYGRU+ACCGRU+BPRGRU+CCE1+CCE2+CCE3+CCE4+CCE5+CCE6+CCE7+CCE8+CCE9+CURTRS+CRI	39
+BALDEM	BAM	Accounting	Double entry balance	LEDTYP+CPY+FCY+FIY+DEBACC+DEBBPR+CDTACC+CDTBPR+IDTDEBCCE+IDTCDTCCE+CUR	21
+BALDEMIDT	BAI	Accounting	Double entry balance index	CCE1+CCE2+CCE3+CCE4+CCE5+CCE6+CCE7+CCE8+CCE9	10
+BATCH	BTC	Accounting	Batch job parameters	COD	10
+BLACMM	BLM	Accounting	Analytic commitment balance	LEDTYP+CPY+FCY+FIY+ACC+BPR+CCE1+CCE2+CCE3+CCE4+CCE5+CCE6+CCE7+CCE8+CCE9+CUR	25
+BLAQTY	BLQ	Accounting	Analytic quantity balance	LEDTYP+CPY+FCY+FIY+ACC+BPR+CCE1+CCE2+CCE3+CCE4+CCE5+CCE6+CCE7+CCE8+CCE9+CUR	24
+BNKTRSIMP	BTI	Accounting	Import transfers from Sage treasury	FICHIER+LIN	23
+BOX1099	BX9	Accounting	1099 box	FRM1099+BOX1099	6
+BP1096PRN	B96R	Accounting	1096 print table	YR1099+CPY+NUMLIG	18
+BP1099BEGBAL	B9B	Accounting	1099 beginning balance	YR1099+CPY+BPSNUM+SEQ	8
+BP1099PRN	B9R	Accounting	1099 print table	YR1099+CPY+BPSNUM+NUMLIG	17
+BPS1099GEN	B9G	Accounting	1099 generation	YR1099+CPY+BPSNUM+FRM1099+BOX1099	7
+BPS1099MNT	B9M	Accounting	Supplier 1099 maintenance	YR1099+CPY+BPSNUM+FRM1099+BOX1099	6
+BPS1099PAY	B9P	Accounting	Supplier 1099 payments	YR1099+CPY+BPSNUM+PAYNUM+PAYLIN	10
+BUD	BUD	Accounting	Budget table	LEDTYP+BUD+CPY+FCY+FIY+VER+ACC+CCE1+CCE2+CCE3	42
+BUDAPP	BOA	Accounting	Budget approval	NUM	20
+BUDAPPDET	BAD	Accounting	Approval detail	NUMERO+NUMAPP	10
+BUDFORCAL	BUC	Accounting	Budget calculation formula	BUDFOR+LIN	28
+BUDOD	BDE	Accounting	Budget adjustments	NUM	11
+BUDODS	BDO	Accounting	Budget adjustments	NUM+LIN	21
+BUDPAR	BUP	Accounting	Budget setup	BUD	21
+BUDPARAXI	BPX	Accounting	Dimension type code setup		0
+BUDPURAUD	BUA	Accounting	Audit	TYP+TYPPCE+NUM+LIN+SEQ+ANALIN+FIY	36
+BUDREV	BRV	Accounting	Budget review	NUM	24
+BUDREVDET	BVD	Accounting	Review detail	NUMERO+NUMREV	14
+BUDTYP	BUT	Accounting	Budget type	BUDCOD	15
+BUDVARCAL	BVC	Accounting	Budget calculation variable	BUDFOR+VARCOD	4
+BUDVER	BUV	Accounting	Budget versions	BUD+VER	7
+CADISTMP	DTP	Accounting	Budget weighting codes	DTP	10
+CDIADSP	DAD	Accounting	Later distributions	LED+COD+LIN	29
+CDIADSPSCT	CDS	Accounting	Later distributions		0
+CPYRAMBUD	CPB	Accounting	Pyramid view		0
+CPYRAMEDT	CPT	Accounting	Analytical pyramids		0
+CPYRAMID	CPM	Accounting	Pyramid view		0
+CPYRAMIDC	CPC	Accounting	Group dimension pyramid analys		0
+CPYRAMIDG	CPG	Accounting	Group pyramid analysis		0
+CPYRAMIDH	CPH	Accounting	Analytical pyramids		0
+CPYRAMIDN	CPN	Accounting	Naure group pyramid		0
+CSFPARH	CWH	Accounting	Header extraction parameters	CODANY	13
+CSFPARL	CWL	Accounting	Line extraction parameters	CODANY+LIG	7
+CSFRES	CWR	Accounting	Extraction result	NUMRPT+CODANY+LIG+CPY+FCY	15
+DADCPY	DCP	Accounting	DASD company	CPY	21
+DADFCY	DFC	Accounting	DAS2 site	FCY	26
+DCLVAT	DLV	Accounting	Tax declaration on the debits	CPY+FCY+STRDAT+VAT+ACC+NUMRPT	15
+DCLVATITA	DVI	Accounting	Italian VAT detail declaration	CPY+FCY+VATTYP+ACCDAT+NUM+VATRAT+VAT+DEDRAT	39
+DCLVATITA2	DV2	Accounting	Italian VAT total declaration	CPY+FCY+REGIVA+REGTYP+VAT+FIY+PER	23
+DCLVATITA3	DV3	Accounting	Annual italian VAT declaration	CPY+FCY+FIY+PER	14
+DCLVATPAY	DVP	Accounting	Tax declaration / collection	CPY+FCY+STRDAT+ACC+BPR+MTC+VATRAT+ACCNUM	23
+DUDLNK	DLN	Accounting	Open item links	NUM	7
+EDTDADSU	EDU	Accounting	DADSU file print	REFSND	5
+EDTTDS	ETD	Accounting	TDS file report	SIREN+CRN+RECTYP+NUMLIN+NUM	7
+ENTITE	ENT	Accounting	Entity	ENT	21
+ENVELOPPE	ENV	Accounting	Envelope	ENV	43
+ENVFIY	ENF	Accounting	Distribute envelope/fiscal year	ENV+FIYNUM	11
+EURSRVDCL	ESH	Accounting	European services declaration	CPY+ENDDAT+BPR+EECNUM	9
+EURSRVDCLD	ESD	Accounting	European services declaration	CPY+ENDDAT+BPR+EECNUM+ACCNUM	19
+FILTDS	FTD	Accounting	File structure DADS-U	GRP+NUMREC	12
+GACCENTRY	HAE	Accounting	Accounting entries	TYP+NUM	48
+GACCENTRYA	DAA	Accounting	Analytic accounting line	TYP+NUM+LIN+LEDTYP+ANALIN	24
+GACCENTRYD	DAE	Accounting	Accounting entry lines	TYP+NUM+LIN+LEDTYP	52
+GACCFIX	GAF	Accounting	Recurring entries	COD	35
+GACCFIYENA	FYA	Accounting	New temporary file	CUR+CPY+LEDTYP+FCY+GRP+ACC+BPR+LIG+ANALIG	17
+GACCFIYEND	FYD	Accounting	New temporary file	CUR+CPY+LEDTYP+FCY+GRP+ACC+BPR+LIG	18
+GACCPYMLIK	GYK	Accounting	Account pyramid links	PYM+LEV+ACC	6
+GACCPYMPRT	GYP	Accounting	Print pyramids	COA+PYM+ACC	7
+GACCSCR	GCR	Accounting	Journal entry screens		0
+GACEIAS	HIA	Accounting	IAS accounting entries		0
+GACEIASD	DIA	Accounting	IAS accounting journal lines		0
+GAJOUSTA	JST	Accounting	Journals - reports per period	CPY+JOU	9
+GAPARBSE	PBS	Accounting	Default reporting codes	COA+NUMCOD+ACCSTR	10
+GAPARDUM	PDM	Accounting	Account balance transfer	COA+COD+NUMLIN	17
+GBAGSCR	GBS	Accounting	Aged balance screen	FLGHIS+COD	31
+GCCEPYMLIK	CYK	Accounting	Dimension pyramid links	PYM+LEV+CCE	6
+GCCEPYMPRT	CYP	Accounting	Print pyramids	DIE+PYM+CCE	7
+GCLCACEPAR	CLC	Accounting	Calculated journals	COD	28
+GCOMMIT	CMM	Accounting	Commitments	NUM	27
+GCOMMITD	CMD	Accounting	Commitment details	NUM+LIN	23
+GCOMMITX	CMX	Accounting	Commitments (ref)	NUM+LIN+LEDTYP	22
+GDIAACC	GDA	Accounting	Account scheme header	DIA	19
+GDIAACCD	GDC	Accounting	Account scheme lines	DIA+LINNUM	14
+GDIAENTRY	GDE	Accounting	Entry transactions	DIA	30
+GDIAENTRYD	GDD	Accounting	Entry transactions	DIA+FLD	6
+GENTLOT	LOT	Accounting	Accounting journal batches	LOT	12
+GENTLOTA	LOA	Accounting	Analytic batch entry lines	LOT+ORNVCR+LIN+ANALIN	8
+GENTLOTD	LOD	Accounting	General batch entry lines	LOT+ORNVCR+LIN	20
+GENTLOTH	LOH	Accounting	Batch entry header	LOT+ORNVCR	27
+GJOUCOA	JCO	Accounting	Journals - chart of account	COA+JOU	13
+GJOURNAL	JOU	Accounting	Journal codes	JOU	16
+GLCONSO	GLC	Accounting	Consolidation ledger	LEDTYP+GRUGPY+CPYGRU+BPRGRU+ACCGRU+ACCNUM+ANALIN	37
+GRPCUR	GCU	Accounting	Currency groups	GRP	7
+GRPDSP	GSP	Accounting	Distribution groups	DIE+COD+CCE	13
+GRPSAC	GSC	Accounting	Collective groups	COA+GRU+NUMLIN	13
+GRUCPYD	CYD	Accounting	Company group detail		0
+GRUCPYE	GPY	Accounting	Company group header		0
+GTABACC2	GT2	Accounting	Account inquiries	COA+ACCROO	8
+GTABBAL	GTB	Accounting	Balance inquiries		0
+GTMPMTC	GMT	Accounting	Temporary matching table	ID+ACC+BPR+FCY+MTC+ACCNUM+DUDLIG	8
+HONLIN	HLN	Accounting	Fee lines	FCY+PRVNUM+DAT+HON+LINNUM	14
+HONPRV	PRV	Accounting	Service suppliers	PRVNUM	31
+MATCHCODE	MTC	Accounting	Match letters to use	COA+ACC+BPR	4
+MTCAUTO	MTU	Accounting	Automatic matching	NUM	16
+MTCBATCH	MTB	Accounting	Batch matching	MTCNUM+ACCNUM+DUDLIG	7
+MTCGAUTMP	MGT	Accounting	Document matching preparation	COD+LINNUM+CLEA1+CLEA2+ACCNUM	11
+PRJFAS	PJF	Accounting	Financial assets	PRJ+LIG	5
+PRJLOT	PJL	Accounting	Lot	PRJ+LOT	9
+PRMDADSU	PRM	Accounting	Extraction parameterization	CPY	18
+PROJET	PRJ	Accounting	Project	PRJ	29
+PYHCAS	PCH	Accounting	Treasury interface	REGNUM+ACCNUM+REGLIN	45
+TABBUDTYP	TBU	Accounting	Budget transactions	BUDTYP+COLNUM	24
+TABFILCASH	TFC	Accounting	Treasury file	MODULE+CODCAS+CODPAR	8
+TABFILTDS	TFT	Accounting	TDS files	COD+RECTYP+NUM	16
+TDSPRV	TPR	Accounting	Fee total/service supplier	PRVNUM+CPY	7
+TMPBLA	TBL	Accounting	Temporary print key table	NUMREQ+USR+RPTCOD+NUMLIG	62
+TMPCNVECAR	TCE	Accounting	Exch. rate temporary table	LEDTYP+SOC+SITE+NUM+DEV	10
+TXSA	TXS	Accounting	Financial data extraction parameters	TXSNAM	42
+TXSD	TXD	Accounting	Financial data extraction detail	TXSNAM+LIG+COL	9
+TXSM	TXM	Accounting	Amounts	TXSNAM+VERSION+LIG+COL+IND	36
+TXSP	TXP	Accounting	Value parameters/version	TXSNAM+VERSION+COL	12
+TXSV	TXX	Accounting	Fin data extras variables	TXSNAM+VERSION+VARNAM	10
+TXSW	TXW	Accounting	Versions	LSTGRP+TXSNAM+VERSION	22
+CALLATTEMP	CTT	CRM activities	Call attempt	CTTNUM	7
+CMARKETING	CMG	CRM activities	Marketing campaign	NUM	17
+CORREP	COP	CRM activities	Representative in charge	COPREP+COPNUM	6
+CORRESPOND	COR	CRM activities	Outlook contact	CORNUM	45
+CRMCLOB	CRC	CRM activities	CRM text file	CRCNUM	12
+CRMTRS	CTR	CRM activities	Entry transaction CRM	CTRTYP+CTRNUM	29
+CRMTRSVAL	CTV	CRM activities	CRM values entry transaction	CTRTYP+CTRNUM	10
+FIEDIC	FID	CRM activities	Criteria of target	CRITAB+CAT	4
+FIEDICFIE	FDF	CRM activities	Target criteria fields	CRITAB+SELCRIFIE+CAT	7
+HD8CLOB	HD8	CRM activities	Clobs lead	NUM+TYP	3
+LEAD	LDS	CRM activities	Leads	PSTNUM	29
+MARASSDEF	MAD	CRM activities	Content of sectors	RECORDNUM+RECORDADD+RECORDTYP	5
+MARASSREP	MAR	CRM activities	Representative portfolio	RECORDNUM+RECORDADD+RECORDTYP	8
+MARDEF	MDF	CRM activities	Definitions of sectors	MARSCTNUM	18
+MARDEFVAL	MDV	CRM activities	Criteria details	MARSCTNUM+CRINUM	5
+MARREPSEC	MRS	CRM activities	Allocation of sectors	MARSCTNUM	4
+MARSCT	MST	CRM activities	Market sectors	MARSCTNUM	16
+MKGLEVEL	MKL	CRM activities	Level	OPGNUM+KEYTYPE+DATAKEY	4
+MKGOPG	MOG	CRM activities	Target/operations relations	MKGQUR+OPGNUM+TGR	3
+MKGQUR	MQR	CRM activities	Marketing targets	QURNUM	12
+MKGQURPPL	MQP	CRM activities	Intermediate populations	QURNUM	8
+OMMRESULT	MRE	CRM activities	Merge data	OPGNUM+MRENUM	22
+OMMRPT	OMR	CRM activities	Mailing status	MAGTPL	3
+PLGMKG	PLG	CRM activities	Marketing schedule management	CMGNUM	5
+PLGOPG	PLO	CRM activities	Marketing schedule management	OPGNUM	7
+QURCRI	QCR	CRM activities	Criteria of target	QURNUM+PPLORD	8
+QURCRIVAL	QCV	CRM activities	Criteria values	QURNUM+PPLORD+CRINUM	7
+QUREXTRACT	QTX	CRM activities	Extraction of targets	QURNUM	203
+QURTMP	QTP	CRM activities	Target process	QURNUM+PPLORD+CRINUM+KEYTGR	9
+RESOURCES	RSS	CRM activities	Resources	NUM	11
+RESRES	RRS	CRM activities	Resource reservations	NUM	17
+SCPASW	SCA	CRM activities	Call script responses	CLL+SCP+QST	8
+SCPQST	SCQ	CRM activities	Call script questions	SCPNUM+QSTNUM	8
+SCPQSTCND	SQC	CRM activities	Routing conditions	SCPNUM+QSTNUM+CNDNUM	10
+SCRIPT	SCP	CRM activities	Call script	SCPNUM	6
+SECPST	SPT	CRM activities	Lead sector	SPTNUM	13
+SECPSTSEL	SPS	CRM activities	Lead sector selection	SPSNUM+SPSLIN	17
+SELCMG	SEC	CRM activities	List of marketing selections	OPGNUM+SELTBL	10
+SELCMGLIS	SCL	CRM activities	Marketing selection guide	OPGNUM+RECTYP	11
+SELSSP	SSP	CRM activities	Support of selections	SPTNUM	7
+SELSSPCPN	SSC	CRM activities	Selection support components	SPTNUM+SPTLEV	9
+SYNCDATA	SYD	CRM activities	Synchronisation data	SYDNUM	14
+SYNCLINK	SYL	CRM activities	Synchronise cross reference	SYLNUM	13
+SYNCPAR	SYP	CRM activities	Synchronization setup	SYPUSR	30
+TGRLIS	TGL	CRM activities	Dictionary of targets	TGRTAB	7
+TGRLISFIE	TLF	CRM activities	Target inquiry	TGRTAB+TGRSSPNUM	6
+TGRLISLNK	TLL	CRM activities	Linked tables	TGRTAB+TGRLNK	5
+TGRSSP	TGP	CRM activities	Presentation support	TGRSSPNUM	10
+BAPPOINT	BAP	Common Data	Appointment	APTNUM	53
+BETCPY	BCH	Common Data	Inter-company parameters	CLE	16
+BETCPYL	BCL	Common Data	Inter-company parameters	NUMERO	16
+BOM	BOH	Common Data	Header BOMS	ITMREF+BOMALT+BOMALTTYP	21
+BOMD	BOD	Common Data	Detail BOMs	ITMREF+BOMALT+BOMSEQ+CPNITMREF+BOMALTTYP	39
+BOMPRN	BOP	Common Data	Print BOMs	BOPUID+BOMALT+ITMREF+LIG	34
+BOMRET	BMR	Common Data	Component requirements	BMRUID+ITMREF+NIV	32
+BOMWUS	BOW	Common Data	Where-used BOM	BOWUID+ITMREF+BOMALT+BOMSEQ+CPNITMREF+BOMALTTYP	39
+BPARTNER	BPR	Common Data	Business Partner	BPRNUM	49
+BPCARRIER	BPT	Common Data	Carriers	BPTNUM	31
+BPCCATEG	BCG	Common Data	Customer category	BCGCOD	66
+BPCUSTMVT	MVC	Common Data	Customer transactions	BPCRSK+CPY+BPCNUM+CUR	64
+BPCUSTOMER	BPC	Common Data	Customers	BPCNUM	87
+BPDLVCUST	BPD	Common Data	Ship-to customer	BPCNUM+BPAADD	47
+BPEXCEPT	BPE	Common Data	BP-Company exception	BPRNUM+CPY	12
+BPMISC	BPM	Common Data	Order-giver/miscellaneous BP	BPRTYP+BPRNUM	13
+BPMISCCGF	BPG	Common Data	Miscellaneous BP configuration	BPRTYP+LAN	7
+BPSCATEG	BSG	Common Data	Supplier category	BSGCOD	72
+BPSHISUPLN	BSL	Common Data	Ship-to addresses	BPSNUM+CPY+BPSSHI+BPSADD	8
+BPSHISUPP	BSS	Common Data	Shipping site suppliers	BPSSHI+BPSADD	25
+BPSUPPLIER	BPS	Common Data	Suppliers	BPSNUM	93
+BPSUPPMVT	MVS	Common Data	Supplier transactions	BPSRSK+CPY+BPSNUM+CUR	30
+CAAUZ	CAZ	Common Data	Restriction table	TYP+AUZ1+AUZ2	9
+CACCE	CCE	Common Data	Dimensions	DIE+CCE	28
+CACCEDEF	CDE	Common Data	Default dimensions	COD+CPY	31
+CACNA	CNA	Common Data	Analytic natures		0
+CACNADEF	NDF	Common Data	Default analytic natures		0
+CADIEDEF	CDI	Common Data	Default dimension types	OBJ	3
+CADSP	DSP	Common Data	Analytic allocation	DSP+NBRDSP	38
+CARAREA	CAA	Common Data	Carrier regions	BPTNUM+LINNUM	11
+CARPRICE	CAP	Common Data	Carrier prices	BPTNUM+BPTARE+RANG	14
+CBLOB	CBB	Common Data	Special folders	CODBLB+IDENT1+IDENT2	15
+CFGDEF	CDF	Common Data	Config. default values	RECCOD+CODFIC+CODFLD+SCENUM	9
+COMREP	COM	Common Data	Sales rep commissions	REP+CPY+YEA+MON	15
+CONTAMT	CAM	Common Data	Annual databases	CONNUM	7
+CONTAMTX	CAX	Common Data	Annual databases	CONNUM+AMTRECNUMX+PRONUM	8
+CONTCARE	CCA	Common Data	Maintenance plan	CONNUM+TPL+CCANUM	17
+CONTCOV	CCV	Common Data	Service contracts coverage	CONNUM+TPL+RECTYP+SBBRECTYP+RECNUM	19
+CONTIDX	CIX	Common Data	Index values	IND	3
+CONTITM	CIT	Common Data	Covered product	CONNUM+TPL+CONMACNUM	5
+CONTPAIE	CPA	Common Data	Contract payments		0
+CONTPBL	CPL	Common Data	Skills covered	CONNUM+TPL+PBLGRPCOV	3
+CONTQUAL	CQL	Common Data	Quality constraints	CONNUM+TPL+GRALEV	14
+CONTREW	CRE	Common Data	Contract renewals	CONNUM	8
+CONTREWX	CRX	Common Data	Contract renewals	CONNUM+REWRECNUMX+PRONUM	9
+CONTSERV	CON	Common Data	Service contract	CONNUM	122
+CONTSERVX	COX	Common Data	Service contract	CONNUM	118
+CONTTEMPL	COT	Common Data	Service contract template	CONNUM	60
+CPTANALIN	CAL	Common Data	Analytic accounting lines	ABRFIC+VCRTYP+VCRNUM+VCRLIN+VCRSEQ+CPLCLE+ANALIG	17
+CPTFOOTLNK	CFL	Common Data	Analytic accounting lines	ABRFIC+VCRTYP+VCRNUM+VCRLIN+VCRSEQ+CPLCLE+ANALIG	17
+CTRLNIVW	CNW	Common Data	Lev. control workbench	ITMREF+BOMALT+BOMALTTYP	4
+DEB	DEB	Common Data	EEC exchange declaration	CPY+DEBDAT+FLO+VCRTYP+VCRNUM+VCRLIN	42
+DEBPAR	DER	Common Data	Intrastat computation parameters	EECNUMDEB	5
+DEBREGNAT	DRN	Common Data	Movement rule and nature	LEG+CRY+GRP+MVT	11
+DEFVAL	DVA	Common Data	Complex default values	OBC+PARAM	6
+DIAHOU	DIH	Common Data	Time-table schemas	NUM	11
+DIETRS	DTR	Common Data	Analytic entry transaction	ABRFIC+DTRTYP+DTRNUM+DTRTNU+DTRLIN	14
+DIETRSXX	DTX	Common Data	Analytic entry transaction	ABRFIC+DTRTYP+DTRNUM+DTRTNU+DTRLIN	14
+DKSDATA	DKD	Common Data	Numerical signatures		0
+DKSJAV	DKJ	Common Data	Connection parameters		0
+DKSKEY	DKK	Common Data	Key management	KEYCODE+KEYVER	13
+DKSLOG	DKL	Common Data	Signature log		0
+DOOBPCINT	DBI	Common Data	Internal customers	BPCNUM	4
+ESCSRE	ECE	Common Data	Escalation history	ESCCOD	17
+FACTOR	FCT	Common Data	Factors	FCTCOD	27
+FAMPB	PBL	Common Data	Skill group	NUM	6
+FISCALYEAR	FIY	Common Data	Fiscal years	CPY+LEDTYP+FIYNUM	15
+GACCAUZ	GCA	Common Data	Compatible accounts	COA+ACCDEB+ACCCDT	3
+GACCCLS	CLS	Common Data	Account classes	LEG+CLSCOD	8
+GACCCODE	CAC	Common Data	Accounting codes	TYP+ACCCOD+COA	15
+GACCCODLIG	CCL	Common Data	Accounting code lines	TYP+NUMLIG	6
+GACCDEF	GCF	Common Data	Default accounts	COAORI+COADEN+COASTR	4
+GACCDIM	GCD	Common Data	Default dimension types	COA+LIN	5
+GACCDUDATE	DUD	Common Data	Open items	TYP+NUM+LIG+DUDLIG	48
+GACCGRUPYM	GRY	Common Data	Account groups	PYM+GRU+LIN	23
+GACCOUNT	GAC	Common Data	Accounts	COA+ACC	71
+GACCPYM	GYM	Common Data	Account pyramids	PYM	12
+GACCTMP	HAT	Common Data	Accounting entries	TYP+NUM	50
+GACCTMPA	AAT	Common Data	Analytic accounting line	TYP+NUM+LIN+LEDTYP+ANALIN	23
+GACCTMPD	DAT	Common Data	Accounting entry lines	TYP+NUM+LIN+LEDTYP	54
+GACIASTMP	HIT	Common Data	IAS accounting entries		0
+GACIASTMPD	DIT	Common Data	IAS accounting journal lines		0
+GACM	GCM	Common Data	Account core model	GCM	30
+GACTMP	GTM	Common Data	General account reporting		0
+GAUTACE	GAU	Common Data	Automatic journals	COD	30
+GAUTACED	GAD	Common Data	Automatic journals (lines)	COD+LINNUM	32
+GAUTACEF	GAG	Common Data	Automatic journal formulas	COD+LINNUM+FLD	4
+GCACCOA	GCO	Common Data	Acc. code entry transaction	COD	5
+GCCEGRUPYM	CRY	Common Data	Group pyramid analysis	PYM+GRU+LIN	15
+GCCEPYM	CYM	Common Data	Dimension pyramids	PYM	12
+GCOA	COA	Common Data	Chart of accounts	COA	30
+GDIE	DIE	Common Data	Dimension types	DIE	22
+GLED	LED	Common Data	Ledger	LED	30
+GRPACEMTC	GRM	Common Data	Matching group entries	COD+NUMORD+CODACE1+LIG1	9
+GRPAUTACE	GRA	Common Data	Automatic journal group	COD	10
+GTYPACCENT	GTE	Common Data	Document types	TYP	40
+GVARCODPAR	GVA	Common Data	Parameters of variables	CODPAR	8
+GVARGAU	GVG	Common Data	Automatic journal variables	CODVAR	12
+GVARPARGAU	GVP	Common Data	Variables parameters	CODVAR+NOPAR	6
+GVARPARVAL	GVV	Common Data	Parameter values	COD+LINNUM+FLD+CODVAR+CODPAR	6
+HCODE2	HC2	Common Data	Hash code length 2		0
+HCODE3	HC3	Common Data	Hash code length 3		0
+HCODE4	HC4	Common Data	Hash code length 4		0
+HCODE5	HC5	Common Data	Hash code length 5		0
+HCODE6	HC6	Common Data	Hash code length 6		0
+HCODE7	HC7	Common Data	Hash code length 7		0
+HCODE8	HC8	Common Data	Hash code length 8		0
+HD1CLOB	HD1	Common Data	Service reqts text files	NUM+TYP	3
+HD2CLOB	HD2	Common Data	Actions text files	NUM+TYP	3
+HD3CLOB	HD3	Common Data	Solutions text files	NUM+TYP	3
+HD4CLOB	HD4	Common Data	Commerl reports text files	NUM+TYP	3
+HD5CLOB	HD5	Common Data	Marketing text files	NUM+TYP	3
+HD6CLOB	HD6	Common Data	CRM mini text files	NUM+TYP	3
+HD7CLOB	HD7	Common Data	Aft-ss srv cons txt files	NUM+TYP+PRONUM	4
+HISTOCRM	HST	Common Data	Archived	RECNUM+RECTYP	7
+HISTOOMM	HIM	Common Data	Mailing history	HIMNUM	5
+HOROITM	HOI	Common Data	Time stamped articles	MACNUM+PBLNUM+AUSNUM	4
+IMCDETPRT	IMP	Common Data	Cost comparisons	PRONUM+ITMREF+TYPCST+BRDCOD	7
+INTERVEN	ITN	Common Data	Service response	NUM	58
+ITCCLCPRN	ICP	Common Data	Cost calculation detail		0
+ITCDET	ICD	Common Data	Detail cost for printing	UID+CODFIC+CLE+BRDCOD	9
+ITCDETPRT	ICP	Common Data	Temporary products - cost	STOFCY+ITMREF+CSTTYP-ITCSEQ+MATREF+CPNTYP+UID+BRDCOD	12
+ITCMAT	ICC	Common Data	Temporary products - cost	STOFCY+ITMREF+CSTTYP-ITCSEQ+MATREF+CPNTYP+UID	30
+ITCMATCH	IMC	Common Data	Cost comparisons	PRONUM+ITMREF	59
+ITCNAT	ICN	Common Data	Nature detail - costs	STOFCY+ITMREF+CSTTYP-ITCSEQ+OVENAT+UID	20
+ITCNATW	INW	Common Data	Nature detail - temp costs		0
+ITCWST	IWC	Common Data	Temporary products - cost	STOFCY+ITMREF+CSTTYP-ITCSEQ+WST+SCOITMREF+UID	35
+ITCWSTW	IWW	Common Data	Temporary products - cost	UID+STOFCY+ITMREF+CSTTYP+YEA+WST	24
+ITMBOM	ITB	Common Data	Products - BOMs	ITMREF+BOMALT+LLCTYP	12
+ITMBOMCFG	CFB	Common Data	Products - BOMs	ITMREF+BOMALT+LLCTYP	12
+ITMBPC	ITU	Common Data	Customer product	ITMREF+BPCNUM	24
+ITMBPS	ITP	Common Data	Supplier product	ITMREF+BPSNUM	35
+ITMCATEG	ITG	Common Data	Product category	STOFCY+TCLCOD	138
+ITMCOMP	ICM	Common Data	Competitor products	NUM	21
+ITMCOST	ITC	Common Data	Products - costs	STOFCY+ITMREF+CSTTYP-ITCSEQ+UID	73
+ITMCOSTW	ICW	Common Data	Temporary products - cost		0
+ITMCPPLNK	ILK	Common Data	Competitor/product link	ITMNUM	2
+ITMCUSNOM	INO	Common Data	EEC commodity code	ITMNOM	10
+ITMFACILIT	ITF	Common Data	Products - sites	ITMREF+STOFCY	102
+ITMMASTER	ITM	Common Data	Products	ITMREF	135
+ITMMVT	ITV	Common Data	Product - site totals	ITMREF+STOFCY	88
+ITMMVTHIS	ITH	Common Data	Total product - site history	ITMREF+STOFCY+PERSTR	34
+ITMSALES	ITS	Common Data	Products - sales	ITMREF	31
+ITMWRH	ITW	Common Data	Products-warehouses		0
+LASTCUSMVT	LCM	Common Data	Last customer movements	BPCNUM+IFFTYP+CPY	13
+LASTSUPMVT	LSM	Common Data	Last supplier movements	BPSNUM+IFFTYP+CPY	13
+MACHINES	MAC	Common Data	Installed base	MACNUM	34
+MACITN	MAI	Common Data	Machine installations	MACNUM	22
+MACWARREQ	MWR	Common Data	Warranty request archive	MACNUM	4
+MAILING	OMM	Common Data	Mass mailing	OMMNUM	29
+MAILXML	MXL	Common Data	Mass mailing XML	NUM	10
+MAILXMLD	MXD	Common Data	Mass mailing lines XML	NUM+TAB+FIE	4
+MATCSTW	MAW	Common Data	Material calculation	MAWUID+STOFCY+ITMREF+CPNTYP	17
+MEDIA	OMN	Common Data	Media campaign	OMNNUM	20
+MFCDETPRT	MCP	Common Data	Material detail	STOFCY+ITMREF+VCRTYP+VCRNUM+VCRLIN+MFCTYP1+MFCTYP2+UID+CURUID+BRDCOD+TYPCST	17
+MFCMAT	MCC	Common Data	Material detail	STOFCY+ITMREF+VCRTYP+VCRNUM+VCRLIN+MFCTYP+MATREF+UID	30
+MFCNAT	MCN	Common Data	Nature detail - PC	STOFCY+ITMREF+VCRTYP+VCRNUM+VCRLIN+MFCTYP+OVENAT+UID	20
+MFCTYPREL	MTR	Common Data	Cost comparisons	UID+MFCTYP	4
+MFCWST	MCW	Common Data	Operation detail	STOFCY+ITMREF+VCRTYP+VCRNUM+VCRLIN+MFCTYP+WST+UID	31
+MFGCOST	MFC	Common Data	Cost price	STOFCY+ITMREF+VCRTYP+VCRNUM+VCRLIN+MFCTYP+UID	55
+MFGWIP	MWH	Common Data	WIP valuation - header	VCRTYP+VCRNUM	24
+MMSDEFVAL	MMV	Common Data	MMS default values	ID+CODFIC+CODZONE	10
+MMSPAR	MMS	Common Data	MMS setup	ID	30
+MTOHEAD	MTO	Common Data	MTO network	MTOREF	13
+MTOLINK	MLK	Common Data	Demand/resource assignments	STOFCY+ITMREF+DEMTYP+DEMNUM+DEMLIN+DEMSEQ	23
+NUMCAI	NCA	Common Data	CAI assignment	CAI	9
+OPPOR	OPP	Common Data	Project	OPPNUM	52
+ORDCOMP	DOO	Common Data	Service caller	BPRNUM	6
+ORDERS	ORD	Common Data	WIP	WIPTYP+WIPNUM+ITMREF	43
+OVENAT	ONA	Common Data	Overhead categories	OVENAT	16
+OVERHEAD	OVE	Common Data	Overhead codes	OVECOD	24
+PARESC	PEC	Common Data	Escalation parameter setting	ESCNUM	12
+PARMTO	PTO	Common Data	Assignment rules	PTOCOD	35
+PARTAXUSA	PTU	Common Data	American tax parameters	COD	2
+PAYORDER	PYO	Common Data	Prepayments	DUDNUM+DUDLIG+PAYNUM	6
+PERIOD	PER	Common Data	Fiscal periods	CPY+LEDTYP+FIYNUM+PERNUM	10
+PFOOTINV	PFI	Common Data	Purchase invoicing elements	PFINUM	34
+PHONECALL	CLL	Common Data	Tel. call	CLLNUM	46
+PHONING	OMP	Common Data	Phone campaign	OMPNUM	26
+PINVOICE	PIH	Common Data	Purchase invoices	NUM	106
+PITCOUNT	PCT	Common Data	Point counter	SRENUM+TPYFLG+FGVCAH+BPC+MAC+PBL+HDT+HDTSEQ	15
+PITDEB	PDB	Common Data	Points debit	BPR+ITMREF+PBL	12
+PITDEBD	PBD	Common Data	Point debits (line)	BPR+ITMREF+PBL+PBDLIN	13
+PIVOTS	PIT	Common Data	Pivots	ID	14
+PIVZON	PIZ	Common Data	Pivot areas	ID+LIN	13
+PIWRK	PKW	Common Data	Temporary journal traceability	PRONUM+LEV	28
+PLMDEFVAL	PDV	Common Data	PLM default values	ID+CODFIC+CODZONE	10
+PLMPAR	PPA	Common Data	PLM setup	ID	16
+PPREASON	PPR	Common Data	Purchase price reasons	PRIREN	12
+PPRICCONF	PPC	Common Data	Supplier pricing parameters	PLI	47
+PPRICFICH	PPF	Common Data	Supplier prices (records)	PLI+PLICRD	11
+PPRICLIST	PPL	Common Data	Supplier prices	PLI+PLICRD+PLILIN	36
+PREREPORT	PPP	Common Data	Calculate crystal report currency	NUM+TYPOBJ+CUR	8
+PRESTCOV	PCO	Common Data	Covered services	CONNUM+TPL+MACNUM+TYPSVC	7
+PRICSTRUCT	PRS	Common Data	Price structure (cust/supp)	BPCBPS+PLISTC	18
+PYRPAR	PYR	Common Data	PYR setup		0
+QLYCRD	QLC	Common Data	Technical sheets	QLYCRD+NUMLIN	14
+QLYCRDASW	QLA	Common Data	Technical sheets - responses	QLYCTLDEM+VCRLIN+CRDSEQ+QSTNUM	22
+QLYCRDNQA	NQA	Common Data	Sampling: AQL criteria	COD+NQA+CODSMP	9
+QLYCRDQST	QLQ	Common Data	Technical sheets - questions	QSTNUM	30
+QLYWRK	QLW	Common Data	Work file - responses	PRONUM+LINNUM+QSTNUM	19
+QUEUE	QUE	Common Data	Queue	NUM	6
+REACHPAR	RPA	Common Data	REACH setup	ID	14
+REPSEC	RSE	Common Data	Secondary marketing contacts	BPCNUM+REPNUM	5
+RITDUD	RIU	Common Data	Retentions by open item	TYPREC+NUM+DUDNUM+DUDLIG	14
+RITENZIONE	RTZ	Common Data	Table of retention codes	RITCOD	33
+RITHIS	RTH	Common Data	History of retentions	PAYNUM+PIHNUM+RITCOD	5
+RITMVT	RTM	Common Data	Retention movements	BPR+RITCOD+CPY+ANN	6
+SALESREP	REP	Common Data	Sales rep	REPNUM	26
+SEARESULT	LUP	Common Data	Search result	OBJNUM	4
+SEASON	SES	Common Data	Trend profiles	SESCOD	14
+SERREQUEST	SRE	Common Data	Service requests	SRENUM	89
+SETMAC	SEM	Common Data	Listed base in requested model	SETNUM+ITMREF	6
+SETMACCPN	SEN	Common Data	Components concerned	SETNUM+ITMREF+TPYFLG	10
+SFOOTINV	SFI	Common Data	Invoicing elements	SFINUM	50
+SINVOICE	SIH	Common Data	Sales invoices	NUM	84
+SIPARJOU	SPJ	Common Data	Integrale migration	CLE+JOU	3
+SIPARVAC	SPV	Common Data	Integrale migration	CLE+INTVACVEN+INTVACACH+DEBENC+INTTPF	7
+SIPARVACB	SVB	Common Data	Integrale migration	CLE+TYPBPR+TVA+TPF+TAXADD+PAY	7
+SIPARX3	SPX	Common Data	Integrale migration	CLE	80
+SITRACAR	SIC	Common Data	Compiling	CAR1	2
+SITRACOD	SIR	Common Data	Compiling	ORDRE+CODFIC+CODZONE+SEQ	21
+SITRAWRK	SIW	Common Data	Compiling	CODFIC+CODZONE+SEQ+COD+COD2	10
+SIWRKX3	SWX	Common Data	Integrale migration	PRONUM+SWXKEY+SWXKEY1+LIN	9
+SPREASON	SPR	Common Data	Sales price reasons	PRIREN	12
+SPRICCONF	SPC	Common Data	Customer pricing parameters	PLI	48
+SPRICLIST	SPL	Common Data	Customer prices	PLI+PLICRD+PLILIN	36
+SREMAC	SRM	Common Data	Base concerned	SRENUM	12
+SREMACCPN	SRN	Common Data	Components concerned	SRENUM+MACNUM+TPYFLG	15
+SRESTAT	SST	Common Data	Requested statistics	USR	7
+SRETEMPL	SET	Common Data	Service request model	SETNUM	21
+STKMVTITC	SMI	Common Data	Movement with value pending	ITCSTRDAT+ITMREF+STOFCY+CSTTYP	5
+STKTRS	SRT	Common Data	Inventory transactions	SRTTYP+SRTNUM	226
+STOQLYSMP	SMP	Common Data	Qual. control sampling	VCRTYP+VCRNUM+ITMREF+LOT	19
+SUBCONT	PRX	Common Data	Service supplier	BPRNUM	7
+SUCURSAL	SCU	Common Data	Branch	FCY+TYP+CLS	4
+TAAAXXX	XXX	Common Data	Template table to copy	XXXNUM	7
+TABACCLIK	TCK	Common Data	Reciprocal accounts	COA+FCY1+FCY2	11
+TABALLRUL	TRU	Common Data	Allocation and issue rules	TRUCOD	18
+TABBOMALT	TBO	Common Data	BOM codes	BOMALTTYP+BOMALT	16
+TABCATBPS	TCS	Common Data	Supplier category table		0
+TABCOSTMET	TCM	Common Data	Valuation methods	VLTCOD	25
+TABCOSTMVT	TVM	Common Data	Movement values	VLTCOD+MVTTYP+TRSCOD	13
+TABCTL	TCT	Common Data	Response table	TCT+TCTLIN	23
+TABDEPAGIO	TDA	Common Data	Early discount/late charge table	DEP	19
+TABEECSCH	TEE	Common Data	EU rule table		0
+TABGEOCOD	TGE	Common Data	Geographic codes	GEOCOD	11
+TABLINCFG	TLP	Common Data	Product lines	CFGLIN	49
+TABMAT	TMA	Common Data	ID numbers	EMPNUM	10
+TABMODELIV	TMD	Common Data	Shipment methods	MDL	15
+TABMSG	TMS	Common Data	Message table	MSGNUM	9
+TABPACKAGE	TPA	Common Data	Packaging	PCK	19
+TABPAYTERM	TPT	Common Data	Payment term table	PTE+PTELIN	25
+TABPIVTYP	TPV	Common Data	Supp invoice type table	PIVTYP	22
+TABPRTMOD	TPM	Common Data	Print template table	TPMCOD	29
+TABRATVAT	TRA	Common Data	Tax rates	VAT+CPY+STRDAT	7
+TABREOPOL	TRP	Common Data	Reorder policies table	REOPOL	16
+TABROUND	TRN	Common Data	Roundings	RNDCOD	11
+TABSCA	TSR	Common Data	Rejects	SCANUM	9
+TABSIVTYP	TSV	Common Data	Customer invoice type table	SIVTYP	20
+TABSTASTO	TST	Common Data	Stock statuses	STASTO	11
+TABSTORUL	SRU	Common Data	Stock management rules	TCLCOD+STOFCY+TRSTYP+TRSCOD	19
+TABUNAVAIL	TUV	Common Data	Unavailable periods	UVYCOD	16
+TABVAC	TVC	Common Data	Tax determination table	COD	26
+TABVAT	TVT	Common Data	Tax code table	VAT	24
+TABVATEXE	TEX	Common Data	Tax exemption table	BPCNUM+NUMORD	17
+TABWEEDIA	TWD	Common Data	Weekly structures	TWD	13
+TASK	TSK	Common Data	Task	TSKNUM	38
+TAUTILIS	TAU	Common Data	Safe X3 WAS users	USR	11
+TAXLINK	TLK	Common Data	Calcul base calcul tax (link)	CLE	38
+TBASKET	TBA	Common Data	Shopping basket	NUM	4
+TBASKETD	TBD	Common Data	Shopping basket line	NUM+BASKLIN	6
+TEXCLOB	TXC	Common Data	Text files	CODE	14
+TEXCPT	TCC	Common Data	Text counter by table	ABRFIC	2
+TITMLINK	TIK	Common Data	Linked WAS items	ITMREF+ITMLNK	3
+TITMMASTER	TIT	Common Data	Web items	ITMREF	6
+TRADESHOW	OMT	Common Data	Professional trade shows	OMTNUM	22
+TRCVCRDOC	TVD	Common Data	Log file of accounting entries	TYPNUM+NUM+TYPVCR+NUMVCR	9
+UNITOFTIME	UOT	Common Data	Unit of time	UOM	6
+WAREHOUSE	WRH	Common Data	Warehouses		0
+WARFLYER	FLY	Common Data	Warranty vouchers	NUM	27
+WARREQCPN	RCW	Common Data	Warranty request lines	RQWNUM+RQWNUMLIN	10
+WARREQUEST	RQW	Common Data	Warranty requests	RQWNUM	12
+WIPCOST	MWI	Common Data	WIP valuation	VCRTYP+VCRNUM+TXNTYP+WIPSEQ	61
+WIPRESW	WRW	Common Data	WIPCOST summary for print	UID+VCRTYP+VCRNUM+VCRLIN+TYPCST+OVETYPCST+BRDCOD	9
+ABATABTD2	A22	Development	Batch server (recurring tasks)	CODABT+CODTAC+LIG+NUM	6
+ABATRQT2	A11	Development	Batch server (queries)	NUMREQ	32
+ATRADIS	TAT	Development	Import/export tracking	NUMERO	11
+BRDKEY	BRD	Fixed Assets	Distribution key	CPY+BRDREF+DSPKEY	17
+CALCDBG	CDG	Fixed Assets	Calculation	BRKNORD	8
+CASHING	CAS	Fixed Assets	Collections	GRAREF+CASHDAT	12
+CCNCOE	COE	Fixed Assets	Update coefficients	CPY+CCNACTCOD	11
+CCNRPR	RPR	Fixed Assets	Provisions for renewal	AASREF+FIYENDDAT+PERENDDAT	35
+CDFCOD	CDC	Fixed Assets	Recoding : codes	REFCDF+VALOLDCOD+VALOLDLOC	12
+CDFCPY	CDS	Fixed Assets	Recoding : select company	REFCDF+CPY	9
+CDFFCY	CDY	Fixed Assets	Recoding : select site	REFCDF+FCY	10
+CDFPAR	CDP	Fixed Assets	Recoding : parameter	REFCDF	48
+CIGDEF	CIG	Fixed Assets	IGT definition	CIGCOD	15
+CIGFXDSOR	CIB	Fixed Assets	IGT adjustment : issued assets	CIGCOD+CPYSRC+REFSELCIG+AASREF	32
+CIGREX	CIR	Fixed Assets	IGT parametern	CIGCOD+CPYSRC+CPYDES	39
+CIGREXSEL	CIS	Fixed Assets	IGT asset selection	REFSELCIG	32
+CONCESSION	CCN	Fixed Assets	Concession	CCNREF	51
+CONTEXT	CNX	Fixed Assets	Contexts	CPY+CNX	42
+DEPREC	DEP	Fixed Assets	Charge	AASREF+DPRPLN+FIYENDDAT+PERENDDAT	156
+DEPRECARC	DEA	Fixed Assets	Charge archive	AASREF+DPRPLN+EVT+TIMSTP+FIYENDDAT+PERENDDAT	153
+DEPSIMU	DPS	Fixed Assets	Charge	AASREF+DPRPLN+FIYENDDAT+PERSTRDAT	26
+DPRMOD	DPM	Fixed Assets	Depreciation methods	DPM+CPY	35
+DPRMODOPT	DMO	Fixed Assets	Depreciation method option	STDDPM+CPY+NUMDPM	11
+DPRMODRAT	DMR	Fixed Assets	Depreciation method rate	DPM+CPY+NUM	4
+ECCNEND	E52	Fixed Assets	Evt - concession end	REF+TIMSTP	49
+ECCNREV	E51	Fixed Assets	Evt - concession add. clause	REF+TIMSTP	51
+EFASACT	E21	Fixed Assets	Evt - update	REF+TIMSTP	95
+EFASAFFAGE	E22	Fixed Assets	Evt - analytical/geo transfer	REF+TIMSTP	129
+EFASCCN	E53	Fixed Assets	Evt - concession attribute update	REF+TIMSTP	58
+EFASCCNAGE	E34	Fixed Assets	Evt - provision transfer	REF+TIMSTP	108
+EFASCCNCNL	E32	Fixed Assets	Evt - asset deletion	REF+TIMSTP	74
+EFASCCNISS	E33	Fixed Assets	Evt - asset issue provision	REF+TIMSTP	82
+EFASCHGIMP	E23	Fixed Assets	Evt - change account posting	REF+TIMSTP	118
+EFASCHGPPL	E37	Fixed Assets	Evt-Production plan change	REF+TIMSTP	70
+EFASCNL	E30	Fixed Assets	Evt - asset deletion	REF+TIMSTP	90
+EFASCRT	E24	Fixed Assets	Evt - financial asset creation	REF+TIMSTP	83
+EFASIML	E25	Fixed Assets	Evt - impairment	REF+TIMSTP	87
+EFASISS	E26	Fixed Assets	Evt - asset issue	REF+TIMSTP	105
+EFASLNKCNL	E36	Fixed Assets	Evt - asset deletion		0
+EFASMTC	E27	Fixed Assets	Evt - method change	REF+TIMSTP	72
+EFASPLMDR	K33	Fixed Assets	Evt - Improvement	REF+TIMSTP	85
+EFASREEVAL	E28	Fixed Assets	Evt - revaluation	REF+TIMSTP	120
+EFASRNW	E31	Fixed Assets	Evt- renewal	REF+TIMSTP	58
+EFASRNWCNL	E35	Fixed Assets	Evt - asset deletion	REF+TIMSTP	58
+EFASRUCRT	K24	Fixed Assets	Evt - financial asset creation	REF+TIMSTP	84
+EFASRURST	K32	Fixed Assets	Evt - restart depreciation	REF+TIMSTP	85
+EFASRUSTP	K31	Fixed Assets	Evt - stop depreciation	REF+TIMSTP	85
+EFASVATREG	E29	Fixed Assets	Evt - adjust. asset sales tax	REF+TIMSTP	83
+EGRTCASH	E61	Fixed Assets	Evt - subsidy transfer	REF+TIMSTP	76
+EGRTCNL	E64	Fixed Assets	Evt - grant deletion	REF+TIMSTP	68
+EGRTCRB	E63	Fixed Assets	Evt- subsidy reintegration	REF+TIMSTP	82
+EGRTCRT	E62	Fixed Assets	Evt - subsidy creation	REF+TIMSTP	82
+ELEAACTU	E41	Fixed Assets	Evt - contract actualization	REF+TIMSTP	84
+ELEACNL	E47	Fixed Assets	Evt - contract deletion	REF+TIMSTP	49
+ELEACRT	E42	Fixed Assets	Evt - contract creation	REF+TIMSTP	82
+ELEAEND	E43	Fixed Assets	Evt - end of contract	REF+TIMSTP	76
+ELEAPAY	E44	Fixed Assets	Evt - contract fee	REF+TIMSTP	86
+ELEARPU	E45	Fixed Assets	Evt - purchase option exercise	REF+TIMSTP	77
+ELEATRM	E46	Fixed Assets	Evt - contract termination	REF+TIMSTP	77
+ELOFCIM	E01	Fixed Assets	Evt - modify expense account	REF+TIMSTP	101
+ELOFCNL	E03	Fixed Assets	Evt - expense deletion	REF+TIMSTP	49
+ELOFVATREG	E02	Fixed Assets	Evt - sales tax adjust expense	REF+TIMSTP	84
+EMODELE	E00	Fixed Assets	Evt - template table	REF+TIMSTP	48
+EPHYAFFGEO	E82	Fixed Assets	Evt - phys elt geo transfer	REF+TIMSTP	68
+EPHYCRT	E81	Fixed Assets	Evt - physical elt creation	REF+TIMSTP	63
+EPHYISS	E83	Fixed Assets	Evt - physical elt output	REF+TIMSTP	63
+EVEFAS	EFS	Fixed Assets	Financial asset event	CPY+EVT+PLN+FCY+ACCCOD+REF+TIMSTP+CREUSR+CPTFLG+EVTDAT	32
+EVEGRT	EGT	Fixed Assets	Subsidy event	CPY+EVT+PLN+FCY+REF+TIMSTP+CREUSR	31
+EVELEA	ELA	Fixed Assets	Lease contract event	CPY+EVT+PLN+FCY+REF+TIMSTP+CREUSR	33
+EVELOF	ELF	Fixed Assets	Expense event	CPY+EVT+PLN+FCY+REF+LIN+TIMSTP+CREUSR	32
+FISCYEAR	FIS	Fixed Assets	Fiscal year	CPY+CNX+DATSTRFIY	20
+FIXASSET	FAS	Fixed Assets	Fixed assets record		0
+FIXCAT	FCA	Fixed Assets	Fixed asset categories		0
+FIXCATDEP	FCD	Fixed Assets	Methods of categorizing fixed		0
+FIXDEP	FDP	Fixed Assets	Depreciations conditions		0
+FIXINVLIG	FIL	Fixed Assets	Invoice line amount		0
+FIXTMP	FTP	Fixed Assets	Temporary file		0
+FIXWRO	FWR	Fixed Assets	Depreciations		0
+FIXWRODRG	FWG	Fixed Assets	Depreciations		0
+FREFLD	FRF	Fixed Assets	Free fields	OBJ+CPY	15
+FXDASSETS	FAS	Fixed Assets	Financial assets	AASREF	254
+FXDLIFL	FLU	Fixed Assets	Track funds	AASREF+DPRPLN+TYP+FIYSTRDAT+PERSTRDAT+TXSCAT+FCY	57
+FXDMVT	FXM	Fixed Assets	Movement import - Header	IDMVT	17
+FXDMVTD	FXD	Fixed Assets	Movement import - Detail	IDMVT+CODZONE+DIME+DPRPLN	5
+GRANTS	GRT	Fixed Assets	Subsidies	GRAREF	62
+INVOPE	IOP	Fixed Assets	Phys asset count opern	REF+LIN	20
+INVPAR	IPA	Fixed Assets	Dictionary symbol PDT3100	REF	10
+INVPCR	IPC	Fixed Assets	Reconciliation criteria	IPAREF+IPCLIN	10
+INVPRB	IPB	Fixed Assets	Asset sections to be loaded	IPAREF+IPBLIN	10
+INVPRI	IPI	Fixed Assets	Asset count sections	IPAREF+IPILIN	21
+INVSTA	IVY	Fixed Assets	Asset count notes	IVYOPEIVY+IVYCPY+IVYBACFAS	61
+ITMACGGRP	ITA	Fixed Assets	Product	ITMREF+LEG	3
+KCOEF	KCO	Fixed Assets	Impairment coefficients	ANO	5
+KTEMPPOR	KTP	Fixed Assets	Temporary portuguese lists	AASREF	8
+LAYOUTFAS	LOF	Fixed Assets	Expenses	CODLOF+LINLOF	106
+LEABILBOOK	LBB	Fixed Assets	Lease contract schedules	LEAREF+ENDPERDAT	21
+LEASE	LEA	Fixed Assets	Lease contracts	LEAREF	78
+LNKCPTABD	LCD	Fixed Assets	ABELX3 acc link detail	TYP+NUM	22
+LNKCPTABX3	LCA	Fixed Assets	ABELX3 acc link	CPY+FCY+TYP-ACCDAT+NUM	20
+LOCALIZAT	LOC	Fixed Assets	Location	LOCIVYFCY+LOCBUI+LOCFLO+LOCROO	14
+PARFLUX	PFL	Fixed Assets	Parametn of funds(header)	CODTXS+COA+POSTXS	10
+PARFLUXDET	PFD	Fixed Assets	Parametn of funds(detail)	CODTXS+COA+POSTXS+GAC	6
+PARLDAP	LDA	Fixed Assets	Link parameter expse fin asset	CPY	9
+PARTRZL	TZL	Fixed Assets	Transit fields paramtn	KEYTZL	11
+PARTRZLDET	TZD	Fixed Assets	Transit flds paramtn detl	KEYTZL+CODZONSRC+CODZONDES	13
+PHYELT	PHY	Fixed Assets	Physical elements	PHYREF	73
+PROPLN	PLP	Fixed Assets	Production plan	PROPLN+FIYENDDAT+PERENDDAT	17
+PROPLNH	PLH	Fixed Assets	Production plan	PROPLN	15
+PSEPLN	PSE	Fixed Assets	Seasonality plan	CPY+PSEPLN	12
+RNWPREP	RWP	Fixed Assets	Renewal	CPY+FCY+RNWAASREF+MOTHAASREF	10
+RUBASSDEF	RDE	Fixed Assets	Associations - definition	REFOBJ+DETAAS+ACM+CPY	17
+RUBASSDEFP	RDP	Fixed Assets	Associations - definition/plan	REFOBJ+DETAAS+ACM+CPY+DPRPLN	13
+RUBASSVAL	RVA	Fixed Assets	Associations - values	REFOBJ+DETAAS+ACM+CPY+VALDETAAS	12
+RUBASSVALP	RVP	Fixed Assets	Associations - values/plan	NUMASS+VALDETAAS+DPRPLN	16
+RVACOED	COD	Fixed Assets	Reval. coefficient (detail)	RVACOEREF+CLETAB	11
+RVACOEH	COH	Fixed Assets	Reval. coefficient (header)	RVACOEREF	12
+SAITRS	SAI	Fixed Assets	Entry transaction	REFOBJ+TRSCOD	18
+SAITRSDET	DST	Fixed Assets	Entry transaction detail	REFOBJ+TRSCOD+NUMMSK+CODMSK+CODZON	26
+SECACT	SEA	Fixed Assets	Activity sector	CPY+SAC	12
+TMP2055	T55	Fixed Assets	Fiscal statem. 2055 temp. table	EDTNUM+CPY+CLATXS+POSTXS	32
+TMP2855	TVS	Fixed Assets	Temporary table Fisc. Stmt 2855	EDTNUM+CPY+IMPSTRDAT+AASREF	40
+TMPCPTDTA	TCD	Fixed Assets	Accounting interface -data	TRTNUM+PCENUM+SEQNUM+DSP+CCE	38
+TMPDERO	TDE	Fixed Assets	Temporary print key table	EDTNUM+CPY+FCY+AASREF	64
+TMPFASPHY	TPH	Fixed Assets	Temp table elem assignment	NUMLIG	5
+TMPINVEXP	IEX	Fixed Assets	Export to symbol PDT3100	USRKEY+FILCOD+LIN	30
+TMPINVEXPW	IEW	Fixed Assets	Export to windows ADC	USRKEY+FILCOD+LIN	15
+TMPMASFA2	MF2	Fixed Assets	Temporary table asset actions	TRTNUM+OBJREF	19
+TMPMASFAS	MFS	Fixed Assets	Temporary table asset actions	TRTNUM+OBJREF	252
+TMPMASLCK	TML	Fixed Assets	Mass action table lock	TRTNUM+OBJREF	8
+TMPMASLEA	TLE	Fixed Assets	Contract actions temp table	TRTNUM+OBJREF	39
+TMPMASPHY	MPY	Fixed Assets	Temporary table actions elem	TRTNUM+OBJREF	54
+TMPPLNFAS	TPF	Fixed Assets	Temporary table schedule actions	TRTNUM+OBJREF+DPRPLN	98
+TMPSITU	TSI	Fixed Assets	Temp. table Report DEPSITU	EDTNUM+CPY+FCY+AASREF	65
+TMPTCHANGE	TCG	Fixed Assets	Currency rates temp. table	CHGTYP+CURDEN+CUR+CHGSTRDAT	7
+TRCABX3	TAB	Fixed Assets	Abel X3 logs	NUMACT+CPY+TRITRC+SEQNUM+ERRCOD	6
+TYPACE	TPE	Fixed Assets	Account posting types	ACETYP	41
+TYPACEINT	TPI	Fixed Assets	Account posting types	ACETYP+TMPFLD+TMPIND	13
+VATHIS	VAT	Fixed Assets	Tax - history	AASREF+DPRPLN+DATVATREG+TIMSTP	57
+DOOBPCLNK	DBL	Help-Desk	Order-giver association	DOONUM+BPCNUM	5
+EXKWORD	EKW	Help-Desk	Existing keywords	KEYWRD	2
+FAMPBQUE	PBQ	Help-Desk	Corresponding queues	GRPPBLNUM	5
+FAMPBREP	PBR	Help-Desk	Competent employees	GRPPBLNUM	5
+HDKTASK	HDT	Help-Desk	After-sales serv. consumption	HDTNUM	58
+HDKTASKINV	HDI	Help-Desk	Consumptions to be invoiced	SRENUM+HDTORD	33
+HDKTRS	HTR	Help-Desk	HDK entry transaction	HTRTYP+HTRNUM	121
+HDKTRSVAL	HTV	Help-Desk	HDK value entry transaction	HTRTYP+HTRNUM	10
+PARUDD	PAU	Help-Desk	Modifs tracking param setting		0
+SBGEO	SBG	Help-Desk	Consulting fields of service suppliers	BPRNUM	4
+SBPBL	SBP	Help-Desk	Service suppliers' skills	BPRNUM	2
+SOLRESULT	SOR	Help-Desk	Solutions found	SOLNUM	9
+SOLUTION	SOL	Help-Desk	Solutions	NUM	21
+SRESAT	SRS	Help-Desk	Request status history	SRENUM	6
+UDDDELSRE	UDE	Help-Desk	Deletion tracking		0
+UDDSRE	UDS	Help-Desk	Track the modifications		0
+BENCHTRS	BTS	Inventory	Plan transaction	BTSTYP+BTSNUM	144
+CBNDET	CBD	Inventory	Detail net need calculation	STOFCY+ITMREF+BUC+REQDAT+WIPTYP+WIPNUM	45
+CBNHEA	CBH	Inventory	MRP processing	STOFCY+ITMREF	61
+CBNWRK	CBW	Inventory	MRP workfile	STOFCY+ITMREF+RECCOD+DAT	5
+CFGABQ	CAB	Inventory	Simple calculation tables	ABQNUM+ABQLIN	41
+CFGHIS	CFH	Inventory	Configuration history	SCENUM+CFGVCRNUM+SYMNUM+SYMSEQ	15
+CFGHISHEA	CHH	Inventory	Validated	CFGVCRNUM	18
+CFGLNK	CLN	Inventory	Configurator symbol links	SYMTYPWUS+SYMNUMWUS+SYMTYP+SYMNUM	10
+CFGMAC	CFM	Inventory	Standard processes	MACNUM+MACLIN	23
+CFGMEMO	CME	Inventory	Configurator memo	RECCOD+SCENUM+CREUSR+CFGBPRNUM+CFGBPRREF+QSTNUM+SELSEQ	16
+CFGMENLOC	CML	Inventory	Local menus	LANCHP+LANNUM+LAN	8
+CFGOPTVAR	COV	Inventory	Options / variants	SELNUM+SELSEQ	12
+CFGQST	CQU	Inventory	Configurator symbols	QSTNUM	44
+CFGSCE	CSC	Inventory	Configurator scenarios	SCENUM	36
+CFGSCELIN	CSL	Inventory	Configurator scenario lines	SCENUM+SCENUMTYP+SCENUMSEQ+SCENUMLIN	36
+CFGSEL	CSE	Inventory	Configurator selections	SELNUM	37
+CFGSHA	CSH	Inventory	Shapes and patterns	SHACAT+SHANUM	20
+CFGTEX	CFT	Inventory	Configurator work file	PRONUM+RECCOD+CODFIC+CODZON+CLE+CLE1	12
+CUNLISDET	CUD	Inventory	Counts	CUNSSSNUM+CUNLISNUM+ITMLISNUM	57
+CUNLISTE	CUL	Inventory	Count worksheets	CUNSSSNUM+CUNLISNUM	20
+CUNSESSION	CUN	Inventory	Stock count session	CUNSSSNUM	65
+ITMABCWRK	ITK	Inventory	ABC Class calculation	STOFCY+ITMREF	12
+LABELPRN	LBP	Inventory	Label printing	NUMREQ+USR+RPTCOD+NUMLIG	18
+ORDCOV	ORC	Inventory	WIP consideration history	VCRTYPDST+VCRNUMDST+VCRLINDST+VCRSEQDST+WIPSTADST	34
+PARMRP	PCB	Inventory	Requirements parameters	STOFCY	127
+PARSTOACC	PAS	Inventory	Stock-interface parameters	LEG+CPY+TRSTYP	12
+SCHGD	SGD	Inventory	Stock change line	VCRNUM+VCRLIN	32
+SCHGH	SGH	Inventory	Stock change header	VCRNUM	32
+SCMAPAR	SZP	Inventory	SCM AZAP setup	ID	49
+SCMDPAR	SDP	Inventory	SCM n.skep setup	ID	26
+SLOTMD	SLD	Inventory	Lot modification line	VCRNUM+VCRLIN	23
+SLOTMH	SLH	Inventory	Lot modification header	VCRNUM	48
+SMVTD	SMD	Inventory	Stock movement detail	VCRTYP+VCRNUM+VCRLIN	31
+SMVTDVAL	SMV	Inventory	Movement price	VCRTYP+VCRNUM+VCRLIN	12
+SMVTH	SMH	Inventory	Movement header	VCRTYP+VCRNUM	24
+SPACK	SPH	Inventory	Shipment package	VCRTYP+VCRNUM+PACNUM+PACSEQ	27
+SPACKD	SPD	Inventory	Shipment package detail	VCRTYP+VCRNUM+VCRLIN+PACNUM+PACIND+PACSEQ+VCRSEQ	32
+STJTMP	SJT	Inventory	Interface - stock journal	ENTCOD+CPY+KEY1+KEY2+KEY3+KEY4+KEY5+STOFCY+UPDCOD+ITMREF+IPTDAT-MVTSEQ-MVTIND	16
+STKMVTADJ	SMA	Inventory	Cost adjustment	VCRNUM+VCRLIN+VCRTYP+STOFCY+VCRNUMREG+VCRLINREG+VCRTYPREG	18
+STKREGWRK	SRW	Inventory	Cost adjustment	VCRNUM+VCRLIN+VCRTYP+CREMVTSEQ+CPY	19
+STOACCPAR	SAC	Inventory	Actng. interface parameter	PRODAT	8
+STOALL	STA	Inventory	Allocations	STOFCY+ITMREF+STOCOU+SEQ	37
+STOCK	STO	Inventory	Inventory	STOFCY+STOCOU	40
+STOCOST	STP	Inventory	Stock FIFO cost	ITMREF+STOFCY+CSTDAT+CSTTIM+CSTCOU	24
+STOCSTREG	SCR	Inventory	Cost adjustment history		0
+STOJOU	STJ	Inventory	Stock journal	STOFCY+UPDCOD+ITMREF-IPTDAT+MVTSEQ+MVTIND	88
+STOJOUOVE	SJO	Inventory	Ovhds inventory movements	STOFCY+UPDCOD+ITMREF-IPTDAT+MVTSEQ+MVTIND+OVENAT	13
+STOJOUVAL	SJV	Inventory	Stock movement values	STOFCY+UPDCOD+ITMREF-IPTDAT+MVTSEQ+MVTIND	100
+STOLIFO	SLI	Inventory	LIFO stocks Italy		0
+STOLIFOW	SLW	Inventory	LIFO stock print Italy		0
+STOLOC	STC	Inventory	Locations	STOFCY+LOC	35
+STOLOCAFF	STF	Inventory	Bin assignment	STOFCY+LOC+ITMREF	13
+STOLOCRES	SWL	Inventory	Location work	PRONUM+LINNUM	13
+STOLOT	STL	Inventory	Lot numbers	ITMREF+LOT+SLO	30
+STOLOTFCY	SLF	Inventory	Lots - sites	ITMREF+LOT+SLO+STOFCY	37
+STOMVTCOST	SMC	Inventory	Link documents / FIFO stack	CSTCOU+CSTTIM+CSTDAT+VCRNUM+VCRLIN+VCRTYP	19
+STOPAR	STE	Inventory	Inventory parameters	STOFCY+TCLCOD	64
+STOPRED	PRE	Inventory	Picking ticket Detail	PRHNUM+PRELIN	34
+STOPREH	PRH	Inventory	Picking ticket Header	PRHNUM	29
+STOPRELIS	PRL	Inventory	Shipment preparation list	PRLNUM+PRLSEQ	32
+STOPRELISW	PLW	Inventory	Preparation lists work	PRONUM+WKEY+ORITYP+ORI1+ORI2+ORI3	21
+STOPREW	PRW	Inventory	Work preparation sheet	PRONUM+WKEY+ORITYP+ORI1+ORI2+ORI3	37
+STOQLYD	QLD	Inventory	Quality control detail	VCRTYP+VCRNUM+VCRLIN	28
+STOQLYH	QLH	Inventory	Quality control header	VCRTYP+VCRNUM	17
+STOQUAL	STQ	Inventory	Quality control	QLYCTLDEM	35
+STOREO	REO	Inventory	Reorder	STOFCY+LOC+ITMREF	29
+STOSER	STS	Inventory	Serial numbers	ITMREF+SERNUM	23
+STOSRG	SRG	Inventory	Storage	STOCOU+VCRTYP+VCRNUM+VCRLIN	35
+STOSRGW	SGW	Inventory	Storage (details)	STOCOU+VCRTYP+VCRNUM+VCRLIN+SRGSEQ	40
+STOSYNW	SYW	Inventory	Stock resynchronize work	CUNLISNUM+STOFCY+ITMREF+SEQ	34
+STOTRK	STR	Inventory	Traceability	ITMREF+LOT+SLO-IPTDAT+MVTSEQ+STOFCY	31
+STOTRKWRK	SKW	Inventory	Traceability workfile	PRONUM+LEV	30
+STOVALCUM	SVC	Inventory	Valuated stock totals report	PRONUM+STOFCY+TCLCOD+TSINUM+TSICOD+BUY	12
+STOVALWRK	STV	Inventory	Stock valuation report	CREUSR+PRONUM+ITMREF+STOFCY+LOT+STOCOU	34
+STOWIPW	SWW	Inventory	Stock being processed	STOCOU+PRONUM+SEQ	7
+STOWRK	STW	Inventory	Interface generator		0
+TABLOCTYP	TLO	Inventory	Location type table	STOFCY+LOCTYP	37
+TABPRECOD	PRC	Inventory	Preparation code	STOFCY+NUMCRIT+PRECOD	16
+TABSAFSTO	TSA	Inventory	Safety stock factor	SRVRAT	4
+TABWIPSTO	TWS	Inventory	Locked stock quantities	STOCOU+STOSEQ	14
+WCUNLISDET	WCU	Inventory	Print inventory	NUMREQ+USR+CUNSSSNUM+CUNLISNUM+ITMLISNUM	28
+WRKSTOCNS	WCN	Inventory	Transfer stock inquiry	NUMREQ+USR+NUMLIG	17
+WRKSTOPER	WSP	Inventory	Stock by date inquiry	STOFCY+ITMREF+IPTDAT	7
+WSTOLOTFCY	WSL	Inventory	Lots - sites	NUMREQ+USR+ITMREF+LOT+SLO+STOFCY	13
+WSTOQLYD	WQL	Inventory	Quality control detail	NUMREQ+USR+VCRTYP+VCRNUM+ITMREF+LOT	34
+WTRERR	WTR	Inventory	Trace errors		0
+ATEXMOD	ATM	Manufacturing	Text sequence number by module	MODULE	2
+CALIBRAT	CBT	Manufacturing	Calibration	FCY+SLE+CBTDAT+MVTSEQ	23
+CALIGUIDES	CGD	Manufacturing	Calibration guides	CGD+CGDLIG	16
+CAPVAR	CPV	Manufacturing	Capacity variation	WST+WCRFCY	13
+CONTAINERS	CTN	Manufacturing	Recipients	CTN	18
+HANDLING	HSH	Manufacturing	Stock process instruction	HSH	30
+HANDLINGR	HSR	Manufacturing	Recipient instruction	HSH+WEU+WEIMAW+CTN	10
+ILOGIMG	ILO	Manufacturing	Ilog images	NOMFIC	11
+MESPAR	MPA	Manufacturing	MES setup	ID	25
+MFCCLCPRN	MCP	Manufacturing	PC calculation detail		0
+MFCNATW	MNW	Manufacturing	Nature detail - temp. PCP		0
+MFCSCRAP	MCS	Manufacturing	Scrap cost	STOFCY+ITMREF+VCRTYP+VCRNUM+VCRLIN+MFCTYP+UID	36
+MFGANL	MFA	Manufacturing	Production order analysis	MFGFCY+MFGNUM+PEREND	26
+MFGBSMWRK	MBW	Manufacturing	List to be used	PRONUM+LIN	15
+MFGCOSTW	MCW	Manufacturing	Production cost price		0
+MFGHEAD	MFG	Manufacturing	Work order - header	MFGNUM	59
+MFGHEADTRK	MTK	Manufacturing	Manufacture tracking - header	MFGTRKNUM	24
+MFGITM	MFI	Manufacturing	Production orders - products	MFGNUM+MFGLIN	55
+MFGITMTRK	MKI	Manufacturing	Manufacture tracking - products	MFGTRKNUM+ITMTRKLIN	28
+MFGMAT	MFM	Manufacturing	Work order - materials	MFGNUM+MFGLIN+BOMSEQ+ITMREF	61
+MFGMATTRK	MKM	Manufacturing	Manufacture tracking - materia	MFGTRKNUM+MATTRKLIN	31
+MFGOPE	MFO	Manufacturing	Work order - operations	MFGNUM+OPENUM+OPESPLNUM	105
+MFGOPETRK	MKO	Manufacturing	Manufacture tracking - operati	MFGTRKNUM+OPETRKLIN	51
+MFGPRN	MFP	Manufacturing	Work orders - documents	MFGNUM	23
+MFGTRS	MTS	Manufacturing	Production entry transaction	MTSTYP+MTSNUM	156
+MFGVERSION	MFV	Manufacturing	MFG version change	TABLE+VERSION+CLE	4
+MTKCRDASW	MTA	Manufacturing	Technical sheets - responses	MFGTRKNUM+OPETRKLIN+QSTNUM	21
+MWMCRDASW	MWA	Manufacturing	Procedures box - responses	MFGNUM+BOMOPE+IPTDAT+MVTSEQ+QSTNUM	27
+OPEOVEAGG	OOA	Manufacturing	Operational expense total		0
+OPERATIONS	OPS	Manufacturing	Load in progress	OPSNUM	61
+OPETRKAGG	OKA	Manufacturing	Time tracking total		0
+ORDOOPAR	ORO	Manufacturing	ORTEMS setup	ID	32
+ORDOPPAR	ORP	Manufacturing	PREACTOR parameters	ID	25
+PARJAL	PJA	Manufacturing	Scheduling parameters	MFGFCY	16
+PARWIPACC	PWA	Manufacturing	Wipcost-interface parameter	LEG+CPY+TXNTYP	12
+PDPDET	PDD	Manufacturing	MPS calculation detail	STOFCY+ITMREF+BUC+REQDAT+WIPTYP+WIPNUM	45
+PDPHEA	PDH	Manufacturing	MPS calculation header	STOFCY+ITMREF	62
+ROUOPE	ROO	Manufacturing	Routing - operations	FCY+ITMREF+ROUALT+OPENUM+RPLIND	57
+ROUOPESTD	ROT	Manufacturing	Standard operations	STDOPENUM+FCY	52
+ROUSCD	ROS	Manufacturing	Routing - scheduling operation	FCY+ITMREF+ROUALT+OPENUM	16
+ROUTING	ROH	Manufacturing	Routings - header	ITMREF+ROUALT+FCY	26
+RPLWST	RPW	Manufacturing	Replacement work centers	WST+WCRFCY	12
+SCALES	SLE	Manufacturing	Weighing scales	SLE+FCY	44
+SCHEDULING	SCH	Manufacturing	Work order scheduling	MFGNUM+OPENUM+OPESPLNUM	54
+SENTENCES	RSY	Manufacturing	Safety risk sentences	LAN+RSY	12
+STATION	STX	Manufacturing	Weighing location	STI	10
+STATIONBOX	SBX	Manufacturing	Location/box configuration	BOX+FCY	45
+TABROUALT	TRO	Manufacturing	BOM routings	ROUALT	17
+TABWRKCTR	TWC	Manufacturing	Work center groups	WCR	9
+TANKS	TKS	Manufacturing	Tanks	TKS+FCY	14
+TANKSGATES	TGT	Manufacturing	Gate tank assignments	TGTTKS+FCY+TGTLIN	11
+TDUPDCLC	TUC	Manufacturing	Serial No. - calculation modification	MFGNUM	2
+USERGUIDES	UGD	Manufacturing	User guides	UGD	11
+WEIGHING	WGG	Manufacturing	Weighing	MFGNUM+BOMOPE+ITMREF+MFGLIN+BOMSEQ+CBTDAT+MVTSEQ	56
+WEIGHPRT	WGP	Manufacturing	Label printing	MFGNUM+BOMOPE+ITMREF+MFGLIN+BOMSEQ+CBTDAT+MVTSEQ+PRTSEQ	17
+WIPSCPM	MSM	Manufacturing	Rejects temporary material	MFGNUM+MFGLIN+BOMSEQ+ITMREF+TXNTYP+PRONUM	7
+WIPSCPO	MSO	Manufacturing	Rejects temporary operation	MFGNUM+OPENUM+OPESPLNUM+TXNTYP+PRONUM	6
+WIPTMP	MWT	Manufacturing	Wipcost-interface	ENTCOD+CPY+KEY1+KEY2+KEY3+KEY4+KEY5+VCRTYP+VCRNUM+WIPSEQ	12
+WORKCOST	MWC	Manufacturing	Costing dimension	VLTCCE+VLTFCY	27
+WORKLOAD	WKL	Manufacturing	Production load	MFGFCY+WST+PEREND	20
+WORKSTATIO	MWS	Manufacturing	Work centers	WST+WCRFCY	31
+WSTANL	WSA	Manufacturing	Workstation analysis	WCRFCY+WST+PEREND	29
+MATCHTOL	MAT	Purchasing	Matching tolerance	MATTOL	58
+PAPPCONF	PAC	Purchasing	Signature parameters		0
+PAPPRECORD	PAD	Purchasing	Signature recording		0
+PAPPROVAL	PAP	Purchasing	Signature rules		0
+PARWIPACCS	SWA	Purchasing	Wipcost-interface parameter	LEG+CPY+TXNTYP	12
+PINVOICED	PID	Purchasing	Purchase invoice detail	NUM+PIDLIN	131
+PINVOICEV	PIV	Purchasing	Costing purchase invoices	NUM	36
+PORDER	POH	Purchasing	POs	POHNUM	106
+PORDERC	POC	Purchasing	Cumulative POs before returns	POHNUM+POPLIN	56
+PORDERP	POP	Purchasing	POs price	POHNUM+POPLIN+POPSEQ	52
+PORDERQ	POQ	Purchasing	POs quantities	POHNUM+POPLIN+POQSEQ	127
+PORDITM	POI	Purchasing	Purchase orders by product	USR+NOLIG	67
+PPRICLINK	PPK	Purchasing	Purchase price list search (link)	CLE	33
+PQUOTAT	PQH	Purchasing	RFQs	PQHNUM	17
+PQUOTATD	PQD	Purchasing	RFQ product detail	PQHNUM+PQDLIN	22
+PQUOTATF	PQF	Purchasing	RFQ supplier detail	PQHNUM+BPSNUM	21
+PRECEIPT	PTH	Purchasing	Receipt	PTHNUM	88
+PRECEIPTD	PTD	Purchasing	Detail receipts	PTHNUM+PTDLIN	134
+PREQUIS	PSH	Purchasing	Purchase requests	PSHNUM	26
+PREQUISA	PSA	Purchasing	Link purchase requests	PSHNUM+PSDLIN+PQHNUM+PQDLIN	8
+PREQUISD	PSD	Purchasing	Purchase request detail	PSHNUM+PSDLIN	93
+PREQUISO	PSO	Purchasing	Link purchase requests	PSHNUM+PSDLIN+POHNUM+POPLIN+POQSEQ	9
+PRESP	PPH	Purchasing	RFQ responses	BPSNUM+PQHNUM+PQDLIN	19
+PRESPD	PPD	Purchasing	Detail RFQ responses	BPSNUM+PQHNUM+PQDLIN+PPDLIN	33
+PRETURN	PNH	Purchasing	Returns	PNHNUM	64
+PRETURND	PND	Purchasing	Detail return	PNHNUM+PNDLIN	118
+PURTRS	PTR	Purchasing	Entered purchase transactions	PTRTYP+PTRNUM	238
+PVCRFOOT	PVF	Purchasing	Purchase documents - footer elt	VCRNUM+VCRTYP+IND	31
+PVCRVAT	PVV	Purchasing	Purchase documents - taxes	VCRNUM+VCRTYP+IND	20
+PWRKORDERS	PWO	Purchasing	Requirements considered	PRONUM+CODFNC+LINNUM+WIPTYP+WIPNUM+PSDLIN	12
+PWRKPND	PWR	Purchasing	Return line detail temporary	PRONUM+PNHNUM+PNDLIN	130
+PWRKPNH	PWE	Purchasing	Temporary return	PRONUM+PNHNUM	68
+PWRKPOC	PWC	Purchasing	Temporary product-contract	PRONUM+POHNUM+POPLIN	44
+PWRKPOP	PWP	Purchasing	Temporary product-contract	PRONUM+POHNUM+POPLIN+POPSEQ	55
+PWRKPOQ	PWQ	Purchasing	Temporary order detail	TYPORI+POHNUM+POPLIN+POQSEQ	7
+PWRKPQF	PWF	Purchasing	RFQ ADR supplier temporary	PRONUM+BPSNUM	14
+PWRKPTD	PWD	Purchasing	Temporary detail receipt	PRONUM+PTHNUM+PTDLIN	125
+PWRKPTH	PWH	Purchasing	Temporary receipt	PRONUM+PTHNUM	68
+PWRKSTT	PWS	Purchasing	Subcontract	PRONUM+CODFNC+VCRTYP+VCRNUM+VCRLIN+VCRSEQ+TRSTYP	22
+SCOHEAD	SCO	Purchasing	Order of sub-contract	SCONUM	36
+SCOITM	SCI	Purchasing	Order of sub-contract	SCONUM+SCILIN	49
+SCOMAT	SCM	Purchasing	Order sub-contract materials	SCONUM+SCILIN+SCMLIN	64
+SCOSRV	SCS	Purchasing	Order sub-contract services	SCONUM+SCILIN+SCSLIN	55
+SCOTRK	SCK	Purchasing	Sub-contract tracking	SCONUM+SCILIN+SCSLIN+SCMLIN+PTHNUM+PTDLIN	32
+UPORDER	UOH	Purchasing	PO history	POHNUM+REVNUM	105
+UPORDERC	UOC	Purchasing	Cumulative PO history before R	POHNUM+LINREVNUM+POPLIN	57
+UPORDERP	UOP	Purchasing	PO price history	POHNUM+LINREVNUM+POPLIN+POPSEQ	52
+UPORDERQ	UOQ	Purchasing	PO quantity history	POHNUM+LINREVNUM+POPLIN+POQSEQ	128
+SALESTAX	STB	Sales	Sales tax report	PID+VAT	29
+SALTRS	SLT	Sales	Entered sales transactions	STRTYP+STRNUM	308
+SDELIVERY	SDH	Sales	Delivery header	SDHNUM	137
+SDELIVERYD	SDD	Sales	Shipment detail	SDHNUM+SDDLIN	107
+SINCDET	SND	Sales	Line price review definition	COD+CODLIN	18
+SINCENT	SNE	Sales	Price update definition	COD	43
+SINVOICED	SID	Sales	Bill of sale detail	NUM+SIDLIN	112
+SINVOICEP	SIP	Sales	Sales invoice - prepayments	NUM+ORD	12
+SINVOICEV	SIV	Sales	Costing sales invoice	NUM	89
+SORDER	SOH	Sales	Sales orders - header	SOHNUM	150
+SORDERC	SOC	Sales	Sales orders - early / late	SOHNUM+SOPLIN	49
+SORDERP	SOP	Sales	Sales orders - price	SOHNUM+SOPLIN+SOPSEQ	68
+SORDERQ	SOQ	Sales	Sales orders - quantities	SOHNUM+SOPLIN+SOQSEQ	103
+SPPRTCONF	SPP	Sales	Price catalog definition	COD	25
+SPRICFICH	SPF	Sales	Customer prices (records)	PLI+PLICRD	11
+SPRICINCR	SPI	Sales	Price increase	PLI+PLICRD+PLILIN	41
+SPRICLINK	SPK	Sales	Sales price search	CLE	29
+SPRICPRTQ	SPQ	Sales	Sales price catalog	COD+BPCORD+ITMREF+SPQLIN	27
+SQUOTE	SQH	Sales	Quote header	SQHNUM	90
+SQUOTED	SQD	Sales	Quote detail	SQHNUM+SQDLIN	84
+SRETURN	SRH	Sales	Sales return header	SRHNUM	53
+SRETURND	SRD	Sales	Sales return detail	SRHNUM+SRDLIN	43
+SVCRFOOT	SVF	Sales	Sales document - footer el.	VCRNUM+VCRTYP+DTA	21
+SVCRVAT	SVV	Sales	Sales document - tax	VCRTYP+VCRNUM+VAT	20
+SWRKDLV	SWD	Sales	Automatic shipment generation	PRONUM+SWDKEY+SOHNUM+SOPLIN+SOQSEQ	17
+SWRKINV	SWI	Sales	Automatic billing	PRONUM+SWIKEY+SWIKEY1+NUM+LIN+SEQ	15
+TABSOHTYP	TSO	Sales	Order type table	SOHTYP	14
+VSORDER	VOH	Sales	Sales order history - header	SOHNUM+REVNUM	141
+VSORDERC	VOC	Sales	Cumulative sales order history	SOHNUM+ITMREVNUM+SOPLIN	48
+VSORDERP	VOP	Sales	Sales order history - price	SOHNUM+LINREVNUM+SOPLIN+SOPSEQ	69
+VSORDERQ	VOQ	Sales	Sales order history - quantiti	SOHNUM+LINREVNUM+SOPLIN+SOQSEQ	102
+AABREV	AAB	Supervisor	Abbreviation	ABREV	2
+ABANK	ABN	Supervisor	Bank (counter)	CRY+BAN	12
+ABATABT	ABA	Supervisor	Batch server (recurring tasks)	CODABT	33
+ABATABTD	ABD	Supervisor	Batch server (recurring tasks)	CODABT+CODTAC+LIG+NUM+PARAM	6
+ABATCAL	ABC	Supervisor	Batch server calendar	COD	11
+ABATGRP	ABG	Supervisor	Batch server (groups)	CODGRP	15
+ABATHOR	ABH	Supervisor	Hourly constraints	COD	16
+ABATPAR	ABP	Supervisor	Batch server (parameters)	SPOOL	14
+ABATRQT	ABR	Supervisor	Batch server (queries)	NUMREQ	31
+ABATRQTL	ABL	Supervisor	Batch server (queries)	NUMREQ+NUM+PARAM	4
+ABATTAC	ABT	Supervisor	Batch server (tasks)	CODTAC	25
+ABICOND	AII	Supervisor	Pre-defined conditions	COD	41
+ABIDATMRT	ABM	Supervisor	Datamart	COD	22
+ABIDATWRH	ABW	Supervisor	Data warehouse	COD	16
+ABIDIM	ABI	Supervisor	Dimensions	CODDIM	29
+ABIDIMFLD	ABJ	Supervisor	Dimensions (fields)	CODDIM+NUMDIM+FLDDIM	22
+ABIHIERA	AHH	Supervisor	Hierarchies	COD	34
+ABIPRFUSR	AIU	Supervisor	BI user profile	PRF	11
+ABIREGDES	ABY	Supervisor	Synchronization rules (dest)	CODREG+NUMDES	8
+ABIREGORG	ABV	Supervisor	Synchronisation rules	CODREG	27
+ABIREPORT	ABO	Supervisor	Business objects reports	COD	20
+ABIREPORTD	ABQ	Supervisor	Business objects reports	COD+LIG	17
+ABITABAGG	ABE	Supervisor	Fact table (aggregates)	CODABF+NUMAGG+CODAGG	12
+ABITABDAT	ABF	Supervisor	Fact tables	CODABF	17
+ABITABFLD	ABZ	Supervisor	Fact table (fields)	CODABF+NUMFLD+CODFLD	16
+ABITABIND	ABX	Supervisor	Fact table (index)	CODABF+NUMIND	4
+ABITABLNK	ABK	Supervisor	Fact table (links)	CODABF+NUMLNK	10
+ABITRAUNV	ATV	Supervisor	Report translation	ABM+RAPORT+LANTRA+TEXTE	13
+ABLBSYS	ASB	Supervisor	Graphic components	CAT+CODFIC	10
+ABLOB	ABB	Supervisor	Special folders	CODBLB+IDENT1+IDENT2+IDENT3	10
+ACALCUL	AKL	Supervisor	Calculator history	USR+NUM	5
+ACCCOD	ACS	Supervisor	Access codes	CODACC	9
+ACCES	ACC	Supervisor	Access by user	USR+CODACC	6
+ACHANGE	ACG	Supervisor	Key change set up	COD+LIG	8
+ACLBSYS	ASA	Supervisor	Graphic components	CAT+CODFIC	3
+ACLOB	ACB	Supervisor	Special folders	CODBLB+IDENT1+IDENT2+IDENT3	10
+ACODIF	ACO	Supervisor	Section coding	ABB	3
+ACODNUM	ANM	Supervisor	Doc sequence numbers	CODNUM	23
+ACONSULT	ACN	Supervisor	Inquiries	COD	33
+ACTCODPAR	AAR	Supervisor	Action parameters	CODPAR	7
+ACTION	ACT	Supervisor	Action dictionary	ACTION	31
+ACTIV	ACV	Supervisor	Activity codes	CODACT	24
+ACTL	ACL	Supervisor	Control tables	CTL	32
+ACTLDEV	ACD	Supervisor	Reserved brackets	COD	15
+ACTPAR	ATR	Supervisor	Action parameters	ACTION+NOPAR	6
+ADELETE	ADL	Supervisor	Deletion	NUM	7
+ADICTRT	ADC	Supervisor	Processes dictionary	CODTRT	13
+ADIMENSION	ADM	Supervisor	Sizing elements	COD	11
+ADOCBLB	ADB	Supervisor	Documentation (linked files)	LAN+TYP+COD+LEV+SUBLEV+LIG	17
+ADOCCLB	ADH	Supervisor	Documentation (texts)	LAN+TYP+COD+LEV+SUBLEV	12
+ADOCFLD	ADZ	Supervisor	Field documentation	LAN+MOTCLE	14
+ADOCFNC	ADF	Supervisor	Documentation links	TYP+COD+NUM	13
+ADOCUMENT	ADO	Supervisor	Documentation	LAN+TYP+COD+LEV+SUBLEV	20
+ADOPAR	ADP	Supervisor	Parameter definition	CHAPITRE+PARAM	27
+ADOSACT	ADA	Supervisor	Activity codes	DOSSIER+CODACT	7
+ADOSDIM	ADE	Supervisor	Sizing elements	DOSSIER+DIMCOD	3
+ADOSSIER	ADS	Supervisor	Folder table	DOSSIER	45
+ADOSSOL	ADD	Supervisor	Solution by folder	DOSSIER+NUMLIG	17
+ADOVAL	ADW	Supervisor	Parameter values	CMP+FCY+PARAM	11
+ADOVALAUS	ADU	Supervisor	User parameter values	CODUSR+PARAM	10
+ADOVALGRP	ADG	Supervisor	Sets of values	CHAPITRE+GRPPAR+GRPDEF+PARAM	11
+AECLIRDV	AEC	Supervisor	Eclipse	NUMLIG	25
+AELT	AEL	Supervisor	Web elements dictionary	ELTTYP+ELT+ELTLAN	5
+AELTLINK	AEK	Supervisor	Web element links	ELTTYP+ELT+ELTTYPLK+ELTLK	5
+AENCHAINE	AEN	Supervisor	Import/export sequence	CODE+NUMLIG	11
+AENTREE	APE	Supervisor	Entry points	TRTSTD	11
+AESPION	AES	Supervisor	Trace system transactions	ESPDAT+ESPTIM	9
+AEXPV3	AEV	Supervisor	Table setup/import	CODE	16
+AEXPV3D	AED	Supervisor	Table setup/import	CODE+LIG	7
+AFCTCUR	AFU	Supervisor	Current function	UID+FCT	7
+AFCTEXE	AFE	Supervisor	Last functions executed	USR+LIG	4
+AFCTFCT	AFT	Supervisor	User function profile	PRFCOD	15
+AFCTFCY	AFF	Supervisor	Site profile function	FCY+PRFCOD+FNC	4
+AFCTPRF	AFP	Supervisor	Functional profile	PRFCOD+FNC+FCYGRU	12
+AFONCTION	AFC	Supervisor	Function dictionary	CODINT	37
+AFORDIM	AFO	Supervisor	Sizing formulas	CODFIC	8
+AGLOBVAR	AGB	Supervisor	Global variables	CODVAR	20
+AGRPCPY	AGC	Supervisor	Company groupings	GRP+CPY	2
+AGRPFCY	AGF	Supervisor	Site groupings	GRP	12
+AHISTO	AHI	Supervisor	History/purge	COD	21
+AHISTOD	AHD	Supervisor	History/purge	COD+LIG	8
+AINDEX	ANX	Supervisor	Specific index	LIG	14
+AJSAUDIT	AJA	Supervisor	Audit	SEQ	8
+AJSCONT	AJC	Supervisor	Sdata contract	AJCCOD	14
+AJSEXCEPT	AJE	Supervisor	Exception	RESNAM+CLE+ALS	7
+AJSSYNC	AJS	Supervisor	Synchro	LININF+RESNAM+CLE	17
+ALINK	ALI	Supervisor	Link explorer	USRCOD+SRCOBJ+SRCKEY+DSTOBJ+DSTKEY	18
+ALISTEC	ALC	Supervisor	Graphical requester	COD	2
+ALISTED	ALD	Supervisor	Requester	COD+LIG	25
+ALISTEH	ALH	Supervisor	Requester	COD	31
+ALISTEL	ALL	Supervisor	Graphical requester	COD+LNKORG+LNKDES	4
+ALISTER	ALR	Supervisor	Requester	COD+USR+NIV+LIG+COL	11
+ALISTET	ALT	Supervisor	Graphical requester	COD+TBL	6
+ALNKSUB	ALB	Supervisor	Subdivision links	CRY+TYP+POS	8
+ALOGIN	ALO	Supervisor	Login table	BDDID+FLG	15
+ALSTRD	ALS	Supervisor	Last records read	USR+OBJ+LIG	4
+AMAINT	AMI	Supervisor	Database mass update	COD	32
+AMEMO	AMM	Supervisor	Memo	MEMO	10
+AMENLOC	AML	Supervisor	Header messages	MENLOC	15
+AMENUSER	AMU	Supervisor	User profile menu	CODPRF+NUMLIG	9
+AMESSAGE	AMS	Supervisor	Workflow header		0
+AMESSAGED	AMD	Supervisor	Workflow message		0
+AMETUTI	AME	Supervisor	Trade profile	CODMET	6
+AMIGKEY	AMY	Supervisor	Keys	DOSSIER+IDENT	14
+AMOULIN	AI0	Supervisor	Migration process	CODE	17
+AMOULIN1	AI1	Supervisor	Migration plan	PLAN	16
+AMOULIN2	AI2	Supervisor	Migration plan detail	PLAN+CODE	17
+AMSK	AMK	Supervisor	Screen dictionary	CODMSK	51
+AMSKACT	AMA	Supervisor	Action-object assignment table	TYPAFF+CODAFF+CODZON+TYPACT+NOACT	9
+AMSKPAR	AMP	Supervisor	Action-object parameters	TYPAFF+CODAFF+CODZON+CODPAR	5
+AMSKZON	AMZ	Supervisor	Screen field dictionary	CODMSK+CODZON	39
+ANAVCRE	ANI	Supervisor	Navigation	COD+LIG	6
+ANAVFIL	ANH	Supervisor	Navigation	COD+LIG	6
+ANAVIG	ANG	Supervisor	Navigation	COD	13
+ANETVIBE	ANT	Supervisor	Netvibes setup	CODE	41
+ANNUAIRE	ANU	Supervisor	User directory	COD	20
+AOBJBUR	AOA	Supervisor	Office documents	ABREV+IDENT1+IDENT2+IDENT3	9
+AOBJBURMOD	AON	Supervisor	Default documents	ABREV+TRN+CPY+MODELE	15
+AOBJET	AOB	Supervisor	Basic objects	ABREV	48
+AOBJEXT	AOE	Supervisor	Import/export templates	EXT	45
+AOBJEXTD	AOD	Supervisor	Object import/export lines	EXT+NUMLIG	17
+AOBJEXTMP	AOW	Supervisor	Import/export temporary storage space	NUMLOT	10
+AOBJEXTMPB	AOZ	Supervisor	Import/export temporary storage space	NUMLOT+NUMLIG	3
+AOBJEXTMPC	AOY	Supervisor	Import/export temporary storage space	NUMLOT+NUMLIG	3
+AOBJEXTMPD	AOV	Supervisor	Import/export temporary storage space	NUMLOT+NUMLIG+FLDNUM	9
+AOBJEXTMPE	AOU	Supervisor	Import/export temporary storage space	NUMLOT+NUMLIG+FLDNUM	6
+AOBJEXTR	AOR	Supervisor	Transcribe import/export	NUMTAB+NUMLIG	7
+AOBJLNK	AOK	Supervisor	Link explorer	SRCOBJ+LIN	7
+AOBJLST	AOL	Supervisor	Basic objects	ABREV	10
+AOBJPROP	AOP	Supervisor	Object properties	OBJ+NUM	14
+AOBJSEL	AOS	Supervisor	Select memo file	CODE+MEMO+ALL+USR	6
+AOBJTAB	AOT	Supervisor	Object table	ABREV+NUMLIG	7
+AOBJTXT	AOX	Supervisor	Attachments	ABREV+IDENT1+IDENT2+IDENT3	11
+AOBJTXTA	AOM	Supervisor	Key word table	ABREV+IDENT1+IDENT2+IDENT3+MOTCLE	5
+APARIMPEXP	APX	Supervisor	Import/export parameters	COD	2
+APATCH	APT	Supervisor	Patch tracking	NUM	10
+APATCHMOD	APH	Supervisor	Setup templates	MODPAT+NUMLIG	12
+APLCOM	ACM	Supervisor	Sequence number definition	COMNOM+COMIND	5
+APLIMP	AA	Supervisor	Printers		0
+APLLCK	ALK	Supervisor	Lock table	LCKSYM+LCKIND	6
+APLSTD	AST	Supervisor	Local menus	LANCHP+LANNUM+LAN	10
+APOOLBRG	APB	Supervisor	Pool of the java bridge	POOLALIAS	22
+APOOLWS	APW	Supervisor	Web services pool	CLE	21
+APORTMOD	AMO	Supervisor	Dashboard modules	CODUSR+CODTAB+CODMOD	20
+APORTTAB	APA	Supervisor	Dashboard gadgets	CODUSR+CODTAB	18
+APORTTYP	ATP	Supervisor	Gadget group	CODFA	18
+APORTUSER	APU	Supervisor	User dashboard	CODUSR	15
+APORTVIG	AVP	Supervisor	Gadgets	CODVI	18
+APRINTDES	AID	Supervisor	Printer description	COD+NUM	3
+APRINTER	AIM	Supervisor	Destinations	COD	20
+APROCESSUS	APR	Supervisor	Processes	CODLEG+CODPRO	16
+APROCTEXTE	AXP	Supervisor	Process texts	CODPRO+CODLEG+LANG+UNIQIDP	11
+APROFIL	APF	Supervisor	User profile	MODULE+CODPRF	6
+APROMEN	APO	Supervisor	Process menu	CODMEN	12
+APRTAUS	AIA	Supervisor	Destinations by user	USR+RPTCOD+CMP	5
+APRTBRW	AP2	Supervisor	Multi-lists	AP2BRW	7
+APTLPAGE	APS	Supervisor	Dashboard pages	APSPAG	10
+APTLPAR	APP	Supervisor	Dashboard view parameters	APPTYP+APPCOD	14
+APTLVW	APV	Supervisor	Dashboard views	APVCOD	11
+ARCHPAR	ARC	Supervisor	Archiving rules	CODARC	33
+ARCHPARE	ARE	Supervisor	Archiving parameters	TYPDOC+IDTVOL+NUMLIG	7
+ARCHPARU	ARU	Supervisor	EDM user profile	ARCPRF	5
+ARCHPARW	ARW	Supervisor	Archiving parameters	CODARC+CODPAR	3
+AREFAML	ARN	Supervisor	Text cross references	NOLIB+NUM	7
+AREFTXT	ART	Supervisor	Text cross references	TXTNUM+NUM	7
+AREPORT	ARP	Supervisor	Report dictionary	RPTCOD	40
+AREPORTA	ARA	Supervisor	Printer setup	PATNAM-TIMSTP+TYP+SEQ	9
+AREPORTD	ARD	Supervisor	Report parameters	RPTCOD+PARNUM	16
+AREPORTG	ARG	Supervisor	Printer setup	CODPAR+NUM+LIG	5
+AREPORTM	ARM	Supervisor	Temporary print key table	NUMREQ+USR+RPTCOD+NUMLIG	21
+AREPORTS	ARO	Supervisor	Reports - data sources	RPTCOD	7
+AREPORTV	ARV	Supervisor	Reports	FONCTION+TYPCOD+ETAT+PARAM	6
+AREPORTX	ARX	Supervisor	Reports	INTCOD+TYPCOD+EXTCOD+LAN	5
+AREPORTZ	ARZ	Supervisor	ZPL reports	CODPAR	12
+AROLE	ARL	Supervisor	Roles	OBJ+ROL	3
+ARPTTRANS	ARS	Supervisor	Report translation errors		0
+ASEND	ASE	Supervisor	Messaging		0
+ASSCONF	ASR	Supervisor	Search engine	MODELE	17
+ASTR	ASE	Supervisor	Structures	CODSTR	17
+ASTRACTFLD	ASN	Supervisor	Structures (actions)	CODSTR+FLDSTR+TYPACT+NUMACT+ACTION	6
+ASTRFLD	ASF	Supervisor	Structures (lines)	CODSTR+NUMLIG+FLDSTR	16
+ASTRLIST	ASJ	Supervisor	List structures	COD	16
+ASTRLISTD	ASI	Supervisor	List structures fields	COD+NUMLIG	3
+ASTRMET	ASM	Supervisor	Methods	CODSTR+NOMET+CODMET	5
+ASTRPARFLD	ASD	Supervisor	Structures (parameters)	CODSTR+FLDSTR+CODPAR	4
+ASTRXML	ASX	Supervisor	XML structures	COD	13
+ASTRXMLD	ASK	Supervisor	XML structures	COD+STRSTR+FLDSTR	4
+ASTYLE	ASY	Supervisor	Presentation styles	COD	11
+ASTYLEC	ASL	Supervisor	Conditional styles	COD+LIG	9
+ASTYLEP	AYP	Supervisor	Personalized styles	CAT+LIG	11
+ASUBPROG	ASU	Supervisor	Subprogram table	PRG+SUBPRG	26
+ASUBPROGD	ASP	Supervisor	Sub-program (fields)	PRG+SUBPRG+LIGNE	11
+ATABAUD	ATA	Supervisor	Fields audited	CODFIC+NUMLIG	5
+ATABDIV	ADI	Supervisor	Miscellaneous tables	NUMTAB+CODE	18
+ATABIND	ATI	Supervisor	Index dictionary	CODFIC+CODIND	7
+ATABLE	ATB	Supervisor	Table dictionary	CODFIC	34
+ATABTAB	ADV	Supervisor	Miscellaneous table set-up	NUMTAB	31
+ATABZON	ATZ	Supervisor	Field dictionary	CODFIC+NUMLIG+CODZONE	20
+ATEXTE	ATX	Supervisor	Dictionary messages	LAN+NUMERO	10
+ATEXTEXCEP	AEX	Supervisor	Exceptions (translations)	VERORI+LAN+NUMERO	10
+ATEXTRA	AXX	Supervisor	Texts to translate	CODFIC+ZONE+LANGUE+IDENT1+IDENT2	12
+ATMPTRA	ATT	Supervisor	Temporary trace file	NUMREQ+LIG	4
+ATRANSAC	ATN	Supervisor	Transaction type	COD	16
+ATYPE	ATY	Supervisor	Data types	CODTYP	25
+AUDITH	AUD	Supervisor	Audit - header	SEQ	30
+AUDITL	AUL	Supervisor	Audit - lines	SEQ+COL	4
+AURL	AUR	Supervisor	Definition of URL	CODURL	22
+AUSRBPR	AUB	Supervisor	BP users	USR+BPR+ROL	3
+AUSRSOL	AUO	Supervisor	Solution users	USR	2
+AUSRSTA	AUA	Supervisor	Statistics	NUM	10
+AUTILIS	AUS	Supervisor	Users	USR	70
+AVALATT	AVA	Supervisor	Sequence number values	CODNUM+SITE+PERIODE+COMP+VALEUR	5
+AVALNUM	AVN	Supervisor	Sequence number values	CODNUM+SITE+PERIODE+COMP	5
+AVARLOC	AVR	Supervisor	Formula wizard setup	TYP+FCT+COD	10
+AVIEW	AVW	Supervisor	Dictionary of views	CODVUE	13
+AVIEWB	AVB	Supervisor	Dictionary of views	CODVUE+TYPDBA	3
+AVIEWC	AVC	Supervisor	Dictionary of keys	CODVUE+CODCLE	11
+AVIEWD	AVD	Supervisor	Dictionary of views	CODVUE+NUMLIG+FLDVUE	10
+AVOCAB	AVO	Supervisor	Personalized vocabulary	LAN+VER+TYP+CHP+NUM	7
+AWEBSERDES	AWY	Supervisor	Web service mapping	PUBLI+GRP+CHP	25
+AWEBSERVIC	AWE	Supervisor	Web services	PUBLI	16
+AWINBOUT	AWT	Supervisor	Window button dictionary	WIN+NUM+CODBOUT	8
+AWINBRO	AWB	Supervisor	Browser window dictionary	WIN	17
+AWINDOW	AWI	Supervisor	Window dictionary	WIN	31
+AWINPAR	AWP	Supervisor	Window parameters	WIN+NUM+NOPAR+PARAM	5
+AWRKHISDES	AWO	Supervisor	Workflow history	CHRONO+EMAIL	6
+AWRKHISJOI	AWJ	Supervisor	Workflow history	CHRONO+JOINUM	3
+AWRKHISMES	AWG	Supervisor	Worksflow message history	CHRONO	20
+AWRKHISSUI	AWS	Supervisor	Workflow tracking archive	CHRONO+DEST	65
+AWRKLNK	AWM	Supervisor	Data models	MODELE	33
+AWRKLNKACT	AWK	Supervisor	Workflow action link		0
+AWRKLOG	AWL	Supervisor	Workflow log		0
+AWRKLOGIND	AWN	Supervisor	Workflow log index		0
+AWRKLOGMES	AWE	Supervisor	Workflow message log		0
+AWRKPAR	AWA	Supervisor	Workflow rules	CODE	45
+AWRKPARC	AWC	Supervisor	Workflow rules	CODE+NUMACT	7
+AWRKPARF	AWF	Supervisor	Workflow rules (signature)	CODE	14
+AWRKPARH	AWH	Supervisor	Workflow rules (recipient)	CODE	10
+AWRKPARX	AWX	Supervisor	Simplified workflow	CODE	27
+AWRKREG	AWR	Supervisor	Assignment rules	CPY+REGLE	27
+AWRKREGVAL	AWV	Supervisor	User assignment	REGLE+CPY+NUMLIG	7
+AWRKTRN	AWW	Supervisor	Workflow workbench	WRKTRN	11
+AWRKTRND	AWD	Supervisor	Workflow workbench	WRKTRN+NUMMSK	12
+AWRKUSR	AWU	Supervisor	User delegates	USER+NUMDEL	7
+AWSDL	AXL	Supervisor	Web services	CWSDL	9
+AWSDL1	AX1	Supervisor	Web services structure	CWSDL+TWSDL+NWSDL	27
+AYTACT	AYA	Supervisor	Web action	FCYCOD+ACTCOD	24
+AYTADVPAR	AYU	Supervisor	Advanced setup	FCYCOD+OBJTYP+OBJCOD+LIN	13
+AYTBASKED	AYK	Supervisor	Basket line	NUM+BASKLIN	7
+AYTDOC	AYY	Supervisor	Html document	LAN+DOCCOD	16
+AYTELTBLC	AYB	Supervisor	Sections	FCYCOD+BLCCOD	23
+AYTELTBLCW	AYW	Supervisor	Conditioned blocks	FCYCOD+BLCWHNCOD	18
+AYTELTDLK	AYL	Supervisor	Dynamic links	FCYCOD+DLKCOD	30
+AYTELTFLD	AYF	Supervisor	Field token	FCYCOD+FIECOD	30
+AYTELTSPE	AYX	Supervisor	Special fields	FCYCOD+SPXCOD	10
+AYTENT	AYE	Supervisor	Entity	FCYCOD+ENTCOD	13
+AYTFCY	AYS	Supervisor	Websites	FCYCOD	74
+AYTFRM	AYZ	Supervisor	Form	FRMCOD	19
+AYTINT	AYI	Supervisor	Interface	FCYCOD+INTCOD	28
+AYTLINES	AYN	Supervisor	Lines by types	FCYCOD+LINCODTYP+LINCOD+LINTYP+LINNUM	40
+AYTMEN	AYC	Supervisor	List of values	FCYCOD+MENCOD	24
+AYTMES	AYM	Supervisor	Messages	FCYCOD+MESCOD	14
+AYTPAG	AYG	Supervisor	Web pages	FCYCOD+PAGCOD	20
+AYTPOOWEB	AYO	Supervisor	Web services pools	POOCOD	8
+AYTPRF	AYD	Supervisor	Web site profile	FCYCOD+PRFCOD	18
+AYTPRFUSR	AYH	Supervisor	Safe X3 WAS profile	CODPRF	11
+AYTPRFX3	AYR	Supervisor	Website user	USR+FCYXTDCOD	3
+AYTTEST	AYT	Supervisor	Tests	COD1+COD2	29
+BID	BID	Supervisor	Bank ID statement	BPATYP+BPANUM+BIDNUM+BPAADD	31
+BPADDRESS	BPA	Supervisor	Addresses	BPATYP+BPANUM+BPAADD	28
+COMPANY	CPY	Supervisor	Company	CPY	40
+CONTACT	CNT	Supervisor	Contacts	BPATYP+BPANUM+CCNCRM	21
+CONTACTCRM	AIN	Supervisor	Contacts (relationship)	CNTNUM	30
+FACGROUP	FGR	Supervisor	Site grouping	CPY+FCY	2
+FACILITY	FCY	Supervisor	Sites	FCY	45
+GTABACC	GTC	Supervisor	Inquiry screens	CNSCOD+COD	24
+PARSTA1	PS1	Supervisor	Statistical triggers	COD	29
+PARSTA2	PS2	Supervisor	Statistical parameters	COD	42
+PARSTALIG	PSL	Supervisor	Statistical report line parameters	COD+NUMLIG	9
+POSCOD	POS	Supervisor	Postal codes	CRY+POSCOD+POSCTY+POSCTYCOD	14
+PRTSCRWRK	PSW	Supervisor	Screen print work	CREUSR+PRONUM+PRONUMSEQ+RECCOD+RECSEQ	8
+STAT	SAT	Supervisor	Statistics	COD+CPY+FCY+DAT+CRI1+CRI2+CRI3+CRI4+CRI5+CRI6+CRI7+CRI8	21
+STATPRV	SAP	Supervisor	Statistical forecasts	COD+CPY+FCY+DAT+CRI1+CRI2+CRI3+CRI4+CRI5+CRI6+CRI7+CRI8	13
+TABCHANGE	TCH	Supervisor	Currency rate table	CHGTYP+CURDEN+CUR+CHGSTRDAT	11
+TABCOEFF	TCO	Supervisor	Conversion factor table	UOM1+UOM2	10
+TABCOUAFF	TCA	Supervisor	Sequence No assignments	MODULE+CPY	8
+TABCOUNTRY	TCY	Supervisor	Countries	CRY	58
+TABCUR	TCU	Supervisor	Currency table	CUR	23
+TABFOR	TFO	Supervisor	Formula table	FORTYP+FORCOD	11
+TABLAN	TLA	Supervisor	Language table	LAN	13
+TABSUBDIV	ATU	Supervisor	Geographic subdivisions	CRY+TYP+COD	9
+TABUNIT	TUN	Supervisor	Table of units of measure	UOM	10

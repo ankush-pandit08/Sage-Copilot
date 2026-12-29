@@ -1,0 +1,121 @@
+#=============================================================================#
+# ZCOPILOT_QRY — Generic Read-Only Query Subprogram for Sage X3 Copilot       #
+#-----------------------------------------------------------------------------#
+# Publish ONCE in GESAWE (Type: Sub-program, Publication name: ZCOPILOT_Q).   #
+# Uses pure VARCHAR(250) per row so Sage X3's From "5" Sql driver NEVER hits  #
+# ODBC error 76 on NVARCHAR(MAX) / Clbfile.                                   #
+#=============================================================================#
+
+Subprog ZCOPILOT_QRY(I_TABLE, I_FIELDS, I_WHERE, I_ORDER, I_MAXROWS, O_STATUS, O_MSG, O_JSON)
+  Value    Char    I_TABLE()
+  Value    Char    I_FIELDS()
+  Value    Char    I_WHERE()
+  Value    Char    I_ORDER()
+  Value    Integer I_MAXROWS
+  Variable Integer O_STATUS
+  Variable Char    O_MSG()
+  Variable Clbfile O_JSON
+
+  Local Char    L_TBL(30)
+  Local Char    L_FLDS(250)
+  Local Char    L_WHR(250)
+  Local Char    L_ORD(120)
+  Local Char    L_CHK(250)
+  Local Char    L_SCHEMA(30)
+  Local Char    L_SQL(250)(1..6)
+  Local Char    L_SEP(2)
+  Local Integer L_MAX
+  Local Integer L_I
+  Local Integer L_BAD
+  Local Integer L_CNT
+
+  O_STATUS = 0
+  O_MSG    = ""
+  O_JSON   = ""
+
+  L_TBL    = toupper(ctrans(I_TABLE, " ", ""))
+  L_FLDS   = vireblc(I_FIELDS, 2)
+  L_WHR    = vireblc(I_WHERE, 2)
+  L_ORD    = vireblc(I_ORDER, 2)
+  L_SCHEMA = toupper(nomap)
+
+  # --- Validate row limit (1..200) ---
+  L_MAX = I_MAXROWS
+  If L_MAX <= 0   : L_MAX = 50  : Endif
+  If L_MAX >  200 : L_MAX = 200 : Endif
+
+  # --- Validate table name ---
+  If L_TBL = ""
+    O_MSG = "I_TABLE is required."
+    End
+  Endif
+  If instr(1, L_TBL, ";") > 0 | instr(1, L_TBL, "'") > 0 | instr(1, L_TBL, "-") > 0 | instr(1, L_TBL, "/") > 0 | instr(1, L_TBL, ".") > 0 | instr(1, L_TBL, "[") > 0 | instr(1, L_TBL, "]") > 0
+    O_MSG = "Invalid table name."
+    End
+  Endif
+
+  # --- Validate fields list ---
+  If L_FLDS = "" | L_FLDS = "*"
+    O_MSG = "Explicit comma-separated I_FIELDS required."
+    End
+  Endif
+
+  # --- Block dangerous tokens ---
+  L_BAD = 0
+  For L_I = 1 To 3
+    Case L_I
+      When 1 : L_CHK = toupper(L_FLDS)
+      When 2 : L_CHK = toupper(L_WHR)
+      When 3 : L_CHK = toupper(L_ORD)
+    Endcase
+    If L_CHK <> ""
+      If instr(1, L_CHK, ";") > 0 | instr(1, L_CHK, "--") > 0 | instr(1, L_CHK, "/*") > 0 | instr(1, L_CHK, "*/") > 0
+        L_BAD = 1
+      Endif
+      If instr(1, L_CHK, "INSERT ") > 0 | instr(1, L_CHK, "UPDATE ") > 0 | instr(1, L_CHK, "DELETE ") > 0 | instr(1, L_CHK, "DROP ") > 0 | instr(1, L_CHK, "ALTER ") > 0 | instr(1, L_CHK, "EXEC ") > 0 | instr(1, L_CHK, "MERGE ") > 0 | instr(1, L_CHK, "TRUNCATE ") > 0 | instr(1, L_CHK, "INTO ") > 0
+        L_BAD = 1
+      Endif
+    Endif
+  Next
+  If L_BAD = 1
+    O_MSG = "Query rejected: only safe read-only SELECT expressions are allowed."
+    End
+  Endif
+
+  # --- One VARCHAR(250) JSON object per row (100% safe for X3 ODBC driver) ---
+  L_SQL(1) = "SELECT TOP (" + num$(L_MAX) + ") CAST((SELECT " + L_FLDS
+  L_SQL(2) = " FOR JSON PATH, WITHOUT_ARRAY_WRAPPER) AS VARCHAR(250))"
+  L_SQL(3) = " FROM " + L_SCHEMA + "." + L_TBL
+  If L_WHR <> ""
+    L_SQL(4) = " WHERE " + L_WHR
+  Else
+    L_SQL(4) = ""
+  Endif
+  If L_ORD <> ""
+    L_SQL(5) = " ORDER BY " + L_ORD
+  Else
+    L_SQL(5) = ""
+  Endif
+  L_SQL(6) = ""
+
+  Onerrgo ERR_QRY
+
+  O_JSON = "["
+  L_SEP  = ""
+  L_CNT  = 0
+  For (Char ROW_JSON(250)) From "5" Sql L_SQL As [ZQR]
+    O_JSON += L_SEP + [ZQR]ROW_JSON
+    L_SEP   = ","
+    L_CNT  += 1
+  Next
+  O_JSON += "]"
+
+  O_STATUS = 1
+  O_MSG    = "OK: " + num$(L_CNT) + " row(s)"
+  End
+
+$ERR_QRY
+  O_STATUS = 0
+  O_MSG    = "SQL err " + num$(errn) + ": " + errmes$(errn) + " | " + L_SQL(1) + L_SQL(2) + L_SQL(3)
+  O_JSON   = "[]"
+End

@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.log
+projects.db
+Sage_X3_Copilot_Bundle.zip

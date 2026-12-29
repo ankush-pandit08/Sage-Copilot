@@ -1,0 +1,86 @@
+#=============================================================================#
+# ZCOPILOT_4GL — Live Read-Only 4GL Script Reader for Sage X3 Copilot         #
+#-----------------------------------------------------------------------------#
+# Publish ONCE in GESAWE (Type: Sub-program, Publication name: ZCOPILOT_4).   #
+# Reads ANY .src file directly from the current folder's TRT directory        #
+# over Syracuse Classic SOAP (HTTPS) — zero RDP or file sharing needed.       #
+#                                                                             #
+# Security:                                                                   #
+#   - Strictly READ-ONLY (Openi only).                                        #
+#   - Blocks path traversal (/, \, .., :, ;).                                 #
+#   - Restricted strictly to filpath("TRT", <name>, "src").                   #
+#=============================================================================#
+
+Subprog ZCOPILOT_4GL(I_ACTION, I_NAME, O_STATUS, O_MSG, O_CONTENT)
+  Value    Char    I_ACTION()
+  Value    Char    I_NAME()
+  Variable Integer O_STATUS
+  Variable Char    O_MSG()
+  Variable Clbfile O_CONTENT
+
+  Local Char    L_ACT(20)
+  Local Char    L_NAME(40)
+  Local Char    L_PATH(250)
+  Local Char    L_LINE(250)
+  Local Integer L_CNT
+  Local Integer L_DOT
+
+  O_STATUS  = 0
+  O_MSG     = ""
+  O_CONTENT = ""
+
+  L_ACT  = toupper(vireblc(I_ACTION, 2))
+  L_NAME = toupper(vireblc(I_NAME, 2))
+
+  # Strip .SRC extension if caller included it
+  L_DOT = instr(1, L_NAME, ".SRC")
+  If L_DOT > 0
+    L_NAME = left$(L_NAME, L_DOT - 1)
+  Endif
+
+  If L_NAME = ""
+    O_MSG = "I_NAME (script name) is required."
+    End
+  Endif
+
+  # Block path traversal
+  If instr(1, L_NAME, "/") > 0 | instr(1, L_NAME, "\") > 0 | instr(1, L_NAME, "..") > 0 | instr(1, L_NAME, ":") > 0 | instr(1, L_NAME, ";") > 0 | instr(1, L_NAME, " ") > 0
+    O_MSG = "Invalid script name."
+    End
+  Endif
+
+  L_PATH = filpath("TRT", L_NAME, "src")
+  If !filinfo(L_PATH, 0)
+    # Try lowercase extension fallback
+    L_PATH = filpath("TRT", tolower(L_NAME), "src")
+  Endif
+
+  If !filinfo(L_PATH, 0)
+    O_MSG = "Script not found in TRT: " + L_NAME
+    End
+  Endif
+
+  Onerrgo ERR_4GL
+
+  Openi L_PATH, 0 Using [Z4G]
+  Iomode adxirs chr$(13) + chr$(10) Using [Z4G]
+  L_CNT = 0
+  Repeat
+    Rdseq L_LINE Using [Z4G]
+    If fstat = 0
+      O_CONTENT += L_LINE + chr$(10)
+      L_CNT += 1
+    Endif
+  Until fstat <> 0 | L_CNT >= 2000
+  Openi Using [Z4G]
+
+  O_STATUS = 1
+  O_MSG    = "OK: " + num$(L_CNT) + " line(s) from " + L_NAME + ".src"
+  End
+
+$ERR_4GL
+  Openi Using [Z4G]
+  O_STATUS = 0
+  O_MSG    = "Read error " + num$(errn) + ": " + errmes$(errn)
+  O_CONTENT = ""
+End

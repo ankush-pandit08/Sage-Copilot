@@ -1,0 +1,113 @@
+#=============================================================================#
+# ZCOPILOT_SQL — Full Read-Only SQL Engine for Sage X3 Copilot (Syracuse)     #
+#-----------------------------------------------------------------------------#
+# Publish ONCE in GESAWE (Type: Sub-program, Publication name: ZCOPILOT_S).   #
+# Supports:                                                                   #
+#   - Multi-table INNER JOIN / LEFT JOIN                                      #
+#   - GROUP BY / HAVING / WHERE / IN / BETWEEN / LIKE / CASE WHEN             #
+#   - COUNT, SUM, AVG, MIN, MAX, formulas, math expressions                   #
+#   - Auto-scoped folder schema via {SCHEMA} -> toupper(nomap)                #
+#=============================================================================#
+
+Subprog ZCOPILOT_SQL(I_SQL, I_MAXROWS, O_STATUS, O_MSG, O_JSON)
+  Value    Clbfile I_SQL
+  Value    Integer I_MAXROWS
+  Variable Integer O_STATUS
+  Variable Char    O_MSG()
+  Variable Clbfile O_JSON
+
+  Local Char    L_RAW(250)(1..8)
+  Local Char    L_UP(250)
+  Local Char    L_SCHEMA(30)
+  Local Char    L_SQL(250)(1..8)
+  Local Char    L_SEP(2)
+  Local Char    L_FIRST(10)
+  Local Integer L_LEN
+  Local Integer L_POS
+  Local Integer L_I
+  Local Integer L_MAX
+  Local Integer L_CNT
+  Local Integer L_BAD
+
+  O_STATUS = 0
+  O_MSG    = ""
+  O_JSON   = "[]"
+
+  L_SCHEMA = toupper(nomap)
+  L_MAX    = I_MAXROWS
+  If L_MAX <= 0   : L_MAX = 100 : Endif
+  If L_MAX >  200 : L_MAX = 200 : Endif
+
+  # --- Copy CLOB into 8x250 chunks (up to 2,000 chars of SQL) ---
+  L_LEN = len(I_SQL)
+  If L_LEN = 0
+    O_MSG = "I_SQL is required."
+    End
+  Endif
+
+  For L_I = 1 To 8
+    L_POS = (L_I - 1) * 250 + 1
+    If L_POS <= L_LEN
+      L_RAW(L_I) = seg$(I_SQL, L_POS, L_POS + 249)
+    Else
+      L_RAW(L_I) = ""
+    Endif
+  Next
+
+  # --- Must start with SELECT or WITH ---
+  L_FIRST = toupper(left$(vireblc(L_RAW(1), 2), 6))
+  If L_FIRST <> "SELECT" & left$(L_FIRST, 4) <> "WITH"
+    O_MSG = "Only read-only SELECT queries are allowed."
+    End
+  Endif
+
+  # --- Block dangerous keywords / comments / multi-statements ---
+  L_BAD = 0
+  For L_I = 1 To 8
+    If L_RAW(L_I) <> ""
+      L_UP = toupper(L_RAW(L_I))
+      If instr(1, L_UP, ";") > 0 | instr(1, L_UP, "--") > 0 | instr(1, L_UP, "/*") > 0 | instr(1, L_UP, "*/") > 0
+        L_BAD = 1
+      Endif
+      If instr(1, L_UP, "INSERT ") > 0 | instr(1, L_UP, "UPDATE ") > 0 | instr(1, L_UP, "DELETE ") > 0 | instr(1, L_UP, "DROP ") > 0 | instr(1, L_UP, "ALTER ") > 0 | instr(1, L_UP, "EXEC ") > 0 | instr(1, L_UP, "EXECUTE ") > 0 | instr(1, L_UP, "MERGE ") > 0 | instr(1, L_UP, "TRUNCATE ") > 0 | instr(1, L_UP, "CREATE ") > 0 | instr(1, L_UP, "GRANT ") > 0 | instr(1, L_UP, "REVOKE ") > 0 | instr(1, L_UP, " INTO ") > 0 | instr(1, L_UP, "XP_") > 0
+        L_BAD = 1
+      Endif
+    Endif
+  Next
+  If L_BAD = 1
+    O_MSG = "Query rejected: unsafe keyword or punctuation detected."
+    End
+  Endif
+
+  # --- Replace {SCHEMA} placeholder with current folder schema ---
+  For L_I = 1 To 8
+    L_SQL(L_I) = L_RAW(L_I)
+    While instr(1, L_SQL(L_I), "{SCHEMA}") > 0
+      L_POS = instr(1, L_SQL(L_I), "{SCHEMA}")
+      L_SQL(L_I) = left$(L_SQL(L_I), L_POS - 1) + L_SCHEMA + mid$(L_SQL(L_I), L_POS + 8, len(L_SQL(L_I)))
+    Wend
+  Next
+
+  Onerrgo ERR_SQL
+
+  O_JSON = "["
+  L_SEP  = ""
+  L_CNT  = 0
+  For (Char ROW_JSON(250)) From "5" Sql L_SQL As [ZSQ]
+    If L_CNT < L_MAX
+      O_JSON += L_SEP + [ZSQ]ROW_JSON
+      L_SEP   = ","
+      L_CNT  += 1
+    Endif
+  Next
+  O_JSON += "]"
+
+  O_STATUS = 1
+  O_MSG    = "OK: " + num$(L_CNT) + " row(s)"
+  End
+
+$ERR_SQL
+  O_STATUS = 0
+  O_MSG    = "SQL err " + num$(errn) + ": " + errmes$(errn) + " | " + left$(L_SQL(1), 160)
+  O_JSON   = "[]"
+End

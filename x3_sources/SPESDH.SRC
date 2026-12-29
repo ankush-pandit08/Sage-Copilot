@@ -1,0 +1,501 @@
+##################################################################################################
+# Program Name: SPESDH
+# Description : Specific for SDH
+# Author      : Ayyappan Solaiappan
+# Date        : 2018/07/24
+# Type        : Customer Specification
+###############################################################################################
+# * Revision Log *
+#-----------------------------------------------------------------------------------
+# Rev    Issue Number   Date         User   Description
+#-----------------------------------------------------------------------------------
+# 001    WO101588       17/09/2018    AS      Star Track Changes
+# 000    QKC            24/08/2018   AS     Initial Version
+#################################################################################################
+$ACTION
+
+  Gosub ACTION From YSPESDH
+  Case Action
+   When "AFFMASK"   :  Gosub AFFMASK
+    when 'AVANTBOUT' : GOSUB AVANTBOUT
+    when 'SETBOUT'   : GOSUB SETBOUT
+    wHEN dEFAULT
+  Endcase 
+Return
+
+
+
+##########################################################################################
+$AFFMASK
+If !Clalev([ZACV])  :  Local File ACTIV[ZACV]  :  Endif
+### Checking status of ZHID activity code ###
+Read [ZACV]CODACT = "ZHID"
+If !fstat
+	If [F:ZACV]FLACT = 2
+		### Added by Greytrix for IND Legislation Fields Hidding and displaying logic ###
+		If !clalev([F:ZSLT]) : Local File SALTRS[ZSLT] : Endif
+		Read [ZSLT]SLT0 = 4;GFLAG
+		If !fstat
+			### Checking the IND LEGISLATION checkbox ###
+			If [F:ZSLT]ZINDLEG <= 1
+				### Hidding fields for SDH0 - Header mask ###
+				
+				Chgfmt [M:SDH0]XX1P4GSTNO With "-K:10"
+				Chgfmt [M:SDH0]XX1P4ORIINVN With "-K:10"
+				Chgfmt [M:SDH0]ZSEZ With "-K:10"
+				Chgfmt [M:SDH0]ZTRANSMODE With "-K:10"
+				Chgfmt [M:SDH0]XX1P4DROAD With "-K:10"
+				Chgfmt [M:SDH0]ZTRANSID With "-K:10"
+				Chgfmt [M:SDH0]ZVEHICLENO With "-K:10"
+				Chgfmt [M:SDH0]ZESTATUS With "-K:10"
+				Chgfmt [M:SDH0]XX1P4EWAYBIL With "-K:10"
+				Chgfmt [M:SDH0]XX1P4EWAYFLG With "-K:10"
+
+				Grizo [M:SDH0]XX1P4GSTNO, XX1P4ORIINVN, ZSEZ, ZTRANSMODE, XX1P4DROAD, ZTRANSID, ZVEHICLENO, ZESTATUS, XX1P4EWAYBIL, XX1P4EWAYFLG
+				Affzo [M:SDH0]XX1P4GSTNO, XX1P4ORIINVN, ZSEZ, ZTRANSMODE, XX1P4DROAD, ZTRANSID, ZVEHICLENO, ZESTATUS, XX1P4EWAYBIL, XX1P4EWAYFLG
+			Endif
+		Endif
+	Endif
+Endif
+### Ended by Greytrix ###
+
+Return
+
+##########################################################################################
+###################################################################################################
+
+######################################################################################
+## Section automatically added (screen WK4KKB2) 24/09/2018 17:53:46 (AYYAP)
+######################################################################################
+Subprog B1_YSTCONNO(VALEUR)
+Variable Char    VALEUR()
+End
+
+
+######################################################################################
+
+$AVANTBOUT
+
+
+
+	
+  ######################################################
+  Case BOUT
+	When "e" : Gosub ZACT_ZEWB_MF
+	When "c" : Gosub ZACT_ZCANEWB
+	When "p" : Gosub ZACT_ZPRTEWB
+	When "q" : Gosub ZACT_ZEXTEWB
+	When "r" : Gosub ZACT_ZUPEWB
+	When "s" : Gosub ZACT_ZUPTREEWB
+	
+    When "f" : Gosub FUNCALL_APIPRINTEWAY
+  Endcase
+  ######################################################
+
+If BOUT='y'
+  Local Char YXMSTCONNO, YDEST	
+	
+  If !clalev([YYBPT]) : Local File BPCARRIER [YYBPT] : Endif
+	Read [YYBPT]BPT0 = [M:SDH2]BPTNUM
+ 
+	If [YYBPT]YTIGSTA = 2
+	  If !clalev([YYPRH]) : Local File STOPREH [YYPRH] : Endif
+	  Filter [YYPRH] Where [YYPRH]SDHNUM = [M:SDH0]SDHNUM
+	  Read [YYPRH]First
+	  If [YYPRH]YSTCONNO = ''
+	    Call G_YSTCONNO([YYPRH]PRHNUM, YXMSTCONNO) From YTIGREST
+	    Call CREATECONSIGNMENT([YYPRH]PRHNUM, YXMSTCONNO, YDEST) From YTIGREST            
+          Endif
+   Endif
+Endif
+
+  If BOUT='x' and [BPT]YTIGSTA = 2
+      Callui RETVALUE="" With "UIAction=" + chr$(1) + "OpenFile",
+&       "UILocalDir=" + chr$(1) + "HTTPS",
+&       "UILocalFile=" + chr$(1) + "trackmyparcel.com.au/"+func YSPETRTVENLIVV.REPLACE([M:SDH2]YSTCONNO,'"',"")
+  Endif
+
+
+IF BOUT='u'
+
+Local Char YRET(250), YBOXID(15)
+Local Char YCPYCODE
+Local Char YSSCC1(250)
+Local Integer YCHKDGT
+
+Local Integer YEVENSUM, YSTAT
+Local Integer YODDSUM
+Local Integer YI
+Local Integer YTOTAL
+Local Integer YREMAINDER
+Local Integer YCHECKSUM
+
+If [M:SDH0]BPCORD <> 'C01088'
+
+INFBOX 'Function limited to Rebel/Briscoes Customers.'
+
+ELSE
+
+If !clalev([YSPK]) : Local file SPACK [YSPK] : Endif
+
+Filter [YSPK] where [YSPK]VCRNUM = [M:SDH0]SDHNUM
+
+FOR [YSPK]
+
+IF [YSPK]SCCCOD = ''
+
+Call PARAM('10', "YCPYSSCC", YCPYCODE) From ADOVAL # Hardcoded because 30 doesn't has Company ID
+If YCPYCODE=''
+  YCPYCODE="9313131"
+Endif
+
+Call Numero('YMBX1', [YSPK]STOFCY, DATE$, '', YBOXID, YSTAT) from SUBANM
+
+YSSCC1= "0" + num$(YCPYCODE)+YBOXID
+
+ELSE
+
+YSSCC1 = [YSPK]SCCCOD
+ENDIF
+
+If len(YSSCC1)<>17 & [YSPK]SCCCOD = ''
+ Infbox 'Incorrect SSCC code for this box ' + [YSPK]XMBOXID
+elsif [YSPK]SCCCOD <> ''
+
+ Infbox 'SSCC code already exists ' + [YSPK]XMBOXID
+Else
+
+For YI=1 To len(YSSCC1)
+  If mod(YI,2)=0
+    YEVENSUM+=val(mid$(YSSCC1,YI,1))
+  Else
+    YODDSUM+=val(mid$(YSSCC1,YI,1))
+  Endif
+Next
+
+YTOTAL= YODDSUM *3 + YEVENSUM
+YREMAINDER = mod(YTOTAL,10)
+
+YCHECKSUM=0
+If YREMAINDER<>0
+  YCHECKSUM=10-YREMAINDER
+Else
+  YCHECKSUM=YREMAINDER
+Endif
+
+YRET="00"+YSSCC1+num$(YCHECKSUM)
+YSCCOD=YRET
+
+If !Clalev([YPK2]) : Local file SPACK [YPK2]: ENDIF
+
+READ  [YPK2]SPH0 = [YSPK]VCRTYP;[YSPK]VCRNUM;[YSPK]PACNUM;[YSPK]PACSEQ
+
+IF !FSTAT
+  [YPK2]SCCCOD = YSCCOD
+  REWRITE [YPK2]
+  
+  IF !FSTAT
+    INFBOX 'SSCC Code update successfully.'
+  ENDIF
+
+ENDIF
+
+Endif
+NEXT
+
+ENDIF
+
+
+ENDIF
+
+RETURN
+
+
+
+
+$ZACT_ZEWB_MF
+
+	## Validate if the current invoice is of IND leg and E-Way Bill is not generated for it already, then only call the API.
+	IF GCURLEG <> "IND" THEN RETURN ENDIF
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) <> "" AND [M:SDH0]ZESTATUS <> "Cancelled"
+		Call ERRTIT("E-Way Bill is already generated.", "E-Way Bill Can't be processed.") From GESECRAN
+		RETURN
+	ENDIF
+
+	## Call the API to generate E-Way Bill.
+	## IF [M:SDH0]ZVEHICLENO = ""
+	## 	CALL ZONYXEWBAPI([M:SDH0]SDHNUM) FROM SPEXX1P4API
+	## ELSE
+		LOCAL CHAR ZSTOPRO : ZSTOPRO = "SPRDATA_IRIS_TEWB_OTH"
+		CALL ZEWBAPI_MF([M:SDH0]SDHNUM) FROM SPEXX1P4API
+	## ENDIF
+
+	## Refreshing E-Way Bill response fields.
+	CALL  ZAFFEWBRES()
+	Gosub RELIT From GOBJSUB
+RETURN
+
+
+# ZACT_ZCANEWB : This action is used to call E-Way Bill cancellation API and update the status accordingly.
+# ------------------------------------------------------------------------------------ #
+$ZACT_ZCANEWB
+
+	## Validate if the current invoice is of IND leg and E-Way Bill is not generated for it already, then only call the API.
+	IF GCURLEG <> "IND" THEN RETURN ENDIF
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) = "" 
+		Call ERRTIT("E-Way Bill not generated yet, cancellation cannot be processed.", "E-Way Bill Cancellation Failed") From GESECRAN
+		RETURN
+	ENDIF
+
+	## Call the API to generate E-Way Bill.
+	CALL ZCANEWBAPI_MF([M:SDH0]SDHNUM) FROM SPEXX1P4API
+
+	## Refreshing E-Way Bill response fields.
+	CALL ZAFFEWBRES()
+	Gosub RELIT From GOBJSUB
+RETURN
+
+
+
+$ZACT_ZPRTEWB
+
+	## Validate if the current invoice is of IND leg and E-Way Bill is not generated for it already, then only call the API.
+	IF GCURLEG <> "IND" THEN RETURN ENDIF
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) = "" 
+		Call ERRTIT("E-Way Bill not generated yet, Printing cannot be processed.", "E-Way Bill Printing Failed") From GESECRAN
+		RETURN
+	ENDIF
+
+	## Call the API to generate E-Way Bill.
+	CALL ZPRTEWBAPI_MF([M:SDH0]SDHNUM, [M:SDH0]XX1P4EWAYBIL) FROM SPEXX1P4API
+
+	## Refreshing E-Way Bill response fields.
+	CALL ZAFFEWBRES()
+	Gosub RELIT From GOBJSUB
+RETURN
+
+
+# ZACT_ZEXTEWB : This action is used to call Extend E-Way Bill Validity API.
+# ------------------------------------------------------------------------------------ #
+$ZACT_ZEXTEWB
+
+	## Validate if the current invoice is of IND leg and E-Way Bill is not generated for it already, then only call the API.
+	IF GCURLEG <> "IND" THEN RETURN ENDIF
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) = "" 
+		Call ERRTIT("E-Way Bill not generated yet, Printing cannot be processed.", "E-Way Bill Printing Failed") From GESECRAN
+		RETURN
+	ENDIF
+
+	## Call the API to extend E-Way Bill validity.
+	CALL ZEXTEWBAPI([M:SDH0]SDHNUM, [M:SDH0]SDHNUM) FROM SPEXX1P4API
+
+	## Refreshing E-Way Bill response fields.
+	CALL ZAFFEWBRES()
+	Gosub RELIT From GOBJSUB
+RETURN
+
+# ZACT_ZUPEWB : This action is used to call Update E-Way Bill API.
+# ------------------------------------------------------------------------------------ #
+$ZACT_ZUPEWB
+
+	## Validate if the current invoice is of IND leg and E-Way Bill is not generated for it already, then only call the API.
+	IF GCURLEG <> "IND" THEN RETURN ENDIF
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) = "" 
+		Call ERRTIT("E-Way Bill not generated yet, Printing cannot be processed.", "E-Way Bill Printing Failed") From GESECRAN
+		RETURN
+	ENDIF
+
+	## Call the API to update E-Way Bill details.
+	CALL ZUPEWBAPI([M:SDH0]SDHNUM, [M:SDH0]SDHNUM) FROM SPEXX1P4API
+
+	## Refreshing E-Way Bill response fields.
+	CALL ZAFFEWBRES()
+	Gosub RELIT From GOBJSUB
+RETURN
+
+
+# ZACT_ZUPTREEWB : This action is used to call Update E-Way Bill API.
+# ------------------------------------------------------------------------------------ #
+$ZACT_ZUPTREEWB
+
+	## Validate if the current invoice is of IND leg and E-Way Bill is not generated for it already, then only call the API.
+	IF GCURLEG <> "IND" THEN RETURN ENDIF
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) = "" 
+		Call ERRTIT("E-Way Bill not generated yet, Printing cannot be processed.", "E-Way Bill Printing Failed") From GESECRAN
+		RETURN
+	ENDIF
+
+	## Getting the values from screen/table fields to pass as parameters to API.
+	LOCAL CHAR ZENTNUM
+	LOCAL CHAR ZUPTABLE
+	LOCAL CHAR ZUPCOLUMN
+	LOCAL CHAR ZEWBNUM
+	LOCAL CHAR ZTRANSID
+	LOCAL CHAR ZUSERGST
+	LOCAL CHAR ZTRANSNAME
+
+	ZENTNUM = NUM$([M:SDH0]SDHNUM)
+	ZUPTABLE = "SDELIVERY"
+	ZUPCOLUMN = "SDHNUM_0"
+	ZEWBNUM = NUM$([M:SDH0]XX1P4EWAYBIL)
+	ZTRANSID = NUM$([M:SDH1]ZTRANSID)
+	ZTRANSNAME = NUM$([M:SDH1]ZTRANSNAME)
+	
+	## INFBOX "Transaction ID: "+ZTRANSID+" Transaction Name: "+ZTRANSNAME+" Current EWB No: "+ZEWBNUM
+
+	IF !CLALEV([ZFCY]) : LOCAL FILE FACILITY[ZFCY] : ENDIF
+	IF !CLALEV([ZBPA]) : LOCAL FILE BPADDRESS[ZBPA] : ENDIF
+	FOR [ZFCY] WHERE [F:ZFCY]FCY = [M:SDH0]STOFCY
+		FOR [ZBPA] WHERE [F:ZBPA]BPANUM = [M:SDH0]STOFCY AND [F:ZBPA]BPAADD = [F:ZFCY]BPAADD AND [F:ZBPA]BPATYP = 3	
+			ZUSERGST = [F:ZBPA]XX1P4GSTNO
+			BREAK
+		NEXT
+	NEXT
+	
+	## Call the API to update E-Way Bill details.
+	CALL ZUPTREWBAPI(ZENTNUM, ZUPTABLE, ZUPCOLUMN, ZEWBNUM, ZTRANSID, ZUSERGST, ZTRANSNAME) FROM SPEXX1P4API
+
+	## Refreshing E-Way Bill response fields.
+	CALL ZAFFEWBRES()
+	Gosub RELIT From GOBJSUB
+RETURN
+
+
+# ZAFFEWBRES : This subprogram is used to refresh E-Way Bill response fields.
+# ------------------------------------------------------------------------------------ #
+SUBPROG ZAFFEWBRES()
+	AFFZO [M:SDH0]ZESTATUS, XX1P4EWAYBIL, XX1P4EWAYDAT, XX1P4EWAYFLG, XX1P4EWBVALD, XX1P4EXTVALR, XX1P4EXTFLG
+	AFFZO [M:SDH2]XX1P4TRUPDAT
+END
+
+
+######################################################################################
+
+$SETBOUT
+
+If [F:SDH]BPCORD = 'C01088'
+  CHMEN+='u'
+Endif
+
+
+### Added by Greytrix for Hidding and displaying E_Invoice & E-Way bill Button ###
+If !Clalev([ZACV])  :  Local File ACTIV[ZACV]  :  Endif
+### Checking status of ZHID activity code ###
+Read [ZACV]CODACT = "ZHID"
+If !fstat
+	If [F:ZACV]FLACT = 2
+		If !clalev([F:ZSLT]) : Local File SALTRS[ZSLT] : Endif
+		Read [ZSLT]SLT0 = 4;GFLAG
+		If !fstat
+			### Checking the IND LEGISLATION checkbox ###
+			If [F:ZSLT]ZINDLEG <= 1
+				Affzo [M:SDH0]XX1P4OINVDT, XX1P4EWAYDAT
+				Chgfmt [M:SDH0]XX1P4EWAYDAT With "-D:"+GFMDAT
+				Chgfmt [M:SDH0]XX1P4OINVDT With "-D:"+GFMDAT
+				Call VIREBOUT(CHAINE,"e") From GOBJET
+			Endif
+		Endif
+	Endif
+Endif
+
+If GCURLEG = "IND"
+	Actzo [M:SDH0]XX1P4OINVDT, XX1P4EWAYDAT
+
+      	If [M:SDH0]SDHNUM = ""
+		Raz [M:SDH0]ZESTATUS
+		Raz [M:SDH0]XX1P4EWAYBIL
+		Raz [M:SDH0]XX1P4EWAYDAT
+		Raz [M:SDH0]XX1P4EWAYFLG
+
+		Affzo [M:SDH0]ZESTATUS
+		Affzo [M:SDH0]XX1P4EWAYBIL
+		Affzo [M:SDH0]XX1P4EWAYDAT
+		Affzo [M:SDH0]XX1P4EWAYFLG
+	Endif
+
+Else
+	### Added below by Greytrix for making IND Legislation fields out of context for other legislations ###
+	Grizo [M:SDH0]XX1P4OINVDT, XX1P4EWAYDAT
+Endif
+### Ended by Greytrix ###
+
+RETURN
+
+######################################################################################
+
+######################################################################################
+
+######################################################################################
+$FUNCALL_APIPRINTEWAY
+
+IF GCURLEG ="IND"
+
+	Local Integer RETVAL
+	Local Char WEBSERNAME (200)
+	Local Char HTTPMETHOD (200)
+	Local Char SUBURL(255)
+	Local Char PCOD(100)(1..10)
+	Local Char PVAL(100)(1..10)
+	Local Char HCOD(100)(1..10)
+	Local Char HVAL(100)(1..10)
+
+
+	IF NUM$([M:SDH0]XX1P4EWAYBIL) <> ""
+		WEBSERNAME = "ZEINVOICE"
+		HTTPMETHOD = "GET"
+		
+		# Need to change API function to print E-way bill IRIS format
+		SUBURL = "/Einvoice/Funget_Ewaybillprint?type=json&frominv="+num$([M:SDH0]XX1P4EWAYBIL)+ "&toinv=" + num$([M:SDH0]XX1P4EWAYBIL)
+		Local Clbfile RESHEAD(0), RESBODY(0)
+
+
+		#infbox num$(WEBSERNAME) + " " + num$(SUBURL)
+
+		# Call the web service and get only the "Name" value
+		RETVAL=func ASYRRESTCLI.EXEC_REST_WS(WEBSERNAME, HTTPMETHOD, SUBURL, PCOD,PVAL,HCOD,HVAL,"{}", 0, "", RESHEAD, RESBODY)
+
+		#infbox num$("Return Value: " + num$(RETVAL))
+		#Infbox "RESBODY - " + num$(RESBODY)
+
+		if left$(num$(RESBODY),4) = "Done"
+			Infbox "E-Way bill exported"
+		else
+		   infbox "E-way bill is not generated for this invoice."   
+		endif
+		
+
+		Local Char URL
+		Local Integer STAT : STAT =0
+		Local Char PATH3(150)
+		Local char YEXP(250)
+		
+		PATH3 = filpath("","","") + "\QRCODE\"+num$([M:SDH0]XX1P4EWAYBIL)+ ".pdf"
+		
+		LOCAL INTEGER STAT : STAT =0
+		CALL COPCLI (PATH3, PATH3, STAT) FROM ORDSYS
+	
+	Else
+		Infbox "E-way bill is not generated for this invoice."
+	Endif
+
+
+ENDIF
+
+Return
+######################################################################################
+
+
+######################################################################################
+## Section automatically added (screen SDH2) 17/12/2026 15:31:40 (GTX1)
+######################################################################################
+Subprog AS_ZBUYERSTATE(VALEUR)
+Variable Char    VALEUR()
+End
+
+Subprog AS_DRN(VALEUR)
+Variable Integer VALEUR
+End
+
+
+######################################################################################
+
