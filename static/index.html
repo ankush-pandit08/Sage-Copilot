@@ -167,7 +167,7 @@
       height: 100dvh;
       overflow: hidden;
     }
-    .mobile-menu-btn, .sidebar-close-btn {
+    .mobile-menu-btn, .icon-btn.mobile-menu-btn, .sidebar-close-btn {
       display: none;
     }
     .sidebar-backdrop {
@@ -177,7 +177,9 @@
       background: rgba(0, 0, 0, 0.55);
       z-index: 55;
     }
-    .sidebar-backdrop.open { display: block; }
+    @media (max-width: 860px) {
+      .sidebar-backdrop.open { display: block; }
+    }
 
     /* Resizable Splitter Handle */
     .resizer {
@@ -205,7 +207,7 @@
       display: flex;
       flex-direction: column;
       padding: 12px;
-      gap: 12px;
+      gap: 8px;
       overflow-y: auto;
     }
     .side-top {
@@ -259,7 +261,8 @@
       color: var(--text-muted);
       padding: 6px 8px 2px 8px;
     }
-    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+    .side-top, .new-chat-btn, .side-section-label, .side-footer { flex-shrink: 0; }
     .nav-item {
       width: 100%;
       min-height: 38px;
@@ -281,9 +284,11 @@
     .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
     .nav-item.active { background: var(--accent-soft); color: #93C5FD; }
 
-    .conn-list { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+    .conn-list { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+    #side-chat-list { min-height: 140px; }
     .conn-pill {
       width: 100%;
+      flex-shrink: 0;
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid transparent;
@@ -1309,7 +1314,7 @@
         border-right: 1px solid var(--border);
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       }
-      .mobile-menu-btn {
+      .mobile-menu-btn, .icon-btn.mobile-menu-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -2431,9 +2436,13 @@
       document.getElementById("sidebar-backdrop").classList.remove("open");
     }
     document.getElementById("btn-mobile-menu").onclick = () => {
+      if (window.innerWidth > 860) return;
       document.getElementById("sidebar").classList.add("open");
       document.getElementById("sidebar-backdrop").classList.add("open");
     };
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 860) closeMobileSidebar();
+    });
     document.getElementById("btn-sidebar-close").onclick = closeMobileSidebar;
     document.getElementById("sidebar-backdrop").onclick = closeMobileSidebar;
 
@@ -2785,7 +2794,31 @@
     };
     document.getElementById("btn-open-llm").onclick = openLlm;
     document.getElementById("btn-model-pill").onclick = openLlm;
-    document.getElementById("btn-close-llm").onclick = closeLlm;
+    function updateModelPill(provider, url, model) {
+      const pill = document.getElementById("btn-model-pill");
+      if (!pill) return;
+      const u = (url || "").toLowerCase();
+      if (u.includes("generativelanguage.googleapis.com")) {
+        pill.textContent = `Gemini: ${model}`;
+      } else if (u.includes("openrouter.ai")) {
+        pill.textContent = `OpenRouter: ${(model || "").split("/").pop()}`;
+      } else if (provider === "ollama") {
+        pill.textContent = `Ollama: ${model}`;
+      } else {
+        pill.textContent = `API: ${model}`;
+      }
+    }
+    function saveLlmPref() {
+      const pref = {
+        preset: document.getElementById("llm-preset").value,
+        provider: state.llmProvider || "openai_compat",
+        url: document.getElementById("llm-url").value.trim(),
+        model: document.getElementById("llm-model").value.trim(),
+      };
+      localStorage.setItem("sage_x3_llm_pref", JSON.stringify(pref));
+      updateModelPill(pref.provider, pref.url, pref.model);
+    }
+    document.getElementById("btn-close-llm").onclick = () => { saveLlmPref(); closeLlm(); };
 
     const presets = {
       openrouter: { provider: "openai_compat", url: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
@@ -2800,6 +2833,7 @@
       state.llmProvider = p.provider;
       document.getElementById("llm-url").value = p.url;
       document.getElementById("llm-model").value = p.model;
+      saveLlmPref();
     };
 
     // Chat History (Persistent old & new chats)
@@ -2822,7 +2856,9 @@
             <button type="button" onclick="deleteChat('${esc(c.id)}', event)" title="Delete chat" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:0 4px;line-height:1;">&times;</button>
           </div>
         `).join("");
-      } catch (_) {}
+      } catch (e) {
+        console.error("loadChats failed:", e);
+      }
     }
 
     window.openChat = async (chatId) => {
@@ -3461,15 +3497,23 @@
         const res = await fetch("/api/llm-config");
         if (!res.ok) return;
         const cfg = await res.json();
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem("sage_x3_llm_pref") || "null"); } catch (_) {}
+        if (saved && saved.url && saved.model) {
+          state.llmProvider = saved.provider || "openai_compat";
+          document.getElementById("llm-preset").value = saved.preset || "openrouter";
+          document.getElementById("llm-url").value = saved.url;
+          document.getElementById("llm-model").value = saved.model;
+          updateModelPill(state.llmProvider, saved.url, saved.model);
+          return;
+        }
         state.llmProvider = cfg.provider || "openai_compat";
         document.getElementById("llm-url").value = cfg.base_url || "https://openrouter.ai/api/v1";
         document.getElementById("llm-model").value = cfg.model || "openai/gpt-4o-mini";
         if (cfg.has_openrouter_key && (cfg.base_url || "").includes("openrouter.ai")) {
           document.getElementById("llm-preset").value = "openrouter";
-          document.getElementById("btn-model-pill").textContent = `OpenRouter: ${cfg.model.split("/").pop()}`;
-        } else {
-          document.getElementById("btn-model-pill").textContent = `${state.llmProvider === "ollama" ? "Ollama" : "API"}: ${cfg.model}`;
         }
+        updateModelPill(state.llmProvider, document.getElementById("llm-url").value, document.getElementById("llm-model").value);
       } catch (_) {}
     }
 
